@@ -126,7 +126,7 @@ const RIDER_PX = 40;
  * Kích thước chiếu chuẩn của nhân vật (px CSS, cạnh lớn nhất của hộp bao trên màn hình): đo từ nhân vật trên
  * Trương Định ở góc nhìn mặc định ngay sau khi chọn đường. Áp dụng thống nhất cho mọi tuyến.
  */
-const RIDER_REF_SCREEN_PX = 60;
+const RIDER_REF_SCREEN_PX = 45.6;
 /** Phản ứng nhẹ theo zoom của người dùng: kích thước × 2^(Δzoom × k), giới hạn trong [MIN, MAX] × chuẩn. */
 const RIDER_ZOOM_RESPONSE = 0.35;
 const RIDER_MIN_FACTOR = 0.6;
