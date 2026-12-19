@@ -309,7 +309,9 @@ try {
     const per = [];
     for (const s of sorted) {
       await u.click(`.rank-row[data-road-id="${s.id}"]`);
-      await settle(u, 1200);
+      await settle(u, 300);
+      // SwiftShader (GPU giả lập bằng CPU) có thể không vẽ khung hình vài giây — đợi khung hình đầu có xe.
+      await u.waitForFunction((id) => { const r = window.__atlas.rider(); return r.activeId === id && r.visible; }, s.id, { timeout: 10000 }).catch(() => {});
       const r = await u.evaluate(() => window.__atlas.rider());
       const panel = await u.textContent('#detail');
       const d = r.lngLat ? distToRoadM(r.lngLat, s.id) : null;
@@ -345,6 +347,12 @@ try {
     record('U3. Pan/zoom không reset lượt chạy', p1.a === 'truong-dinh' && p1.e > p0, `trước ${p0.toFixed(0)} ms → sau ${p1.e.toFixed(0)} ms`);
 
     // U3b. Ẩn/hiện panel: độc lập với X; không đổi lựa chọn, độ nâng, camera hay hành trình của xe
+    // (chọn lại tuyến để bắt đầu lượt 30 s mới — bước pan/zoom ở trên có thể đã dùng hết lượt cũ)
+    await u.click('#btn-overview');
+    await settle(u, 300);
+    await u.click('.rank-row[data-road-id="truong-dinh"]');
+    await settle(u, 300);
+    await u.waitForFunction(() => { const r = window.__atlas.rider(); return r.activeId === 'truong-dinh' && r.visible; }, null, { timeout: 10000 });
     const snap = () => u.evaluate(() => {
       const m = window.__atlas.map, c = m.getCenter(), d = document.querySelector('#detail');
       const rv = document.querySelector('.detail-reveal');
