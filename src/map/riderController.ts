@@ -71,8 +71,6 @@ export class RiderController {
     this.elapsed = 0;
     // Mốc thời gian tính từ lúc bắt đầu lượt (không bỏ mất khung đầu tiên).
     this.last = this.clock.hidden() ? null : this.clock.now();
-    // Trên tuyến rất ngắn (hẻm) giới hạn chiều cao xe ≤ 4% chiều dài hành trình.
-    this.sink.riderMaxHeightM = Math.max(3, path.length * 0.04);
     this.yaw = poseAt(path, 0, this.look()).heading;
     this.apply();
     if (this.reducedMotion()) {

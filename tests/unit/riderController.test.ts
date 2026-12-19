@@ -25,7 +25,7 @@ function fakeClock() {
   };
 }
 function sink() {
-  const s = { pose: null as null | { id: string; x: number; y: number }, riderMaxHeightM: 0, calls: 0,
+  const s = { pose: null as null | { id: string; x: number; y: number }, calls: 0,
     setRiderPose(p: typeof s.pose) { s.pose = p; s.calls++; } };
   return s;
 }
@@ -93,9 +93,10 @@ describe('RiderController timing (30 s, arc length)', () => {
     expect(c.pending()).toBe(0);
   });
 
-  it('caps rider size on very short roads', () => {
+  it('does not size the rider from road length (size is set in screen space by the layer)', () => {
     const c = fakeClock(), s = sink(), rc = new RiderController(s, () => {}, () => false, c.clock);
-    rc.start('h', buildRiderPath([[[0, 0], [100, 0]]])!);
-    expect(s.riderMaxHeightM).toBe(4);
+    rc.start('h', buildRiderPath([[[0, 0], [60, 0]]])!); // tuyến rất ngắn
+    expect(s.pose).not.toBeNull();
+    expect('riderMaxHeightM' in s).toBe(false);
   });
 });
