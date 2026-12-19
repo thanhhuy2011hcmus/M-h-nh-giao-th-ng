@@ -362,14 +362,15 @@ try {
     });
     const s0 = await snap();
     await u.click('#detail [data-action="collapse"]');
-    await u.waitForTimeout(400);
+    // Chờ theo trạng thái (SwiftShader có thể dừng khung hình khiến transition CSS chạy trễ).
+    await u.waitForFunction(() => getComputedStyle(document.querySelector('#detail')).visibility === 'hidden', null, { timeout: 8000 }).catch(() => {});
     const s1 = await snap();
     const ctrl = await u.evaluate(() => document.querySelector('.maplibregl-ctrl-top-right').getBoundingClientRect().toJSON());
     const overlap = s1.reveal && !(s1.reveal.right <= ctrl.left || s1.reveal.left >= ctrl.right || s1.reveal.bottom <= ctrl.top || s1.reveal.top >= ctrl.bottom);
     await u.screenshot({ path: join(SHOTS, '14-panel-hidden-truong-dinh.png') });
     await u.waitForTimeout(1500);
     await u.click('.detail-reveal');
-    await u.waitForTimeout(400);
+    await u.waitForFunction(() => getComputedStyle(document.querySelector('#detail')).opacity === '1', null, { timeout: 8000 }).catch(() => {});
     const s2 = await snap();
     record('U3b. Ẩn thông tin → panel ẩn, nút "Hiện thông tin" không che điều khiển bản đồ; tuyến vẫn nổi, camera giữ nguyên, xe tiếp tục; Hiện lại → nội dung y nguyên',
       s1.collapsed && !s1.panelVisible && s1.reveal && !overlap && s1.sel === 'truong-dinh' && s1.lift === 1 && s1.cam === s0.cam
