@@ -418,6 +418,69 @@ button { font: inherit; color: inherit; }
   .detail-reveal { top: 10px; right: 56px; height: 36px; }
 }
 
+/* ---- Tìm kiếm tên đường + nút Phạm vi khảo sát (bổ sung; scope riêng) */
+.coverage-btn .btn-label { display: none; }
+.coverage-btn[aria-pressed='true'] { color: var(--ink); }
+.coverage-btn[aria-pressed='true'] svg { color: #39c98b; }
+.coverage-btn:disabled { opacity: 0.45; cursor: default; }
+@media (min-width: 1700px) { .coverage-btn .btn-label { display: inline; } }
+.road-search {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 5;
+  width: clamp(170px, 15vw, 250px);
+}
+.rs-icon { position: absolute; left: 11px; top: 11px; color: var(--muted); pointer-events: none; }
+.rs-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px 0 31px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: rgba(17, 26, 32, 0.92);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+.rs-input::placeholder { color: var(--muted); }
+.rs-input::-webkit-search-cancel-button { filter: invert(0.7); }
+.rs-input:focus { outline: none; border-color: var(--rule-strong); box-shadow: 0 0 0 2px rgba(240, 194, 122, 0.35); }
+.rs-list {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  width: max(100%, 280px);
+  max-height: calc(6 * 46px);
+  margin: 0;
+  padding: 4px 0;
+  overflow-y: auto;
+  list-style: none;
+  background: rgba(15, 22, 27, 0.97);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  scrollbar-width: thin;
+}
+.rs-list li[data-i] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 46px;
+  padding: 0 12px;
+  cursor: pointer;
+}
+.rs-list li.is-active, .rs-list li[data-i]:hover { background: var(--rail-2); }
+.rs-list li.is-active::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 2px; background: var(--focus); }
+.rs-name { font-size: 14px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rs-hint { font-size: 11.5px; color: var(--muted); }
+.rs-list li[data-kind='explorer'] .rs-hint { color: #7fc9a6; }
+.rs-empty { padding: 10px 12px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+@media (max-width: 760px) {
+  .road-search { top: 54px; left: 10px; right: 56px; width: auto; }
+  .rs-list { width: 100%; }
+}
+
 /* ------------------------------------------------------------------ notices */
 /* Góc trên trái, dưới thanh công cụ — không che panel chi tiết ở bên phải. */
 .notice {
@@ -539,4 +602,9 @@ button { font: inherit; color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}
+
+/* Mobile: thanh tìm kiếm chiếm hàng thứ hai → ghi chú/thông báo xuống ngay dưới (desktop không đổi). */
+@media (max-width: 760px) {
+  .scope-note, .notice { top: 98px; }
 }

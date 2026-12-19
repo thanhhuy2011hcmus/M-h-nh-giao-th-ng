@@ -17,7 +17,9 @@ import { PresentationMode } from './ui/presentationMode';
 import { RiderController } from './map/riderController';
 import { buildRiderPath, type RiderPath } from './map/riderPath';
 import { loadExplorer, type ExplorerData } from './explorer/explorerData';
-import { addExplorerLayers, EXPLORER_GREEN, setExplorerState, XL } from './explorer/explorerLayer';
+import { addExplorerLayers, EXPLORER_GREEN, isCoverageVisible, setCoverageVisible, setExplorerState, XL } from './explorer/explorerLayer';
+import { RoadSearch } from './ui/roadSearch';
+import type { SearchEntry } from './ui/searchIndex';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -169,6 +171,38 @@ function start(data: AtlasData): void {
   const presentation = new PresentationMode(app, $<HTMLButtonElement>('btn-present'), () => {
     window.setTimeout(() => map.resize(), 60);
   });
+
+  // ---------------------------------------------------------------- tìm kiếm tên đường + phạm vi khảo sát
+  const toolbar = $('stage').querySelector('.toolbar') as HTMLElement;
+  // Chọn kết quả = đúng hành vi khi bấm chọn tuyến (dùng lại select/selectExplorer: camera, nâng, xe, panel).
+  const search = new RoadSearch($('stage'), (e: SearchEntry) => {
+    if (e.kind === 'top10') { if (selected !== e.id) select(e.id); }
+    else if (selectedX !== e.id) selectExplorer(e.id);
+  });
+  const top10Entries: SearchEntry[] = data.roads.map((r) => ({ kind: 'top10', id: r.stat.id, name: r.stat.road_name, hint: `Top 10 · Hạng ${r.stat.rank}` }));
+  search.setEntries(top10Entries);
+  const coverageBtn = document.createElement('button');
+  coverageBtn.type = 'button';
+  coverageBtn.className = 'tool-btn coverage-btn';
+  coverageBtn.title = 'Hiện hoặc ẩn các tuyến đường có dữ liệu khảo sát';
+  coverageBtn.setAttribute('aria-label', 'Phạm vi khảo sát: hiện hoặc ẩn các tuyến đường có dữ liệu khảo sát');
+  coverageBtn.setAttribute('aria-pressed', 'false');
+  coverageBtn.disabled = true; // bật khi dữ liệu tuyến có dữ liệu đã tải
+  coverageBtn.innerHTML = `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2.2l6 3.1-6 3.1-6-3.1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M2 8.3l6 3.1 6-3.1M2 11.2l6 3.1 6-3.1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="btn-label">Phạm vi khảo sát</span>`;
+  coverageBtn.addEventListener('click', () => {
+    // Chỉ đổi visibility của một layer có sẵn: không bỏ chọn, không đụng camera, animation hay hành trình của xe.
+    const on = !isCoverageVisible();
+    setCoverageVisible(map, on);
+    coverageBtn.setAttribute('aria-pressed', String(on));
+  });
+  toolbar.appendChild(coverageBtn);
+  // Thanh tìm kiếm đặt ngay sau nhóm nút điều khiển (desktop); trên mobile vị trí do CSS quyết định.
+  const placeSearch = () => {
+    search.el.style.left = mobileMq.matches ? '' : `${toolbar.offsetLeft + toolbar.offsetWidth + 8}px`;
+  };
+  new ResizeObserver(placeSearch).observe(toolbar);
+  mobileMq.addEventListener('change', placeSearch);
+  placeSearch();
 
   function setHover(id: string | null): void {
     if (hovered === id) return;
@@ -410,6 +444,20 @@ function start(data: AtlasData): void {
   void loadExplorer(data.roads.map((r) => r.stat.road_name)).then((d) => {
     explorer = d;
     if (d && map.getSource(SRC)) addExplorerLayers(map, d, L.shadow);
+    if (d) {
+      // Tên trùng ở nhiều khu vực (đã tách cụm khi tiền xử lý) → ghi rõ khu vực i/n để phân biệt.
+      const count = new Map<string, number>();
+      d.roads.forEach((r) => count.set(r.name, (count.get(r.name) ?? 0) + 1));
+      const seen = new Map<string, number>();
+      const xEntries: SearchEntry[] = d.roads.map((r) => {
+        const n = count.get(r.name)!;
+        const i = (seen.get(r.name) ?? 0) + 1;
+        seen.set(r.name, i);
+        return { kind: 'explorer', id: r.roadId, name: r.name, hint: n > 1 ? `Tuyến có dữ liệu · khu vực ${i}/${n}` : 'Tuyến có dữ liệu' };
+      });
+      search.setEntries([...top10Entries, ...xEntries]);
+      coverageBtn.disabled = false;
+    }
   });
 
   $('btn-overview').addEventListener('click', () => deselect());
@@ -488,6 +536,7 @@ function start(data: AtlasData): void {
       return p ? { length: p.length, coverage: p.coverage, components: p.componentCount, start: layer3d.localToLngLat(p.points[0]), end: layer3d.localToLngLat(p.points[p.points.length - 1]) } : null;
     },
     debugHideRider: (on: boolean) => { layer3d.debugHideRider = on; map.triggerRepaint(); },
+    coverageVisible: () => isCoverageVisible() && map.getLayoutProperty(XL.coverage, 'visibility') === 'visible',
   };
 }
 

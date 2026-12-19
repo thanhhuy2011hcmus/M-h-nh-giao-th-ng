@@ -7,9 +7,22 @@ import type { ExpressionSpecification, Map as MlMap } from 'maplibre-gl';
 import type { ExplorerData } from './explorerData';
 
 export const XSRC = 'atlas-explorer';
-export const XL = { shadow: 'atlas-x-shadow', line: 'atlas-x-line', hit: 'atlas-x-hit' } as const;
+export const XL = { shadow: 'atlas-x-shadow', coverage: 'atlas-x-coverage', line: 'atlas-x-line', hit: 'atlas-x-hit' } as const;
 /** Màu tuyến explorer đang chọn — chỉ là dấu hiệu "đang chọn", không mang nghĩa ùn tắc/tốc độ tốt. */
 export const EXPLORER_GREEN = '#39C98B';
+
+/** Trạng thái lớp "Phạm vi khảo sát" (giữ qua lần nạp lại style). Mặc định TẮT. */
+let coverageVisible = false;
+
+/** Bật/tắt lớp phạm vi khảo sát — chỉ đổi thuộc tính visibility, không tạo/xoá layer, không tải lại dữ liệu. */
+export function setCoverageVisible(map: MlMap, on: boolean): void {
+  coverageVisible = on;
+  if (map.getLayer(XL.coverage)) map.setLayoutProperty(XL.coverage, 'visibility', on ? 'visible' : 'none');
+}
+
+export function isCoverageVisible(): boolean {
+  return coverageVisible;
+}
 
 export function addExplorerLayers(map: MlMap, data: ExplorerData, beforeId: string): void {
   if (map.getSource(XSRC)) return;
@@ -24,6 +37,17 @@ export function addExplorerLayers(map: MlMap, data: ExplorerData, beforeId: stri
       'line-width': ['interpolate', ['linear'], ['zoom'], 10, 10, 14, 26, 17, 48],
       'line-blur': ['interpolate', ['linear'], ['zoom'], 10, 8, 14, 18, 17, 30],
       'line-opacity': ['*', 0.55, fs('lift')],
+    },
+  }, before);
+  // Phạm vi khảo sát: toàn bộ đoạn có dữ liệu, xanh dịu, mảnh, bán trong suốt; mặc định ẩn. Nằm dưới lớp
+  // hover/chọn (tuyến đang chọn nổi bật hơn) và dưới mọi lớp top 10 (top 10 giữ nguyên màu).
+  map.addLayer({
+    id: XL.coverage, type: 'line', source: XSRC,
+    layout: { 'line-cap': 'round', 'line-join': 'round', visibility: coverageVisible ? 'visible' : 'none' },
+    paint: {
+      'line-color': EXPLORER_GREEN,
+      'line-width': ['interpolate', ['exponential', 1.4], ['zoom'], 10, 0.8, 13, 1.4, 16, 2.6],
+      'line-opacity': 0.38,
     },
   }, before);
   map.addLayer({
