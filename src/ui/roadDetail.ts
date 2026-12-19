@@ -1,4 +1,4 @@
-import { fmtDate, fmtInt, fmtKm, fmtPct } from '../format';
+import { fmtDate, fmtInt, fmtKm, fmtKmh, fmtPct } from '../format';
 import type { AtlasData, RoadRecord } from '../types';
 import { escapeHtml } from './rankingPanel';
 
@@ -29,6 +29,29 @@ export class RoadDetail {
         cb.onExplode(this.explodeOn);
       }
     });
+  }
+
+  /**
+   * Panel cho tuyến ngoài top 10 (Road Explorer): cùng khung, vị trí, nền, kiểu chữ và nút đóng, nhưng nội dung
+   * CHỈ gồm tên đường và vận tốc trung bình quan sát sau làm sạch.
+   */
+  showExplorer(name: string, meanKmh: number, color: string): void {
+    this.explodeOn = false;
+    this.el.style.setProperty('--road-color', color);
+    this.el.dataset.status = 'explorer';
+    this.el.innerHTML = `
+      <header class="d-head">
+        <h2 class="d-name" id="detail-title">${escapeHtml(name)}</h2>
+        <button type="button" class="icon-btn d-close" data-action="close" aria-label="Đóng thông tin, về tổng quan">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <dl class="d-meta d-explorer">
+        <div><dt>Vận tốc trung bình</dt><dd>${fmtKmh(meanKmh)}</dd></div>
+      </dl>
+      <span class="sr-only">Màu xanh chỉ đánh dấu tuyến đang được chọn, không thể hiện mức độ ùn tắc hay tốc độ tốt.</span>`;
+    this.el.hidden = false;
+    requestAnimationFrame(() => this.el.classList.add('is-open'));
   }
 
   show(r: RoadRecord): void {

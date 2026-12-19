@@ -5,3 +5,9 @@ node_modules/
 .env.local
 tests/e2e/output/
 __pycache__/
+
+# --- Road Explorer: dữ liệu thô và log chi tiết chỉ để local (không đưa lên Git/Vercel)
+data_raw/
+/segments.csv
+/segment_status.csv
+data_cache/explorer/

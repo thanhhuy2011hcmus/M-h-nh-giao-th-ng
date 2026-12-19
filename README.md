@@ -88,6 +88,26 @@ Giới hạn: đây là tỷ lệ **bản ghi**, không phải tỷ lệ thời 
 
 `verified_reference` = đã kiểm tra tuyến tham chiếu trên OSM. Nó **không** có nghĩa là đã khớp với segment gốc của bộ dữ liệu (dự án chưa có dữ liệu đó).
 
+## Nâng cấp: người đi xe máy 3D & Road Explorer
+
+**Người đi xe máy ("Yellow Scooter Rider").** Khi một tuyến (top 10 hoặc tuyến explorer) đã nâng xong, một nhân vật chibi đi scooter vàng xuất hiện ở đầu tuyến và chạy dọc tâm mặt trên của dải nổi trong **đúng 120 giây** (tính theo thời gian hoạt động thực, tạm dừng khi tab bị ẩn), rồi dừng ở cuối. Vị trí lấy theo độ dài cung nên không phụ thuộc FPS. **120 giây chỉ là thời lượng trình chiếu, không phải thời gian di chuyển thực tế hay số liệu vận tốc.** Với tuyến có nhiều đoạn rời hoặc làn song song, xe chạy trên một hành trình liên tục có thật (không nối khoảng trống); phạm vi từng tuyến ghi trong [docs/UPGRADE_REPORT.md](docs/UPGRADE_REPORT.md). Mô hình dựng hoàn toàn bằng geometry Three.js (`src/map/riderModel.ts`); xem thử tại `/tests/visual/rider.html` khi chạy `npm run dev`.
+
+**Road Explorer.** Rê chuột lên một tuyến có bản ghi vận tốc trong dữ liệu khảo sát (ngoài top 10) thì tuyến sáng xanh lá; bấm để nâng tuyến (xanh, cùng hiệu ứng với top 10) và mở panel chỉ có **tên đường + vận tốc trung bình sau làm sạch**. Màu xanh chỉ là dấu hiệu "đang chọn", không mang nghĩa ít ùn tắc. Top 10 giữ nguyên màu, panel và ưu tiên chọn.
+
+### Đặt dữ liệu và chạy tiền xử lý
+
+1. Đặt `segments.csv` và `segment_status.csv` vào `data_raw/` (hoặc để ở gốc dự án như hiện tại). Hai file này **không** được commit (đã có trong `.gitignore`).
+2. Chạy (cần Internet lần đầu để lấy hình học OSM tại ngày 18/10/2020; sau đó dùng cache `data_cache/explorer/`):
+
+```bash
+python scripts/build_explorer.py            # sinh public/data/explorer_*.json + docs/EXPLORER_DATA_REPORT.md
+python scripts/check_explorer.py            # kiểm chứng độc lập (tính lại mean từ CSV thô, kiểm tra đầu ra công khai)
+python -m unittest discover -s tests/data   # test pipeline bằng fixture tổng hợp
+npm run build
+```
+
+Website chỉ đọc `public/data/explorer_roads.geojson` và `public/data/explorer_statistics.json` (số liệu tổng hợp). Thiếu hai file này thì lớp explorer tự tắt, dashboard cũ vẫn chạy bình thường. Phương pháp làm sạch: [docs/EXPLORER_DATA_REPORT.md](docs/EXPLORER_DATA_REPORT.md).
+
 ## Cấu trúc
 
 ```
@@ -99,7 +119,11 @@ src/map/roadGeometry.ts     hình học thuần: hệ mét cục bộ, ribbon, P
 src/map/cameraController.ts tính góc nhìn theo hình dạng tuyến
 src/map/animationController.ts  một vòng rAF, tween có retarget
 src/ui/*                    bảng xếp hạng, panel chi tiết, chú giải, trình chiếu
-scripts/                    tải OSM, kiểm định dữ liệu
+src/map/riderModel.ts       mô hình 3D người đi scooter (geometry Three.js, shader vinyl)
+src/map/riderPath.ts        lập hành trình liên tục trên hình học thật, tham số hoá theo độ dài cung
+src/map/riderController.ts  đồng hồ 120 s (thời gian hoạt động), vòng đời một rider
+src/explorer/*              dữ liệu + lớp MapLibre của Road Explorer
+scripts/                    tải OSM, kiểm định dữ liệu, tiền xử lý explorer (build_explorer.py, check_explorer.py)
 tests/unit, tests/e2e       Vitest, Playwright
 docs/                       design brief, prompt tự review, kiểm định hình học, báo cáo test, ảnh chụp
 ```

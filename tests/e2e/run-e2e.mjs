@@ -288,6 +288,163 @@ try {
     await rm.context().close();
   }
 
+  // ============================================================ NÂNG CẤP: rider + Road Explorer
+  const roadsGeo = JSON.parse(readFileSync(join(ROOT, 'public', 'data', 'roads.geojson'), 'utf8'));
+  const distToRoadM = (ll, id) => {
+    const f = roadsGeo.features.find((x) => x.id === id);
+    const kx = 111320 * Math.cos((ll[1] * Math.PI) / 180), ky = 110574;
+    let best = Infinity;
+    for (const l of f.geometry.coordinates) for (let i = 1; i < l.length; i++) {
+      const ax = (l[i - 1][0] - ll[0]) * kx, ay = (l[i - 1][1] - ll[1]) * ky, bx = (l[i][0] - ll[0]) * kx, by = (l[i][1] - ll[1]) * ky;
+      const dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
+      const t = L2 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / L2)) : 0;
+      best = Math.min(best, Math.hypot(ax + t * dx, ay + t * dy));
+    }
+    return best;
+  };
+  {
+    const { page: u, consoleErrors: uErr } = await openPage({ width: 1920, height: 1080 });
+    await waitReady(u);
+    // U1. Rider trên cả 10 tuyến: xuất hiện sau khi nâng xong, nằm trên hình học tuyến (sai lệch ngang ≤ 3 m), z > 0 (mặt nổi)
+    const per = [];
+    for (const s of sorted) {
+      await u.click(`.rank-row[data-road-id="${s.id}"]`);
+      await settle(u, 1200);
+      const r = await u.evaluate(() => window.__atlas.rider());
+      const panel = await u.textContent('#detail');
+      const d = r.lngLat ? distToRoadM(r.lngLat, s.id) : null;
+      per.push({ id: s.id, visible: r.visible, active: r.activeId, onRoad_m: d === null ? null : +d.toFixed(2), z: r.world ? +r.world.z.toFixed(1) : null, progress: +r.progress.toFixed(4), panelUnchanged: !/Vận tốc trung bình/.test(panel) && panel.includes(fmtPct(s.reported_rate_pct)) });
+      if (s.id === 'truong-dinh') await u.screenshot({ path: join(SHOTS, '11-rider-truong-dinh.png') });
+    }
+    record('U1. Rider xuất hiện trên phần nổi của cả 10 tuyến, panel top 10 không đổi',
+      per.every((p) => p.visible && p.active === p.id && p.onRoad_m !== null && p.onRoad_m <= 3 && p.z > 0 && p.panelUnchanged), JSON.stringify(per));
+
+    // U2. Lifecycle: đổi nhanh → đúng 1 rider; Tổng quan/Toàn vùng/Esc → ẩn ngay
+    for (const id of ['truong-dinh', '3-thang-2', 'hem-373-ly-thuong-kiet']) { await u.click(`.rank-row[data-road-id="${id}"]`); await u.waitForTimeout(150); }
+    await settle(u, 800);
+    const one = await u.evaluate(() => ({ r: window.__atlas.rider(), vis: window.__atlas.visibleMeshes() }));
+    await u.click('#btn-region');
+    await u.waitForTimeout(60);
+    const afterRegion = await u.evaluate(() => window.__atlas.rider());
+    await u.click('#btn-overview');
+    await u.waitForTimeout(60);
+    const afterReset = await u.evaluate(() => window.__atlas.rider());
+    record('U2. Đổi nhanh 3 tuyến → 1 rider/1 đường nổi; Toàn vùng & Tổng quan ẩn rider ngay',
+      one.r.activeId === 'hem-373-ly-thuong-kiet' && one.vis.join() === 'hem-373-ly-thuong-kiet' && !afterRegion.visible && afterRegion.activeId === null && !afterReset.visible,
+      JSON.stringify({ active: one.r.activeId, vis: one.vis, afterRegion: afterRegion.activeId, afterReset: afterReset.visible }));
+    await settle(u, 400);
+
+    // U3. Pan/zoom không reset xe
+    await u.click('.rank-row[data-road-id="truong-dinh"]');
+    await settle(u, 1500);
+    const p0 = await u.evaluate(() => window.__atlas.rider().elapsedMs);
+    await u.evaluate(() => window.__atlas.map.zoomTo(window.__atlas.map.getZoom() + 0.6, { duration: 0 }));
+    await u.mouse.move(1000, 600); await u.mouse.down(); await u.mouse.move(900, 560, { steps: 5 }); await u.mouse.up();
+    await u.waitForTimeout(500);
+    const p1 = await u.evaluate(() => ({ e: window.__atlas.rider().elapsedMs, a: window.__atlas.rider().activeId }));
+    record('U3. Pan/zoom không reset lượt chạy', p1.a === 'truong-dinh' && p1.e > p0, `trước ${p0.toFixed(0)} ms → sau ${p1.e.toFixed(0)} ms`);
+
+    // U4. Explorer
+    const xIds = await u.evaluate(() => window.__atlas.explorerIds());
+    if (!xIds.length) {
+      record('U4. Explorer: chưa có dữ liệu (lớp mới không chạy, top 10 vẫn hoạt động)', true, '0 tuyến');
+    } else {
+      await u.keyboard.press('Escape');
+      await settle(u, 300);
+      // chọn một tuyến explorer có đoạn đủ dài, cách xa mọi tuyến top 10
+      const cand = await u.evaluate(([ids]) => {
+        for (const id of ids) {
+          const r = window.__atlas.explorerRoad(id);
+          const l = r.coordinates.reduce((a, b) => (b.length > a.length ? b : a));
+          if (l.length < 3) continue;
+          const m = l[Math.floor(l.length / 2)];
+          return { id, name: r.name, mean: r.mean, pt: m };
+        }
+        return null;
+      }, [xIds.slice(0, 400)]);
+      const tryPoint = async (pt) => {
+        await u.evaluate((pt) => window.__atlas.map.jumpTo({ center: pt, zoom: 17, pitch: 0, bearing: 0 }), pt);
+        await u.waitForTimeout(1500);
+        return u.evaluate((pt) => { const q = window.__atlas.map.project(pt); const r = document.querySelector('#map').getBoundingClientRect(); return { x: q.x + r.left, y: q.y + r.top }; }, pt);
+      };
+      const sp = await tryPoint(cand.pt);
+      await u.mouse.move(sp.x, sp.y);
+      await u.waitForTimeout(250);
+      const hov = await u.evaluate(() => window.__atlas.hovered());
+      await u.mouse.move(sp.x + 160, sp.y + 140);
+      await u.waitForTimeout(250);
+      const hovOff = await u.evaluate(() => window.__atlas.hovered());
+      record('U4. Hover tuyến có dữ liệu → sáng đúng tuyến; rời chuột → tắt; không mở panel/nâng',
+        hov.explorer === cand.id && hovOff.explorer !== cand.id && (await u.evaluate(() => document.querySelector('#detail').hidden && window.__atlas.visibleMeshes().length === 0)),
+        JSON.stringify({ id: cand.id, hov, hovOff }));
+      await u.mouse.click(sp.x, sp.y);
+      await settle(u, 1500);
+      const xs = await u.evaluate(() => ({ sel: window.__atlas.selectedExplorer, top: window.__atlas.selected, vis: window.__atlas.visibleMeshes(), r: window.__atlas.rider(), panel: document.querySelector('#detail').textContent.replace(/\s+/g, ' ').trim(), pressed: document.querySelectorAll('.rank-row[aria-pressed="true"]').length }));
+      const expectKmh = new Intl.NumberFormat('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(cand.mean) + ' km/h';
+      const panelOk = xs.panel.includes(cand.name) && xs.panel.includes(expectKmh) && !/Hạng|%|bản ghi|ùn tắc|Tổng|km\b(?!\/h)|giây|phút/.test(xs.panel.replace('Màu xanh chỉ đánh dấu tuyến đang được chọn, không thể hiện mức độ ùn tắc hay tốc độ tốt.', ''));
+      await u.screenshot({ path: join(SHOTS, '12-explorer-selected.png') });
+      record('U5. Click tuyến explorer → nổi xanh + rider; panel chỉ có tên + vận tốc trung bình; sidebar không active',
+        xs.sel === cand.id && xs.top === null && xs.vis.join() === `x:${cand.id}` && xs.r.activeId === `x:${cand.id}` && xs.r.visible && panelOk && xs.pressed === 0,
+        JSON.stringify({ ...xs, panel: xs.panel.slice(0, 160), expectKmh }));
+      // chuỗi top10 → explorer → top10 → Esc
+      await u.click('.rank-row[data-road-id="to-hien-thanh"]');
+      await settle(u, 1200);
+      const back = await u.evaluate(() => ({ sel: window.__atlas.selectedExplorer, top: window.__atlas.selected, vis: window.__atlas.visibleMeshes(), r: window.__atlas.rider().activeId, panel: document.querySelector('#detail').textContent }));
+      await u.evaluate((id) => window.__atlas.selectExplorer(id), cand.id);
+      await u.waitForTimeout(200);
+      await u.keyboard.press('Escape');
+      await settle(u, 600);
+      const end = await u.evaluate(() => ({ sel: window.__atlas.selectedExplorer, top: window.__atlas.selected, vis: window.__atlas.visibleMeshes(), r: window.__atlas.rider(), hidden: document.querySelector('#detail').hidden }));
+      record('U6. Chuỗi explorer → top 10 → explorer → Esc: không sót đường nổi, highlight hay rider',
+        back.sel === null && back.top === 'to-hien-thanh' && back.vis.join() === 'to-hien-thanh' && back.r === 'to-hien-thanh' && /27,92%/.test(back.panel)
+        && end.sel === null && end.top === null && end.vis.length === 0 && !end.r.visible && end.hidden,
+        JSON.stringify({ back: { ...back, panel: undefined }, end }));
+      // hover vùng không có dữ liệu
+      await u.evaluate(() => window.__atlas.map.jumpTo({ center: [106.74, 10.70], zoom: 15 }));
+      await u.waitForTimeout(800);
+      await u.mouse.move(1100, 540);
+      await u.waitForTimeout(250);
+      const none = await u.evaluate(() => window.__atlas.hovered());
+      record('U7. Hover nơi không có tuyến dữ liệu: không hiệu ứng', none.explorer === null && none.top10 === null, JSON.stringify(none));
+    }
+    record('U. Không có lỗi console (nâng cấp)', uErr.length === 0, uErr.slice(0, 4).join(' | '));
+    await u.context().close();
+  }
+  // U8. Một lượt thực 120 s (đồng hồ thật) trên Trương Định
+  if (process.env.E2E_SKIP_LONG !== '1') {
+    const { page: lp } = await openPage({ width: 1440, height: 900 });
+    await waitReady(lp);
+    await lp.click('.rank-row[data-road-id="truong-dinh"]');
+    await lp.waitForFunction(() => window.__atlas.rider().activeId === 'truong-dinh', null, { timeout: 15000 });
+    const t0 = Date.now();
+    await lp.waitForTimeout(60000);
+    const mid = await lp.evaluate(() => window.__atlas.rider());
+    await lp.screenshot({ path: join(SHOTS, '13-rider-truong-dinh-60s.png') });
+    await lp.waitForTimeout(62000);
+    const fin = await lp.evaluate(() => ({ r: window.__atlas.rider(), end: window.__atlas.riderPath('truong-dinh').end }));
+    const wall = (Date.now() - t0) / 1000;
+    const kx = 111320 * Math.cos((10.78 * Math.PI) / 180);
+    const endErr = Math.hypot((fin.r.lngLat[0] - fin.end[0]) * kx, (fin.r.lngLat[1] - fin.end[1]) * 110574);
+    record('U8. Lượt thực 120 s: ~nửa đường ở 60 s, tới cuối và dừng ở 120 s',
+      Math.abs(mid.progress - 0.5) < 0.02 && fin.r.progress === 1 && endErr < 1 && fin.r.visible,
+      `60 s: tiến độ ${mid.progress.toFixed(4)} (${mid.distance.toFixed(0)}/${mid.pathLength.toFixed(0)} m); ${wall.toFixed(0)} s: tiến độ ${fin.r.progress}, cách điểm cuối ${endErr.toFixed(2)} m`);
+    await lp.context().close();
+  }
+  // U9. Thiếu file explorer → dashboard cũ vẫn chạy
+  {
+    const { page: nx, consoleErrors: nxErr } = await openPage({ width: 1440, height: 900 }, {
+      route: (p) => p.route(/explorer_(roads|statistics)/, (r) => r.fulfill({ status: 404, body: 'nf' })),
+    });
+    await waitReady(nx);
+    const st = await nx.evaluate(() => ({ rows: document.querySelectorAll('.rank-row').length, x: window.__atlas.explorerIds().length, loading: !document.querySelector('#loading').hidden, notice: !document.querySelector('#notice').hidden }));
+    await nx.click('.rank-row[data-road-id="3-thang-2"]');
+    await settle(nx, 1200);
+    const r = await nx.evaluate(() => window.__atlas.rider());
+    record('U9. Thiếu dữ liệu explorer: top 10 + rider vẫn hoạt động, không kẹt tải, không overlay lỗi',
+      st.rows === 10 && st.x === 0 && !st.loading && !st.notice && r.visible && nxErr.filter((e) => !/404/.test(e)).length === 0, JSON.stringify(st));
+    await nx.context().close();
+  }
+
   // ------------------------------------------------------------ 8. lỗi mạng / dữ liệu
   {
     const { page: off, consoleErrors: offErr } = await openPage({ width: 1440, height: 900 }, {

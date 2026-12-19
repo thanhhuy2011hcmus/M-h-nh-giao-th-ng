@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Rider model preview</title>
+    <style>
+      html, body { margin: 0; background: #0f161b; color: #dde5e5; font: 13px system-ui, sans-serif; }
+      .row { display: flex; gap: 8px; padding: 8px; }
+      figure { margin: 0; } figcaption { padding: 4px 2px; color: #899ba3; }
+      canvas { display: block; background: #17232a; }
+    </style>
+  </head>
+  <body>
+    <!-- Trang kiểm tra mô hình riêng (chỉ dùng khi phát triển/kiểm thử, không nằm trong bản build). -->
+    <div class="row" id="row"></div>
+    <script type="module" src="./rider-preview.ts"></script>
+  </body>
+</html>

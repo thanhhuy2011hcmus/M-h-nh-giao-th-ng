@@ -365,6 +365,13 @@ button { font: inherit; color: inherit; }
 .text-btn:hover { color: var(--ink); border-color: var(--muted); }
 .text-btn[aria-pressed='true'] { color: var(--ink); border-color: var(--road-color, var(--orange)); }
 
+/* ---- Road Explorer: biến thể panel tối giản (chỉ tên + vận tốc trung bình); scope riêng, không đổi panel cũ */
+.detail[data-status='explorer'] .d-explorer { margin-top: 14px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
 /* ------------------------------------------------------------------ notices */
 /* Góc trên trái, dưới thanh công cụ — không che panel chi tiết ở bên phải. */
 .notice {

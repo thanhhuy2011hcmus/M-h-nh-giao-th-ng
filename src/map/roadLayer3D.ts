@@ -8,7 +8,8 @@
  */
 import type { CustomLayerInterface, CustomRenderMethodInput, Map as MlMap } from 'maplibre-gl';
 import * as THREE from 'three';
-import type { RoadRecord } from '../types';
+import type { LngLat, RoadRecord } from '../types';
+import { createRider, type RiderHandle } from './riderModel';
 import {
   analyzeShape, buildRibbon, fromLocal, makeFrame, metersPerPixel, sampleAlong, toLocal,
   type LocalFrame, type Shape, type Vec2,
@@ -119,6 +120,10 @@ export interface RoadGeometryInfo {
 /** Pixel CSS cho bề rộng/độ dày của dải nổi — bề rộng trình diễn, không phải bề rộng thật của đường. */
 const RIBBON_WIDTH_PX = 7;
 const RIBBON_THICKNESS_PX = 4;
+/** Chiều cao trình diễn của nhân vật xe máy trên màn hình (px) — không phải kích thước thật. */
+const RIDER_PX = 40;
+/** Số mesh tuyến explorer tối đa giữ trên GPU cùng lúc. */
+const MAX_DYNAMIC = 3;
 
 export class FloatingRoadsLayer implements CustomLayerInterface {
   readonly id = 'floating-roads';
@@ -150,7 +155,11 @@ export class FloatingRoadsLayer implements CustomLayerInterface {
   }
 
   private buildGroup(r: RoadRecord): void {
-    const lines = r.feature!.geometry.coordinates.map((l) => l.map((p) => toLocal(this.frame, p)));
+    this.buildGroupFrom(r.stat.id, r.feature!.geometry.coordinates, r.color);
+  }
+
+  private buildGroupFrom(id: string, coords: LngLat[][], colorHex: string): void {
+    const lines = coords.map((l) => l.map((p) => toLocal(this.frame, p)));
     const shape = analyzeShape(lines);
     // Độ nâng trình diễn tỷ lệ với kích thước tuyến (≈ 7% trục chính), không mã hoá dữ liệu.
     const liftHeight = Math.min(1100, Math.max(45, shape.majorExtent * 0.07));
@@ -165,7 +174,7 @@ export class FloatingRoadsLayer implements CustomLayerInterface {
     geo.setAttribute('aComp', new THREE.BufferAttribute(rb.comp, 1));
     geo.setIndex(new THREE.BufferAttribute(rb.index, 1));
 
-    const color = new THREE.Color(r.color);
+    const color = new THREE.Color(colorHex);
     const shared = {
       uWidth: { value: 20 }, uThickness: { value: 8 }, uLift: { value: 0 }, uExplode: { value: 0 },
       uColor: { value: color }, uOpacity: { value: 1 }, uGlow: { value: 1 },
@@ -211,11 +220,98 @@ export class FloatingRoadsLayer implements CustomLayerInterface {
     object.visible = false;
     this.scene.add(object);
     const componentCount = lines.length;
-    this.groups.set(r.stat.id, {
-      id: r.stat.id, object, solidU, haloU, leaderU, disposables: [geo, lgeo, solidMat, haloMat, lmat],
+    this.groups.set(id, {
+      id, object, solidU, haloU, leaderU, disposables: [geo, lgeo, solidMat, haloMat, lmat],
       shape, liftHeight, lift: 0, opacity: 1, explode: 0, componentCount,
     });
-    this.info.set(r.stat.id, { shape, liftHeight, componentCount, localLines: lines });
+    this.info.set(id, { shape, liftHeight, componentCount, localLines: lines });
+  }
+
+  // ------------------------------------------------------------------ nhóm động (tuyến explorer)
+  /** Thứ tự sử dụng các nhóm động (tuyến ngoài top 10) — chỉ giữ tối đa MAX_DYNAMIC nhóm trên GPU. */
+  private readonly dynamicOrder: string[] = [];
+
+  /**
+   * Dựng (hoặc tái sử dụng) mesh nổi cho một tuyến ngoài top 10 khi nó được chọn. Không dựng mesh cho toàn
+   * mạng đường; nhóm cũ không còn hiển thị bị giải phóng khi vượt giới hạn.
+   */
+  ensureDynamicGroup(id: string, coords: LngLat[][], colorHex: string): RoadGeometryInfo {
+    if (!this.groups.has(id)) {
+      this.buildGroupFrom(id, coords, colorHex);
+      this.dynamicOrder.push(id);
+    } else {
+      const i = this.dynamicOrder.indexOf(id);
+      if (i >= 0) { this.dynamicOrder.splice(i, 1); this.dynamicOrder.push(id); }
+    }
+    while (this.dynamicOrder.length > MAX_DYNAMIC) {
+      const victim = this.dynamicOrder.find((v) => v !== id && !this.groups.get(v)?.object.visible);
+      if (!victim) break;
+      this.disposeGroup(victim);
+      this.dynamicOrder.splice(this.dynamicOrder.indexOf(victim), 1);
+    }
+    return this.info.get(id)!;
+  }
+
+  private disposeGroup(id: string): void {
+    const g = this.groups.get(id);
+    if (!g) return;
+    this.scene.remove(g.object);
+    g.disposables.forEach((d) => d.dispose());
+    this.groups.delete(id);
+    this.info.delete(id);
+  }
+
+  // ------------------------------------------------------------------ nhân vật xe máy
+  private riderHandle: RiderHandle | null = null;
+  private riderPose: { id: string; x: number; y: number; comp: number; heading: number; wheel: number } | null = null;
+  /** Ẩn nhân vật (chỉ dùng cho ảnh so sánh hồi quy). */
+  debugHideRider = false;
+
+  /** Đặt tư thế nhân vật trên tuyến `id` (toạ độ cục bộ của tâm mặt trên); null = ẩn ngay. */
+  setRiderPose(pose: { id: string; x: number; y: number; comp: number; heading: number; wheel: number } | null): void {
+    this.riderPose = pose;
+    if (pose && !this.riderHandle) {
+      this.riderHandle = createRider();
+      this.riderHandle.root.visible = false;
+      this.scene.add(this.riderHandle.root);
+    }
+    if (!pose && this.riderHandle) this.riderHandle.root.visible = false;
+  }
+
+  /** Chiều dài tham chiếu tối thiểu dùng để giới hạn kích thước xe trên tuyến rất ngắn (đặt bởi controller). */
+  riderMaxHeightM = Infinity;
+
+  riderVisible(): boolean {
+    return Boolean(this.riderHandle?.root.visible);
+  }
+
+  /** Vị trí thế giới (cục bộ) hiện tại của nhân vật — phục vụ kiểm thử. */
+  riderWorld(): { x: number; y: number; z: number; scale: number; roadTopZ: number } | null {
+    const r = this.riderHandle;
+    if (!r || !r.root.visible) return null;
+    return { x: r.root.position.x, y: r.root.position.y, z: r.root.position.z, scale: r.root.scale.x, roadTopZ: r.root.position.z };
+  }
+
+  private updateRider(mpp: number): void {
+    const r = this.riderHandle, pose = this.riderPose;
+    if (!r) return;
+    const g = pose ? this.groups.get(pose.id) : undefined;
+    // Chỉ hiện khi tuyến đã nâng ổn định và không ở chế độ tách hình học.
+    if (!pose || !g || !g.object.visible || g.lift < 0.999 || g.explode > 0.01 || this.debugHideRider) {
+      r.root.visible = false;
+      return;
+    }
+    const thickness = g.solidU.uThickness.value as number;
+    // Cùng công thức z với shader của dải đường: lift + comp·(explode + 4% độ dày) + độ dày (mặt trên).
+    const roadTop = (g.solidU.uLift.value as number) + pose.comp * ((g.solidU.uExplode.value as number) + thickness * 0.04) + thickness;
+    // Kích thước trình diễn: ≈ RIDER_PX pixel chiều cao trên màn hình, giới hạn theo độ dài tuyến.
+    const hM = Math.min(Math.max(RIDER_PX * mpp, 2), this.riderMaxHeightM);
+    const s = hM / r.height;
+    r.root.position.set(pose.x, pose.y, roadTop + 0.002 * hM);
+    r.root.rotation.set(0, 0, pose.heading);
+    r.root.scale.setScalar(s);
+    for (const w of r.wheels) w.rotation.z = -pose.wheel;
+    r.root.visible = true;
   }
 
   onAdd(map: MlMap, gl: WebGLRenderingContext | WebGL2RenderingContext): void {
@@ -234,6 +330,8 @@ export class FloatingRoadsLayer implements CustomLayerInterface {
   destroy(): void {
     for (const g of this.groups.values()) g.disposables.forEach((d) => d.dispose());
     this.groups.clear();
+    this.riderHandle?.dispose();
+    this.riderHandle = null;
   }
 
   localToLngLat = (p: Vec2): [number, number] => fromLocal(this.frame, p);
@@ -296,6 +394,7 @@ export class FloatingRoadsLayer implements CustomLayerInterface {
       g.solidU.uWidth.value = RIBBON_WIDTH_PX * mpp;
       g.solidU.uThickness.value = RIBBON_THICKNESS_PX * mpp;
     }
+    this.updateRider(mpp);
     this.mainM.fromArray(args.defaultProjectionData.mainMatrix as unknown as number[]);
     this.camera.projectionMatrix.copy(this.mainM).multiply(this.localM);
     this.lastMatrix.copy(this.camera.projectionMatrix);

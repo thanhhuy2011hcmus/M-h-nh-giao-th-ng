@@ -1,5 +1,6 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './styles.css';
+import type { Geometry } from 'geojson';
 import maplibregl, { type Map as MlMap, type MapMouseEvent, type PaddingOptions } from 'maplibre-gl';
 import { loadAtlasData } from './data';
 import { fmtInt } from './format';
@@ -13,6 +14,10 @@ import { RankingPanel } from './ui/rankingPanel';
 import { RoadDetail } from './ui/roadDetail';
 import { renderLegend } from './ui/legend';
 import { PresentationMode } from './ui/presentationMode';
+import { RiderController } from './map/riderController';
+import { buildRiderPath, type RiderPath } from './map/riderPath';
+import { loadExplorer, type ExplorerData } from './explorer/explorerData';
+import { addExplorerLayers, EXPLORER_GREEN, setExplorerState, XL } from './explorer/explorerLayer';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -100,6 +105,32 @@ function start(data: AtlasData): void {
   const anim = new AnimationController(() => map.triggerRepaint());
   const reduced = () => reducedMotionMq.matches;
 
+  // ---------------------------------------------------------------- nhân vật xe máy (một lượt / tuyến đang chọn)
+  const riderPaths = new Map<string, RiderPath | null>();
+  const rider = new RiderController(layer3d, () => map.triggerRepaint(), reduced);
+  const pathFor = (gid: string): RiderPath | null => {
+    if (!riderPaths.has(gid)) {
+      const info = layer3d.info.get(gid);
+      riderPaths.set(gid, info ? buildRiderPath(info.localLines) : null);
+    }
+    return riderPaths.get(gid) ?? null;
+  };
+  /** Chỉ gọi khi hiệu ứng nâng đã ổn định (onDone của tween nâng). */
+  const startRider = (gid: string) => {
+    const p = pathFor(gid);
+    if (p) rider.start(gid, p);
+  };
+
+  // ---------------------------------------------------------------- Road Explorer (tuyến có dữ liệu ngoài top 10)
+  let explorer: ExplorerData | null = null;
+  let selectedX: string | null = null;
+  let hoveredX: string | null = null;
+  const xgid = (rid: string) => `x:${rid}`;
+  const setX = (rid: string, st: Record<string, number>) => {
+    const r = explorer?.byId.get(rid);
+    if (r) setExplorerState(map, r.featureId, st);
+  };
+
   const getPadding = (): PaddingOptions => {
     const stage = $('stage').getBoundingClientRect();
     if (mobileMq.matches) {
@@ -158,6 +189,8 @@ function start(data: AtlasData): void {
   function select(id: string): void {
     const rec = data.byId.get(id);
     if (!rec) return;
+    rider.stop();
+    clearExplorerSelection();
     const prev = selected;
     selected = id;
     // 1. Trạng thái + UI phản hồi ngay, không chờ animation.
@@ -187,19 +220,89 @@ function start(data: AtlasData): void {
     camera.focus(plan, reduced());
     // 4. Nâng tuyến.
     layer3d.setGlow(id, 1);
-    if (reduced()) anim.set(`lift:${id}`, 1, (v) => applyLift(id, v));
-    else anim.to(`lift:${id}`, 1, { duration: T.lift, delay: T.liftDelay, easing: easeOutCubic, onUpdate: (v) => applyLift(id, v) });
+    if (reduced()) {
+      anim.set(`lift:${id}`, 1, (v) => applyLift(id, v));
+      startRider(id);
+    } else {
+      anim.to(`lift:${id}`, 1, {
+        duration: T.lift, delay: T.liftDelay, easing: easeOutCubic, onUpdate: (v) => applyLift(id, v),
+        // 5. Xe máy xuất hiện ở đầu tuyến khi đường đã nâng ổn định.
+        onDone: () => { if (selected === id) startRider(id); },
+      });
+    }
+  }
+
+  // ---------------------------------------------------------------- chọn tuyến explorer
+  const applyLiftX = (rid: string, v: number) => {
+    layer3d.setLift(xgid(rid), v);
+    setX(rid, { lift: v });
+  };
+  function lowerExplorer(rid: string): void {
+    if (reduced()) anim.set(`lift:${xgid(rid)}`, 0, (v) => applyLiftX(rid, v));
+    else anim.to(`lift:${xgid(rid)}`, 0, { duration: T.lower, easing: easeInOutCubic, onUpdate: (v) => applyLiftX(rid, v) });
+    setX(rid, { selected: 0 });
+  }
+  function clearExplorerSelection(): void {
+    if (!selectedX) return;
+    lowerExplorer(selectedX);
+    selectedX = null;
+  }
+  function selectExplorer(rid: string): void {
+    const road = explorer?.byId.get(rid);
+    if (!road) return;
+    rider.stop();
+    if (selected) {
+      const prev = selected;
+      selected = null;
+      lower(prev);
+      ranking.setSelected(null);
+    }
+    if (selectedX && selectedX !== rid) lowerExplorer(selectedX);
+    selectedX = rid;
+    const gid = xgid(rid);
+    const info = layer3d.ensureDynamicGroup(gid, road.coordinates, EXPLORER_GREEN);
+    detail.showExplorer(road.name, road.meanVelocityKmh, EXPLORER_GREEN);
+    app.classList.add('has-selection');
+    scopeNote.hidden = true;
+    if (hoveredX) setX(hoveredX, { hover: 0 });
+    setX(rid, { selected: 1, hover: 0 });
+    // Cùng chuỗi hiệu ứng như top 10: làm mờ, camera, nâng, rồi xe máy.
+    if (reduced()) anim.set('dim', 1, applyDim);
+    else anim.to('dim', 1, { duration: T.dim, onUpdate: applyDim });
+    const plan = planCamera(
+      { shape: info.shape, liftHeight: info.liftHeight, localLines: info.localLines, toLngLat: layer3d.localToLngLat },
+      { width: $('stage').clientWidth, height: $('stage').clientHeight, padding: getPadding() },
+    );
+    camera.focus(plan, reduced());
+    layer3d.setGlow(gid, 1);
+    if (reduced()) {
+      anim.set(`lift:${gid}`, 1, (v) => applyLiftX(rid, v));
+      startRider(gid);
+    } else {
+      anim.to(`lift:${gid}`, 1, {
+        duration: T.lift, delay: T.liftDelay, easing: easeOutCubic, onUpdate: (v) => applyLiftX(rid, v),
+        onDone: () => { if (selectedX === rid) startRider(gid); },
+      });
+    }
+  }
+  function toggleExplorer(rid: string): void {
+    if (selectedX === rid) deselect();
+    else selectExplorer(rid);
   }
 
   function deselect(): void {
-    if (!selected) {
+    rider.stop();
+    if (!selected && !selectedX) {
       camera.overview(overviewBounds, reduced());
       return;
     }
-    const prev = selected;
-    selected = null;
-    lower(prev);
-    ranking.setSelected(null);
+    if (selected) {
+      const prev = selected;
+      selected = null;
+      lower(prev);
+      ranking.setSelected(null);
+    }
+    clearExplorerSelection();
     detail.hide();
     app.classList.remove('has-selection');
     if (reduced()) anim.set('dim', 0, applyDim);
@@ -213,27 +316,54 @@ function start(data: AtlasData): void {
     else select(id);
   }
 
-  // ---------------------------------------------------------------- map picking
-  /** Chọn tuyến gần con trỏ nhất trong số các tuyến dưới vùng chạm — tránh chọn nhầm hẻm thành đường lớn. */
-  function pick(e: MapMouseEvent, radius: number): string | null {
-    const p = e.point;
-    const feats = map.queryRenderedFeatures([[p.x - radius, p.y - radius], [p.x + radius, p.y + radius]], { layers: [L.hit] });
-    const ids = [...new Set(feats.map((f) => f.properties?.road_id as string))].filter(Boolean);
-    if (ids.length <= 1) return ids[0] ?? null;
-    let best: string | null = null, bestD = Infinity;
-    for (const id of ids) {
-      const lines = data.byId.get(id)?.feature?.geometry.coordinates ?? [];
-      for (const l of lines) {
-        let a = map.project(l[0] as [number, number]);
-        for (let i = 1; i < l.length; i++) {
-          const b = map.project(l[i] as [number, number]);
-          const d = pointSegDist([p.x, p.y], [a.x, a.y] as Vec2, [b.x, b.y] as Vec2);
-          if (d < bestD) { bestD = d; best = id; }
-          a = b;
-        }
+  // ---------------------------------------------------------------- map picking (bộ phân giải lựa chọn duy nhất)
+  type Pick = { kind: 'top10' | 'explorer'; id: string } | null;
+  /** Khoảng cách pixel từ con trỏ tới hình học (đã cắt theo tile) của một feature trả về từ queryRenderedFeatures. */
+  function screenDist(geom: Geometry, p: { x: number; y: number }): number {
+    const lines = geom.type === 'LineString' ? [geom.coordinates] : geom.type === 'MultiLineString' ? geom.coordinates : [];
+    let best = Infinity;
+    for (const l of lines) {
+      if (!l.length) continue;
+      let a = map.project(l[0] as [number, number]);
+      if (l.length === 1) best = Math.min(best, Math.hypot(a.x - p.x, a.y - p.y));
+      for (let i = 1; i < l.length; i++) {
+        const b = map.project(l[i] as [number, number]);
+        best = Math.min(best, pointSegDist([p.x, p.y], [a.x, a.y] as Vec2, [b.x, b.y] as Vec2));
+        a = b;
       }
     }
     return best;
+  }
+  /**
+   * Tuyến gần con trỏ nhất trong vùng chạm — tránh chọn nhầm hẻm thành đường lớn. Top 10 luôn được ưu tiên
+   * khi cách con trỏ gần ngang tuyến explorer (≤ 1,5 px) — đúng trường hợp hình học trùng nhau.
+   */
+  function pickAt(p: { x: number; y: number }, radius: number): Pick {
+    const layers: string[] = [L.hit];
+    if (explorer && map.getLayer(XL.hit)) layers.push(XL.hit);
+    const feats = map.queryRenderedFeatures([[p.x - radius, p.y - radius], [p.x + radius, p.y + radius]], { layers });
+    let top: Pick = null, topD = Infinity, ex: Pick = null, exD = Infinity;
+    for (const f of feats) {
+      const id = f.properties?.road_id as string | undefined;
+      if (!id) continue;
+      const isTop = f.layer.id === L.hit;
+      const d = screenDist(f.geometry, p);
+      if (isTop && d < topD) { topD = d; top = { kind: 'top10', id }; }
+      if (!isTop && d < exD && explorer?.byId.has(id)) { exD = d; ex = { kind: 'explorer', id }; }
+    }
+    if (top && topD <= exD + 1.5) return top;
+    return ex ?? top;
+  }
+  function setXHover(rid: string | null): void {
+    if (hoveredX === rid) return;
+    if (hoveredX) setX(hoveredX, { hover: 0 });
+    hoveredX = rid;
+    if (rid && rid !== selectedX) setX(rid, { hover: 1 });
+  }
+  function applyHover(pk: Pick): void {
+    setHover(pk?.kind === 'top10' ? pk.id : null);
+    setXHover(pk?.kind === 'explorer' ? pk.id : null);
+    map.getCanvas().style.cursor = pk ? 'pointer' : '';
   }
 
   const onStyleLoad = () => {
@@ -245,6 +375,10 @@ function start(data: AtlasData): void {
       const id = r.stat.id;
       setState(id, { dim: selected && id !== selected ? anim.get('dim') : 0, selected: id === selected ? 1 : 0, lift: anim.get(`lift:${id}`) });
     }
+    if (explorer) {
+      addExplorerLayers(map, explorer, L.shadow);
+      if (selectedX) setX(selectedX, { selected: 1, lift: anim.get(`lift:${xgid(selectedX)}`) });
+    }
   };
   map.on('style.load', onStyleLoad);
   map.once('load', () => {
@@ -253,15 +387,34 @@ function start(data: AtlasData): void {
     scopeNote.hidden = !overviewNote;
   });
 
-  map.on('mousemove', L.hit, (e) => setHover(pick(e, 6)));
-  map.on('mouseleave', L.hit, () => setHover(null));
+  // Hover: throttle bằng requestAnimationFrame; chỉ đổi trạng thái khi road_id thay đổi; không gọi mạng.
+  let hoverRaf = 0;
+  let hoverPt: { x: number; y: number } | null = null;
+  map.on('mousemove', (e: MapMouseEvent) => {
+    hoverPt = e.point;
+    if (hoverRaf) return;
+    hoverRaf = requestAnimationFrame(() => {
+      hoverRaf = 0;
+      if (hoverPt) applyHover(pickAt(hoverPt, 6));
+    });
+  });
+  map.getCanvas().addEventListener('mouseleave', () => { hoverPt = null; applyHover(null); });
   map.on('click', (e) => {
-    const id = pick(e, e.originalEvent instanceof PointerEvent && e.originalEvent.pointerType === 'touch' ? 16 : 8);
-    if (id) toggleSelect(id);
+    const pk = pickAt(e.point, e.originalEvent instanceof PointerEvent && e.originalEvent.pointerType === 'touch' ? 16 : 8);
+    if (!pk) return;
+    if (pk.kind === 'top10') toggleSelect(pk.id);
+    else toggleExplorer(pk.id);
+  });
+
+  // Lớp explorer tải độc lập: không chặn khởi tạo top 10; thiếu file → bỏ qua.
+  void loadExplorer(data.roads.map((r) => r.stat.road_name)).then((d) => {
+    explorer = d;
+    if (d && map.getSource(SRC)) addExplorerLayers(map, d, L.shadow);
   });
 
   $('btn-overview').addEventListener('click', () => deselect());
   $('btn-region').addEventListener('click', () => {
+    rider.stop();
     camera.overview(regionBounds, reduced(), { pitch: 20 });
     scopeNote.hidden = true;
   });
@@ -297,6 +450,7 @@ function start(data: AtlasData): void {
   });
   window.addEventListener('pagehide', () => {
     anim.dispose();
+    rider.dispose();
     layer3d.destroy();
   });
 
@@ -308,9 +462,32 @@ function start(data: AtlasData): void {
     reset: () => deselect(),
     liftOf: (id: string) => anim.get(`lift:${id}`),
     animating: () => anim.isAnimating() || map.isMoving(),
-    visibleMeshes: () => data.roads.filter((r) => anim.get(`lift:${r.stat.id}`) > 0.002).map((r) => r.stat.id),
+    visibleMeshes: () => [
+      ...data.roads.filter((r) => anim.get(`lift:${r.stat.id}`) > 0.002).map((r) => r.stat.id),
+      ...(explorer?.roads ?? []).filter((r) => anim.get(`lift:${xgid(r.roadId)}`) > 0.002).map((r) => xgid(r.roadId)),
+    ],
     usingFallback,
     gpuStats: () => layer3d.stats(),
+    // --- nâng cấp: rider + explorer
+    get selectedExplorer() { return selectedX; },
+    selectExplorer: (rid: string) => toggleExplorer(rid),
+    explorerIds: () => (explorer?.roads ?? []).map((r) => r.roadId),
+    explorerRoad: (rid: string) => {
+      const r = explorer?.byId.get(rid);
+      return r ? { name: r.name, mean: r.meanVelocityKmh, coordinates: r.coordinates } : null;
+    },
+    hovered: () => ({ top10: hovered, explorer: hoveredX }),
+    rider: () => ({
+      activeId: rider.activeId, progress: rider.progress, elapsedMs: rider.activeElapsedMs,
+      distance: rider.distance, visible: layer3d.riderVisible(), world: layer3d.riderWorld(),
+      lngLat: (() => { const w = layer3d.riderWorld(); return w ? layer3d.localToLngLat([w.x, w.y]) : null; })(),
+      pathLength: rider.activeId ? pathFor(rider.activeId)?.length ?? null : null,
+    }),
+    riderPath: (gid: string) => {
+      const p = pathFor(gid);
+      return p ? { length: p.length, coverage: p.coverage, components: p.componentCount, start: layer3d.localToLngLat(p.points[0]), end: layer3d.localToLngLat(p.points[p.points.length - 1]) } : null;
+    },
+    debugHideRider: (on: boolean) => { layer3d.debugHideRider = on; map.triggerRepaint(); },
   };
 }
 
