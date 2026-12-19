@@ -122,6 +122,17 @@ const RIBBON_WIDTH_PX = 7;
 const RIBBON_THICKNESS_PX = 4;
 /** Chiều cao trình diễn của nhân vật xe máy trên màn hình (px) — không phải kích thước thật. */
 const RIDER_PX = 40;
+/**
+ * Kích thước chiếu chuẩn của nhân vật (px CSS, cạnh lớn nhất của hộp bao trên màn hình): đo từ nhân vật trên
+ * Trương Định ở góc nhìn mặc định ngay sau khi chọn đường. Áp dụng thống nhất cho mọi tuyến.
+ */
+const RIDER_REF_SCREEN_PX = 60;
+/** Phản ứng nhẹ theo zoom của người dùng: kích thước × 2^(Δzoom × k), giới hạn trong [MIN, MAX] × chuẩn. */
+const RIDER_ZOOM_RESPONSE = 0.35;
+const RIDER_MIN_FACTOR = 0.6;
+const RIDER_MAX_FACTOR = 1.6;
+/** Hộp bao mô hình (đơn vị mô hình, hệ lớp bản đồ: x trước, y ngang, z lên) — đo từ riderModel.ts. */
+const RIDER_BOX: [number[], number[], number[]] = [[-0.92, 0.92], [-0.36, 0.36], [0, 1.92]];
 /** Số mesh tuyến explorer tối đa giữ trên GPU cùng lúc. */
 const MAX_DYNAMIC = 3;
 
@@ -278,21 +289,44 @@ export class FloatingRoadsLayer implements CustomLayerInterface {
     if (!pose && this.riderHandle) this.riderHandle.root.visible = false;
   }
 
-  /** Chiều dài tham chiếu tối thiểu dùng để giới hạn kích thước xe trên tuyến rất ngắn (đặt bởi controller). */
-  riderMaxHeightM = Infinity;
-
   riderVisible(): boolean {
     return Boolean(this.riderHandle?.root.visible);
   }
 
-  /** Vị trí thế giới (cục bộ) hiện tại của nhân vật — phục vụ kiểm thử. */
-  riderWorld(): { x: number; y: number; z: number; scale: number; roadTopZ: number } | null {
+  /** Vị trí thế giới (cục bộ) hiện tại của nhân vật + kích thước chiếu trên màn hình — phục vụ kiểm thử. */
+  riderWorld(): { x: number; y: number; z: number; scale: number; roadTopZ: number; screenPx: number } | null {
     const r = this.riderHandle;
     if (!r || !r.root.visible) return null;
-    return { x: r.root.position.x, y: r.root.position.y, z: r.root.position.z, scale: r.root.scale.x, roadTopZ: r.root.position.z };
+    return { x: r.root.position.x, y: r.root.position.y, z: r.root.position.z, scale: r.root.scale.x, roadTopZ: r.root.position.z, screenPx: this.riderScreenPx };
   }
 
-  private updateRider(mpp: number): void {
+  private riderZoomId: string | null = null;
+  private riderZoom0 = 0;
+  private riderScreenPx = 0;
+  private readonly tmpV = new THREE.Vector4();
+
+  /**
+   * Cạnh lớn nhất (px CSS) của hình chiếu hộp bao mô hình lên màn hình, với nhân vật đặt tại (x, y, z), hướng
+   * `heading`, scale `s`. Dùng chính ma trận chiếu của khung hình hiện tại. null nếu có góc nằm sau camera.
+   */
+  private projectedRiderPx(x: number, y: number, z: number, heading: number, s: number): number | null {
+    const canvas = this.map?.getCanvas();
+    if (!canvas) return null;
+    const W = canvas.clientWidth, H = canvas.clientHeight;
+    const c = Math.cos(heading), sn = Math.sin(heading);
+    const M = this.camera.projectionMatrix;
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (const bx of RIDER_BOX[0]) for (const by of RIDER_BOX[1]) for (const bz of RIDER_BOX[2]) {
+      const v = this.tmpV.set(x + s * (bx * c - by * sn), y + s * (bx * sn + by * c), z + s * bz, 1).applyMatrix4(M);
+      if (v.w <= 1e-9) return null;
+      const sx = ((v.x / v.w + 1) / 2) * W, sy = ((1 - v.y / v.w) / 2) * H;
+      if (sx < minX) minX = sx; if (sx > maxX) maxX = sx;
+      if (sy < minY) minY = sy; if (sy > maxY) maxY = sy;
+    }
+    return Math.max(maxX - minX, maxY - minY);
+  }
+
+  private updateRider(mpp: number, zoom: number): void {
     const r = this.riderHandle, pose = this.riderPose;
     if (!r) return;
     const g = pose ? this.groups.get(pose.id) : undefined;
@@ -304,10 +338,25 @@ export class FloatingRoadsLayer implements CustomLayerInterface {
     const thickness = g.solidU.uThickness.value as number;
     // Cùng công thức z với shader của dải đường: lift + comp·(explode + 4% độ dày) + độ dày (mặt trên).
     const roadTop = (g.solidU.uLift.value as number) + pose.comp * ((g.solidU.uExplode.value as number) + thickness * 0.04) + thickness;
-    // Kích thước trình diễn: ≈ RIDER_PX pixel chiều cao trên màn hình, giới hạn theo độ dài tuyến.
-    const hM = Math.min(Math.max(RIDER_PX * mpp, 2), this.riderMaxHeightM);
-    const s = hM / r.height;
-    r.root.position.set(pose.x, pose.y, roadTop + 0.002 * hM);
+    // Adaptive screen-space scaling: đo kích thước CHIẾU THỰC của hộp bao mô hình qua ma trận camera hiện tại
+    // (zoom, pitch, bearing, khoảng cách, phối cảnh) rồi chỉnh scale đều 3 trục để kích thước trên màn hình
+    // bằng mức chuẩn. Không phụ thuộc chiều dài/chiều rộng tuyến.
+    if (this.riderZoomId !== pose.id) { this.riderZoomId = pose.id; this.riderZoom0 = zoom; }
+    const zoomFactor = Math.min(RIDER_MAX_FACTOR, Math.max(RIDER_MIN_FACTOR, Math.pow(2, (zoom - this.riderZoom0) * RIDER_ZOOM_RESPONSE)));
+    const targetPx = RIDER_REF_SCREEN_PX * zoomFactor;
+    let s: number;
+    const px1 = this.projectedRiderPx(pose.x, pose.y, roadTop, pose.heading, 1);
+    if (px1 && px1 > 1e-9) {
+      s = targetPx / px1;
+      // Một bước hiệu chỉnh cho phần phi tuyến của phối cảnh.
+      const pxS = this.projectedRiderPx(pose.x, pose.y, roadTop, pose.heading, s);
+      if (pxS && pxS > 1e-9) s *= targetPx / pxS;
+    } else {
+      s = (RIDER_PX * mpp) / r.height; // dự phòng khi một góc hộp nằm sau camera
+    }
+    this.riderScreenPx = this.projectedRiderPx(pose.x, pose.y, roadTop, pose.heading, s) ?? 0;
+    // Gốc mô hình (y = 0) là điểm tiếp xúc bánh xe → đặt đúng mặt trên của dải nổi ở mọi scale.
+    r.root.position.set(pose.x, pose.y, roadTop + 0.002 * s * r.height);
     r.root.rotation.set(0, 0, pose.heading);
     r.root.scale.setScalar(s);
     for (const w of r.wheels) w.rotation.z = -pose.wheel;
@@ -394,10 +443,11 @@ export class FloatingRoadsLayer implements CustomLayerInterface {
       g.solidU.uWidth.value = RIBBON_WIDTH_PX * mpp;
       g.solidU.uThickness.value = RIBBON_THICKNESS_PX * mpp;
     }
-    this.updateRider(mpp);
     this.mainM.fromArray(args.defaultProjectionData.mainMatrix as unknown as number[]);
     this.camera.projectionMatrix.copy(this.mainM).multiply(this.localM);
     this.lastMatrix.copy(this.camera.projectionMatrix);
+    // Sau khi có ma trận chiếu của khung hình này → đo kích thước chiếu thực của nhân vật.
+    this.updateRider(mpp, zoom);
     this.renderer.resetState();
     this.renderer.render(this.scene, this.camera);
     // Trả trạng thái GL sạch cho MapLibre.

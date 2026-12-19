@@ -9,7 +9,6 @@ import { poseAt, rideProgress, type RiderPath } from './riderPath';
 
 export interface RiderSink {
   setRiderPose(pose: { id: string; x: number; y: number; comp: number; heading: number; wheel: number } | null): void;
-  riderMaxHeightM: number;
 }
 
 export interface RiderClock {
