@@ -1,0 +1,10 @@
+{
+  "_comment": "Kết luận kiểm định GIS thủ công (Vòng 1). Chỉ ghi đè khi có bằng chứng; mỗi mục ghi rõ lý do. Xem docs/GEOMETRY_VALIDATION.md.",
+  "overrides": {
+    "quoc-lo-1": {
+      "verification_status": "ambiguous_reference",
+      "note": "Trong OSM hiện tại, các đoạn quốc lộ 1 trong vùng khảo sát không còn mang tên 'Quốc lộ 1' mà mang tên đường mới (Lê Đức Anh, Đỗ Mười, Lê Khả Phiêu) với ref=QL.1; OSM không có thẻ old_name để đối chiếu. Hình học được chọn theo ref=QL.1 (trunk, không gồm đường dẫn/nhánh rẽ), loại đoạn Xa lộ Hà Nội vì đoạn này đã có tên riêng trong 2020–2021. Chưa có dữ liệu segment gốc nên không biết bản ghi B6 nằm ở đoạn nào trên tuyến dài này.",
+      "geometry_scope": "Phạm vi địa lý tham chiếu: các đoạn mang ref=QL.1 cắt vùng tìm kiếm 10.70–10.90°N, 106.55–106.80°E. KHÔNG phải phạm vi đo thực tế của 543 bản ghi."
+    }
+  }
+}

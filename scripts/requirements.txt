@@ -1,0 +1,2 @@
+# fetch_roads.py và validate_data.py chỉ dùng thư viện chuẩn của Python (>= 3.10).
+# Không cần cài thêm gói nào.

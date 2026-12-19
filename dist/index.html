@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Bản đồ 3D tương tác: 10 tên đường có tỷ lệ bản ghi ùn tắc cao nhất trong dữ liệu khảo sát giao thông TP.HCM 2020–2021 (dữ liệu lịch sử)." />
+    <title>Saigon Traffic Atlas</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310171C'/%3E%3Cpath d='M6 22 L14 12 L19 17 L26 9' stroke='%23E87845' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/index-B7s-TjHw.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/maplibre-DknksbKK.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-v5TubvYB.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-ApybFw8a.css">
+  </head>
+  <body>
+    <div id="app" class="app">
+      <aside class="rail" id="rail" aria-label="Bảng xếp hạng 10 tuyến đường">
+        <button type="button" class="sheet-handle" id="sheet-handle" aria-label="Mở rộng hoặc thu gọn bảng xếp hạng" aria-expanded="false"><span></span></button>
+        <header class="masthead">
+          <p class="eyebrow">TP.HCM <span aria-hidden="true">·</span> 2020–2021 <span aria-hidden="true">·</span> Dữ liệu lịch sử</p>
+          <h1>Saigon Traffic Atlas</h1>
+          <p class="dek">Mười tuyến đường có tỷ lệ bản ghi ùn tắc cao nhất trong dữ liệu khảo sát</p>
+        </header>
+        <div class="rank-head" aria-hidden="true"><span>Tên đường</span><span>Tỷ lệ</span></div>
+        <ol class="ranking" id="ranking" aria-label="Xếp hạng theo tỷ lệ bản ghi ùn tắc"></ol>
+        <footer class="method" id="method"></footer>
+      </aside>
+
+      <main class="stage" id="stage">
+        <div id="map" class="map" role="region" aria-label="Bản đồ 3D vị trí 10 tuyến đường"></div>
+
+        <div class="toolbar" role="toolbar" aria-label="Điều khiển góc nhìn">
+          <button type="button" class="tool-btn" id="btn-overview" aria-label="Tổng quan: bỏ chọn và về góc nhìn tổng thể">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span class="btn-label">Tổng quan</span>
+          </button>
+          <button type="button" class="tool-btn" id="btn-region" aria-label="Toàn vùng: hiển thị trọn cả tuyến dài">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v3M8 12v3M1 8h3M12 8h3" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span class="btn-label">Toàn vùng</span>
+          </button>
+          <button type="button" class="tool-btn" id="btn-present" aria-pressed="false">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.75" y="2.75" width="12.5" height="8.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 14h5M8 11.5V14" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span class="btn-label">Trình chiếu</span>
+          </button>
+        </div>
+
+        <div class="legend" id="legend"></div>
+        <p class="scope-note" id="scope-note" hidden></p>
+
+        <section class="detail" id="detail" hidden aria-labelledby="detail-title" aria-live="polite"></section>
+
+        <div class="notice" id="notice" role="status" hidden>
+          <p id="notice-text"></p>
+          <button type="button" class="icon-btn" id="notice-close" aria-label="Ẩn thông báo">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <div class="loading" id="loading" role="status" aria-live="polite">
+          <p id="loading-text">Đang tải dữ liệu…</p>
+          <button type="button" class="text-btn" id="loading-retry" hidden>Thử lại</button>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

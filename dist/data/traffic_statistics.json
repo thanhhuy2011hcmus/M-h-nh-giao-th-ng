@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "title": "10 tên đường có tỷ lệ bản ghi ùn tắc cao nhất (B6)",
+    "source": "Biểu đồ B6 của đồ án khoa học dữ liệu — dữ liệu giao thông TP.HCM",
+    "period": "2020–2021",
+    "clean_record_total_dataset": 82158,
+    "clean_record_total_note": "82.158 là tổng số bản ghi sạch của toàn bộ dữ liệu nguồn, không phải tổng của 10 tuyến.",
+    "congestion_definition": "Một bản ghi được coi là ùn tắc khi velocity < 5 km/h (nhỏ hơn hẳn, không phải ≤ 5).",
+    "rate_definition": "Tỷ lệ bản ghi ùn tắc = số bản ghi ùn tắc / tổng bản ghi của tên đường × 100%.",
+    "aggregation": "Các segment_id được gộp theo tên đường chuẩn hoá.",
+    "filter": "Chỉ xét tên đường có tối thiểu 500 bản ghi.",
+    "limitations": [
+      "Chưa đối chiếu vị trí của từng bản ghi trên tuyến.",
+      "Tỷ lệ bản ghi không phải tỷ lệ thời gian ùn tắc.",
+      "Dữ liệu lịch sử, không phải giao thông thời gian thực.",
+      "Không chứng minh toàn tuyến đều ùn tắc.",
+      "Chỉ có giá trị trong phạm vi dữ liệu khảo sát, không phải xếp hạng toàn thành phố."
+    ]
+  },
+  "roads": [
+    { "id": "truong-dinh", "rank": 1, "road_name": "Trương Định", "congested_count": 1047, "sample_count": 1255, "reported_rate_pct": 83.43 },
+    { "id": "nguyen-thi-minh-khai", "rank": 2, "road_name": "Nguyễn Thị Minh Khai", "congested_count": 513, "sample_count": 622, "reported_rate_pct": 82.48 },
+    { "id": "ly-thuong-kiet", "rank": 3, "road_name": "Lý Thường Kiệt", "congested_count": 6726, "sample_count": 10274, "reported_rate_pct": 65.47 },
+    { "id": "nguyen-dinh-chieu", "rank": 4, "road_name": "Nguyễn Đình Chiểu", "congested_count": 354, "sample_count": 632, "reported_rate_pct": 56.01 },
+    { "id": "hem-373-ly-thuong-kiet", "rank": 5, "road_name": "Hẻm 373 Lý Thường Kiệt", "congested_count": 500, "sample_count": 1052, "reported_rate_pct": 47.53 },
+    { "id": "nguyen-kiem", "rank": 6, "road_name": "Nguyễn Kiệm", "congested_count": 416, "sample_count": 1000, "reported_rate_pct": 41.60 },
+    { "id": "vo-van-kiet", "rank": 7, "road_name": "Võ Văn Kiệt", "congested_count": 338, "sample_count": 841, "reported_rate_pct": 40.19 },
+    { "id": "3-thang-2", "rank": 8, "road_name": "3 Tháng 2", "congested_count": 875, "sample_count": 2603, "reported_rate_pct": 33.62 },
+    { "id": "quoc-lo-1", "rank": 9, "road_name": "Quốc Lộ 1", "congested_count": 152, "sample_count": 543, "reported_rate_pct": 27.99 },
+    { "id": "to-hien-thanh", "rank": 10, "road_name": "Tô Hiến Thành", "congested_count": 456, "sample_count": 1633, "reported_rate_pct": 27.92 }
+  ]
+}

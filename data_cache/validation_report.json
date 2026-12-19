@@ -1,0 +1,93 @@
+{
+  "passed": 242,
+  "warnings": [],
+  "errors": [],
+  "roads_with_geometry": 10,
+  "status_summary": {
+    "verified_reference": 9,
+    "ambiguous_reference": 1,
+    "unavailable": 0
+  },
+  "rate_check": [
+    {
+      "rank": 1,
+      "road_name": "Trương Định",
+      "computed_rate_pct": 83.4263,
+      "computed_rounded_2dp": 83.43,
+      "reported_rate_pct": 83.43,
+      "diff_after_rounding": 0.0
+    },
+    {
+      "rank": 2,
+      "road_name": "Nguyễn Thị Minh Khai",
+      "computed_rate_pct": 82.4759,
+      "computed_rounded_2dp": 82.48,
+      "reported_rate_pct": 82.48,
+      "diff_after_rounding": 0.0
+    },
+    {
+      "rank": 3,
+      "road_name": "Lý Thường Kiệt",
+      "computed_rate_pct": 65.4662,
+      "computed_rounded_2dp": 65.47,
+      "reported_rate_pct": 65.47,
+      "diff_after_rounding": 0.0
+    },
+    {
+      "rank": 4,
+      "road_name": "Nguyễn Đình Chiểu",
+      "computed_rate_pct": 56.0127,
+      "computed_rounded_2dp": 56.01,
+      "reported_rate_pct": 56.01,
+      "diff_after_rounding": 0.0
+    },
+    {
+      "rank": 5,
+      "road_name": "Hẻm 373 Lý Thường Kiệt",
+      "computed_rate_pct": 47.5285,
+      "computed_rounded_2dp": 47.53,
+      "reported_rate_pct": 47.53,
+      "diff_after_rounding": 0.0
+    },
+    {
+      "rank": 6,
+      "road_name": "Nguyễn Kiệm",
+      "computed_rate_pct": 41.6,
+      "computed_rounded_2dp": 41.6,
+      "reported_rate_pct": 41.6,
+      "diff_after_rounding": 0.0
+    },
+    {
+      "rank": 7,
+      "road_name": "Võ Văn Kiệt",
+      "computed_rate_pct": 40.1902,
+      "computed_rounded_2dp": 40.19,
+      "reported_rate_pct": 40.19,
+      "diff_after_rounding": 0.0
+    },
+    {
+      "rank": 8,
+      "road_name": "3 Tháng 2",
+      "computed_rate_pct": 33.6151,
+      "computed_rounded_2dp": 33.62,
+      "reported_rate_pct": 33.62,
+      "diff_after_rounding": 0.0
+    },
+    {
+      "rank": 9,
+      "road_name": "Quốc Lộ 1",
+      "computed_rate_pct": 27.9926,
+      "computed_rounded_2dp": 27.99,
+      "reported_rate_pct": 27.99,
+      "diff_after_rounding": 0.0
+    },
+    {
+      "rank": 10,
+      "road_name": "Tô Hiến Thành",
+      "computed_rate_pct": 27.9241,
+      "computed_rounded_2dp": 27.92,
+      "reported_rate_pct": 27.92,
+      "diff_after_rounding": 0.0
+    }
+  ]
+}
