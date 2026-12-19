@@ -344,6 +344,37 @@ try {
     const p1 = await u.evaluate(() => ({ e: window.__atlas.rider().elapsedMs, a: window.__atlas.rider().activeId }));
     record('U3. Pan/zoom không reset lượt chạy', p1.a === 'truong-dinh' && p1.e > p0, `trước ${p0.toFixed(0)} ms → sau ${p1.e.toFixed(0)} ms`);
 
+    // U3b. Ẩn/hiện panel: độc lập với X; không đổi lựa chọn, độ nâng, camera hay hành trình của xe
+    const snap = () => u.evaluate(() => {
+      const m = window.__atlas.map, c = m.getCenter(), d = document.querySelector('#detail');
+      const rv = document.querySelector('.detail-reveal');
+      return { sel: window.__atlas.selected, lift: window.__atlas.liftOf('truong-dinh'), cam: [c.lng.toFixed(6), c.lat.toFixed(6), m.getZoom().toFixed(4), m.getPitch().toFixed(2), m.getBearing().toFixed(2)].join(','),
+        r: window.__atlas.rider(), collapsed: d.classList.contains('is-collapsed'), panelVisible: getComputedStyle(d).visibility !== 'hidden' && !d.hidden,
+        reveal: rv && !rv.hidden ? rv.getBoundingClientRect().toJSON() : null, text: d.textContent.replace(/\s+/g, ' ').trim() };
+    });
+    const s0 = await snap();
+    await u.click('#detail [data-action="collapse"]');
+    await u.waitForTimeout(400);
+    const s1 = await snap();
+    const ctrl = await u.evaluate(() => document.querySelector('.maplibregl-ctrl-top-right').getBoundingClientRect().toJSON());
+    const overlap = s1.reveal && !(s1.reveal.right <= ctrl.left || s1.reveal.left >= ctrl.right || s1.reveal.bottom <= ctrl.top || s1.reveal.top >= ctrl.bottom);
+    await u.screenshot({ path: join(SHOTS, '14-panel-hidden-truong-dinh.png') });
+    await u.waitForTimeout(1500);
+    await u.click('.detail-reveal');
+    await u.waitForTimeout(400);
+    const s2 = await snap();
+    record('U3b. Ẩn thông tin → panel ẩn, nút "Hiện thông tin" không che điều khiển bản đồ; tuyến vẫn nổi, camera giữ nguyên, xe tiếp tục; Hiện lại → nội dung y nguyên',
+      s1.collapsed && !s1.panelVisible && s1.reveal && !overlap && s1.sel === 'truong-dinh' && s1.lift === 1 && s1.cam === s0.cam
+      && s1.r.activeId === 'truong-dinh' && s1.r.visible && s2.r.elapsedMs > s1.r.elapsedMs && s1.r.elapsedMs > s0.r.elapsedMs
+      && !s2.collapsed && s2.panelVisible && !s2.reveal && s2.text === s0.text && s2.cam === s0.cam && s2.sel === 'truong-dinh',
+      JSON.stringify({ elapsed: [s0.r.elapsedMs, s1.r.elapsedMs, s2.r.elapsedMs].map((x) => Math.round(x)), cam: s1.cam === s0.cam && s2.cam === s0.cam, reveal: s1.reveal, overlap }));
+    // X vẫn hoạt động như cũ (bỏ chọn), kể cả sau khi ẩn/hiện
+    await u.click('#detail [data-action="close"]');
+    await settle(u, 300);
+    const afterX = await u.evaluate(() => ({ sel: window.__atlas.selected, hidden: document.querySelector('#detail').hidden, reveal: !document.querySelector('.detail-reveal').hidden, rider: window.__atlas.rider().activeId }));
+    record('U3c. Nút X giữ nguyên chức năng (bỏ chọn, ẩn panel, dừng xe), không để lại nút "Hiện thông tin"',
+      afterX.sel === null && afterX.hidden && !afterX.reveal && afterX.rider === null, JSON.stringify(afterX));
+
     // U4. Explorer
     const xIds = await u.evaluate(() => window.__atlas.explorerIds());
     if (!xIds.length) {
@@ -386,6 +417,17 @@ try {
       record('U5. Click tuyến explorer → nổi xanh + rider; panel chỉ có tên + vận tốc trung bình; sidebar không active',
         xs.sel === cand.id && xs.top === null && xs.vis.join() === `x:${cand.id}` && xs.r.activeId === `x:${cand.id}` && xs.r.visible && panelOk && xs.pressed === 0,
         JSON.stringify({ ...xs, panel: xs.panel.slice(0, 160), expectKmh }));
+      // Ẩn/hiện cũng áp dụng cho tuyến xanh
+      const xr0 = await u.evaluate(() => window.__atlas.rider().elapsedMs);
+      await u.click('#detail [data-action="collapse"]');
+      await u.waitForTimeout(400);
+      const xh = await u.evaluate(() => ({ c: document.querySelector('#detail').classList.contains('is-collapsed'), sel: window.__atlas.selectedExplorer, vis: window.__atlas.visibleMeshes(), r: window.__atlas.rider() }));
+      await u.screenshot({ path: join(SHOTS, '15-panel-hidden-explorer.png') });
+      await u.click('.detail-reveal');
+      await u.waitForTimeout(400);
+      const xs2 = await u.evaluate(() => document.querySelector('#detail').textContent.replace(/\s+/g, ' ').trim());
+      record('U5b. Ẩn/hiện panel trên tuyến xanh: vẫn chọn, vẫn nổi, xe tiếp tục, nội dung y nguyên',
+        xh.c && xh.sel === cand.id && xh.vis.join() === `x:${cand.id}` && xh.r.visible && xh.r.elapsedMs > xr0 && xs2 === xs.panel, JSON.stringify({ ...xh, r: xh.r.elapsedMs }));
       // chuỗi top10 → explorer → top10 → Esc
       await u.click('.rank-row[data-road-id="to-hien-thanh"]');
       await settle(u, 1200);
@@ -410,24 +452,24 @@ try {
     record('U. Không có lỗi console (nâng cấp)', uErr.length === 0, uErr.slice(0, 4).join(' | '));
     await u.context().close();
   }
-  // U8. Một lượt thực 120 s (đồng hồ thật) trên Trương Định
+  // U8. Một lượt thực 30 s (đồng hồ thật) trên Trương Định
   if (process.env.E2E_SKIP_LONG !== '1') {
     const { page: lp } = await openPage({ width: 1440, height: 900 });
     await waitReady(lp);
     await lp.click('.rank-row[data-road-id="truong-dinh"]');
     await lp.waitForFunction(() => window.__atlas.rider().activeId === 'truong-dinh', null, { timeout: 15000 });
     const t0 = Date.now();
-    await lp.waitForTimeout(60000);
+    await lp.waitForTimeout(15000);
     const mid = await lp.evaluate(() => window.__atlas.rider());
-    await lp.screenshot({ path: join(SHOTS, '13-rider-truong-dinh-60s.png') });
-    await lp.waitForTimeout(62000);
+    await lp.screenshot({ path: join(SHOTS, '13-rider-truong-dinh-15s.png') });
+    await lp.waitForTimeout(16000);
     const fin = await lp.evaluate(() => ({ r: window.__atlas.rider(), end: window.__atlas.riderPath('truong-dinh').end }));
     const wall = (Date.now() - t0) / 1000;
     const kx = 111320 * Math.cos((10.78 * Math.PI) / 180);
     const endErr = Math.hypot((fin.r.lngLat[0] - fin.end[0]) * kx, (fin.r.lngLat[1] - fin.end[1]) * 110574);
-    record('U8. Lượt thực 120 s: ~nửa đường ở 60 s, tới cuối và dừng ở 120 s',
+    record('U8. Lượt thực 30 s: ~nửa đường ở 15 s, tới cuối và dừng ở 30 s',
       Math.abs(mid.progress - 0.5) < 0.02 && fin.r.progress === 1 && endErr < 1 && fin.r.visible,
-      `60 s: tiến độ ${mid.progress.toFixed(4)} (${mid.distance.toFixed(0)}/${mid.pathLength.toFixed(0)} m); ${wall.toFixed(0)} s: tiến độ ${fin.r.progress}, cách điểm cuối ${endErr.toFixed(2)} m`);
+      `15 s: tiến độ ${mid.progress.toFixed(4)} (${mid.distance.toFixed(0)}/${mid.pathLength.toFixed(0)} m); ${wall.toFixed(0)} s: tiến độ ${fin.r.progress}, cách điểm cuối ${endErr.toFixed(2)} m`);
     await lp.context().close();
   }
   // U9. Thiếu file explorer → dashboard cũ vẫn chạy

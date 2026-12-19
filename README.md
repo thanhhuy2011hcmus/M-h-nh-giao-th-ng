@@ -90,7 +90,7 @@ Giới hạn: đây là tỷ lệ **bản ghi**, không phải tỷ lệ thời 
 
 ## Nâng cấp: người đi xe máy 3D & Road Explorer
 
-**Người đi xe máy ("Yellow Scooter Rider").** Khi một tuyến (top 10 hoặc tuyến explorer) đã nâng xong, một nhân vật chibi đi scooter vàng xuất hiện ở đầu tuyến và chạy dọc tâm mặt trên của dải nổi trong **đúng 120 giây** (tính theo thời gian hoạt động thực, tạm dừng khi tab bị ẩn), rồi dừng ở cuối. Vị trí lấy theo độ dài cung nên không phụ thuộc FPS. **120 giây chỉ là thời lượng trình chiếu, không phải thời gian di chuyển thực tế hay số liệu vận tốc.** Với tuyến có nhiều đoạn rời hoặc làn song song, xe chạy trên một hành trình liên tục có thật (không nối khoảng trống); phạm vi từng tuyến ghi trong [docs/UPGRADE_REPORT.md](docs/UPGRADE_REPORT.md). Mô hình dựng hoàn toàn bằng geometry Three.js (`src/map/riderModel.ts`); xem thử tại `/tests/visual/rider.html` khi chạy `npm run dev`.
+**Người đi xe máy ("Yellow Scooter Rider").** Khi một tuyến (top 10 hoặc tuyến explorer) đã nâng xong, một nhân vật chibi đi scooter vàng xuất hiện ở đầu tuyến và chạy dọc tâm mặt trên của dải nổi trong **đúng 30 giây** (tính theo thời gian hoạt động thực, tạm dừng khi tab bị ẩn), rồi dừng ở cuối. Vị trí lấy theo độ dài cung nên không phụ thuộc FPS. **30 giây chỉ là thời lượng trình chiếu, không phải thời gian di chuyển thực tế hay số liệu vận tốc.** Với tuyến có nhiều đoạn rời hoặc làn song song, xe chạy trên một hành trình liên tục có thật (không nối khoảng trống); phạm vi từng tuyến ghi trong [docs/UPGRADE_REPORT.md](docs/UPGRADE_REPORT.md). Mô hình dựng hoàn toàn bằng geometry Three.js (`src/map/riderModel.ts`); xem thử tại `/tests/visual/rider.html` khi chạy `npm run dev`.
 
 **Road Explorer.** Rê chuột lên một tuyến có bản ghi vận tốc trong dữ liệu khảo sát (ngoài top 10) thì tuyến sáng xanh lá; bấm để nâng tuyến (xanh, cùng hiệu ứng với top 10) và mở panel chỉ có **tên đường + vận tốc trung bình sau làm sạch**. Màu xanh chỉ là dấu hiệu "đang chọn", không mang nghĩa ít ùn tắc. Top 10 giữ nguyên màu, panel và ưu tiên chọn.
 
@@ -121,7 +121,7 @@ src/map/animationController.ts  một vòng rAF, tween có retarget
 src/ui/*                    bảng xếp hạng, panel chi tiết, chú giải, trình chiếu
 src/map/riderModel.ts       mô hình 3D người đi scooter (geometry Three.js, shader vinyl)
 src/map/riderPath.ts        lập hành trình liên tục trên hình học thật, tham số hoá theo độ dài cung
-src/map/riderController.ts  đồng hồ 120 s (thời gian hoạt động), vòng đời một rider
+src/map/riderController.ts  đồng hồ 30 s (thời gian hoạt động), vòng đời một rider
 src/explorer/*              dữ liệu + lớp MapLibre của Road Explorer
 scripts/                    tải OSM, kiểm định dữ liệu, tiền xử lý explorer (build_explorer.py, check_explorer.py)
 tests/unit, tests/e2e       Vitest, Playwright

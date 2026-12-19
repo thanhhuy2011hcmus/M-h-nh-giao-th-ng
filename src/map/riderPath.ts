@@ -224,7 +224,7 @@ export function poseAt(path: RiderPath, s: number, lookM = 0): PathPose {
 }
 
 /** Thời lượng một lượt đi hết hành trình — thời gian mô phỏng phục vụ trình chiếu, không phải dữ liệu. */
-export const RIDE_DURATION_MS = 120000;
+export const RIDE_DURATION_MS = 30000;
 
 /** Tiến độ 0..1 từ thời gian hoạt động đã trôi qua. */
 export function rideProgress(activeElapsedMs: number): number {

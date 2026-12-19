@@ -1,9 +1,9 @@
 /**
  * Điều khiển nhân vật xe máy: mỗi lúc tối đa MỘT lượt chạy trên tuyến đang chọn.
  *
- * Thời gian: tiến độ t = clamp(activeElapsedMs / 120000, 0, 1), activeElapsed đo bằng đồng hồ đơn điệu
+ * Thời gian: tiến độ t = clamp(activeElapsedMs / 30000, 0, 1), activeElapsed đo bằng đồng hồ đơn điệu
  * (performance.now) và KHÔNG tính thời gian tab bị ẩn. Vị trí lấy theo độ dài cung: s = t × chiều dài hành trình.
- * 120 giây là thời lượng mô phỏng phục vụ trình chiếu — không phải thời gian di chuyển thực tế hay vận tốc dữ liệu.
+ * 30 giây là thời lượng mô phỏng phục vụ trình chiếu — không phải thời gian di chuyển thực tế hay vận tốc dữ liệu.
  */
 import { poseAt, rideProgress, type RiderPath } from './riderPath';
 

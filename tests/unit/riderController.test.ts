@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { RiderController, type RiderClock } from '../../src/map/riderController';
+import { RIDE_DURATION_MS } from '../../src/map/riderPath';
 import { buildRiderPath } from '../../src/map/riderPath';
 
 /** Đồng hồ điều khiển được: thời gian chỉ trôi khi test gọi advance(). */
@@ -30,16 +31,16 @@ function sink() {
 }
 const path = buildRiderPath([[[0, 0], [5, 0], [1200, 0]]])!; // đoạn không đều: 5 m rồi 1195 m
 
-describe('RiderController timing (120 s, arc length)', () => {
+describe('RiderController timing (30 s, arc length)', () => {
   for (const fps of [60, 24, 144]) {
-    it(`start / 60 s middle / 120 s end at ${fps} FPS`, () => {
+    it(`start / 15 s middle / 30 s end at ${fps} FPS`, () => {
       const c = fakeClock(), s = sink(), rc = new RiderController(s, () => {}, () => false, c.clock);
       rc.start('r', path);
       c.advance(16);
       expect(s.pose!.x).toBeLessThan(1);
-      c.advance(60000 - 16, 1000 / fps);
-      expect(Math.abs(s.pose!.x - 600)).toBeLessThan(1200 * (1000 / fps) / 120000 + 0.5); // sai số ≤ 1 khung
-      c.advance(60000, 1000 / fps);
+      c.advance(RIDE_DURATION_MS / 2 - 16, 1000 / fps);
+      expect(Math.abs(s.pose!.x - 600)).toBeLessThan(1200 * (1000 / fps) / RIDE_DURATION_MS + 0.5); // sai số ≤ 1 khung
+      c.advance(RIDE_DURATION_MS / 2, 1000 / fps);
       expect(s.pose!.x).toBeCloseTo(1200, 3);
       expect(rc.progress).toBe(1);
       c.advance(30000);
@@ -51,10 +52,10 @@ describe('RiderController timing (120 s, arc length)', () => {
   it('pauses while the tab is hidden (counts active time only)', () => {
     const c = fakeClock(), s = sink(), rc = new RiderController(s, () => {}, () => false, c.clock);
     rc.start('r', path);
-    c.advance(30000);
+    c.advance(10000);
     const before = rc.activeElapsedMs;
     c.setHidden(true);
-    c.advance(45000); // tab ẩn 45 s
+    c.advance(45000); // tab ẩn 45 s (dài hơn cả lượt chạy)
     expect(rc.activeElapsedMs).toBeCloseTo(before, 0);
     c.setHidden(false);
     c.advance(1000);

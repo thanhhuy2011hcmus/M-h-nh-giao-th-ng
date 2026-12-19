@@ -16,12 +16,27 @@ export interface DetailCallbacks {
   onExplode: (on: boolean) => void;
 }
 
+/** Nút "Ẩn thông tin" trong panel — độc lập với nút X (chỉ ẩn panel, không bỏ chọn tuyến). */
+const COLLAPSE_BTN = `<button type="button" class="d-collapse" data-action="collapse" aria-controls="detail" aria-expanded="true">Ẩn thông tin</button>`;
+
 export class RoadDetail {
   private explodeOn = false;
+  /** Nút nhỏ "Hiện thông tin" hiển thị khi panel đang ẩn. */
+  private readonly revealBtn: HTMLButtonElement;
 
   constructor(private readonly el: HTMLElement, private readonly data: AtlasData, cb: DetailCallbacks) {
+    this.revealBtn = document.createElement('button');
+    this.revealBtn.type = 'button';
+    this.revealBtn.className = 'detail-reveal';
+    this.revealBtn.textContent = 'Hiện thông tin';
+    this.revealBtn.setAttribute('aria-controls', 'detail');
+    this.revealBtn.setAttribute('aria-expanded', 'false');
+    this.revealBtn.hidden = true;
+    this.revealBtn.addEventListener('click', () => this.expand(true));
+    el.parentElement?.appendChild(this.revealBtn);
     el.addEventListener('click', (e) => {
       const t = e.target as HTMLElement;
+      if (t.closest('[data-action="collapse"]')) this.collapse();
       if (t.closest('[data-action="close"]')) cb.onClose();
       if (t.closest('[data-action="explode"]')) {
         this.explodeOn = !this.explodeOn;
@@ -39,8 +54,10 @@ export class RoadDetail {
     this.explodeOn = false;
     this.el.style.setProperty('--road-color', color);
     this.el.dataset.status = 'explorer';
+    this.expand(false);
     this.el.innerHTML = `
       <header class="d-head">
+        ${COLLAPSE_BTN}
         <h2 class="d-name" id="detail-title">${escapeHtml(name)}</h2>
         <button type="button" class="icon-btn d-close" data-action="close" aria-label="Đóng thông tin, về tổng quan">
           <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -66,8 +83,10 @@ export class RoadDetail {
       ? `<p class="d-note">Tỷ lệ tính lại từ số đếm: ${fmtPct(r.computedRatePct)} (lệch ${r.rateDiscrepancy.toFixed(2)} điểm % do làm tròn của nguồn).</p>` : '';
     this.el.style.setProperty('--road-color', r.color);
     this.el.dataset.status = status;
+    this.expand(false);
     this.el.innerHTML = `
       <header class="d-head">
+        ${COLLAPSE_BTN}
         <p class="d-rank">Hạng ${s.rank} / ${this.data.roads.length}</p>
         <h2 class="d-name" id="detail-title">${escapeHtml(s.road_name)}</h2>
         <button type="button" class="icon-btn d-close" data-action="close" aria-label="Đóng thông tin, về tổng quan">
@@ -109,7 +128,34 @@ export class RoadDetail {
   }
 
   hide(): void {
+    this.expand(false);
     this.el.classList.remove('is-open');
     this.el.hidden = true;
+  }
+
+  /** Ẩn panel (tuyến vẫn được chọn, đường vẫn nổi, camera và nhân vật không bị ảnh hưởng). */
+  collapse(): void {
+    if (this.el.hidden || this.el.classList.contains('is-collapsed')) return;
+    this.el.classList.add('is-collapsed');
+    this.el.setAttribute('aria-hidden', 'true');
+    this.el.inert = true;
+    this.revealBtn.hidden = false;
+    requestAnimationFrame(() => this.revealBtn.classList.add('is-visible'));
+    this.revealBtn.focus({ preventScroll: true });
+  }
+
+  /** Hiện lại panel với nguyên nội dung của tuyến đang chọn. */
+  expand(focus: boolean): void {
+    const wasCollapsed = this.el.classList.contains('is-collapsed');
+    this.el.classList.remove('is-collapsed');
+    this.el.removeAttribute('aria-hidden');
+    this.el.inert = false;
+    this.revealBtn.classList.remove('is-visible');
+    this.revealBtn.hidden = true;
+    if (focus && wasCollapsed) (this.el.querySelector('[data-action="collapse"]') as HTMLElement | null)?.focus({ preventScroll: true });
+  }
+
+  get collapsed(): boolean {
+    return this.el.classList.contains('is-collapsed');
   }
 }

@@ -33,12 +33,12 @@ describe('rider path on synthetic geometry', () => {
     expect(p.coverage).toBeCloseTo(0.5, 2);
   });
 
-  it('arc-length parameterisation: 0 s start, 60 s middle, 120 s end', () => {
+  it('arc-length parameterisation: 0 s start, 15 s middle, 30 s end', () => {
     // các đoạn dài không đều: 10 m, 990 m
     const p = buildRiderPath([[[0, 0], [10, 0], [1000, 0]]])!;
     const atT = (ms: number) => poseAt(p, rideProgress(ms) * p.length);
     expect(atT(0).x).toBeCloseTo(p.points[0][0], 6);
-    const mid = atT(60000);
+    const mid = atT(RIDE_DURATION_MS / 2);
     const endX = p.points[p.points.length - 1][0];
     expect(Math.abs(mid.x - (p.points[0][0] + endX) / 2)).toBeLessThan(1e-6);
     expect(atT(RIDE_DURATION_MS).x).toBeCloseTo(endX, 6);
