@@ -15,6 +15,7 @@ import csv
 import hashlib
 import json
 import math
+import re
 import sys
 import unicodedata
 from collections import defaultdict
@@ -84,7 +85,9 @@ def main() -> int:
     worst = 0.0
     for rid, r in pub.items():
         k = key(r["road_name"])
-        if rid.rsplit("-", 1)[-1].isdigit() or k not in cnts:
+        # road_id có hậu tố cụm "-<số>" (có thể kèm "-x" khi hai biến thể tên trùng slug) → tuyến nhiều cụm,
+        # kiểm tra riêng bên dưới; ở đây chỉ so tuyến một cụm.
+        if re.search(r"-\d+(-x)*$", rid) or k not in cnts:
             continue
         # tên chỉ có một cụm: mean công khai phải bằng mean tính lại theo tên
         mine = sums[k] / cnts[k]
@@ -96,6 +99,24 @@ def main() -> int:
             if mismatched <= 5:
                 errors.append(f"{rid}: công khai {r['mean_velocity_kmh']:.6f} ≠ tính lại {mine:.6f}")
     print(f"tính lại độc lập: {checked} tuyến một cụm, lệch tối đa {worst:.2e} km/h, sai khác {mismatched}")
+    # Tuyến nhiều cụm: mean của cả tên (tính độc lập) phải nằm trong [min, max] mean các cụm công khai
+    # — điều kiện cần của trung bình có trọng số. Chỉ áp dụng khi mọi bản ghi của tên đều thuộc các cụm công khai
+    # không kiểm được ở đây, nên đây là kiểm tra cảnh báo (không tính lỗi) nếu tên có cụm thiếu hình học.
+    by_name = defaultdict(list)
+    for rid, r in pub.items():
+        if re.search(r"-\d+(-x)*$", rid):
+            by_name[key(r["road_name"])].append(r["mean_velocity_kmh"])
+    inside = outside = 0
+    for k, ms in by_name.items():
+        if k not in cnts:
+            continue
+        mine = sums[k] / cnts[k]
+        if min(ms) - 1e-9 <= mine <= max(ms) + 1e-9:
+            inside += 1
+        else:
+            outside += 1
+    print(f"tuyến nhiều cụm: {len(by_name)} tên; mean cả tên nằm giữa min–max các cụm ở {inside} tên, "
+          f"ngoài khoảng ở {outside} tên (có thể do cụm thiếu hình học không được công khai)")
 
     # 3) kiểm tra đầu ra công khai
     top10 = {key(n) for n in ["Trương Định", "Nguyễn Thị Minh Khai", "Lý Thường Kiệt", "Nguyễn Đình Chiểu",

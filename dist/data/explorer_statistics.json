@@ -1,0 +1,3731 @@
+{
+ "meta": {
+  "source": "segments.csv + segment_status.csv (dữ liệu khảo sát TP.HCM 2020–2021)",
+  "period": "2020–2021",
+  "status": "cleaned",
+  "definition": "Vận tốc trung bình quan sát = Σv / n trên các bản ghi hợp lệ sau làm sạch (km/h). Không phải vận tốc hiện tại; không liên quan tới thời lượng chạy của nhân vật.",
+  "generated_at": "2026-12-19T11:38:19+00:00"
+ },
+ "roads": [
+  {
+   "road_id": "18",
+   "road_name": "18",
+   "mean_velocity_kmh": 46.6
+  },
+  {
+   "road_id": "an-duong-vuong",
+   "road_name": "An Dương Vương",
+   "mean_velocity_kmh": 19.663793103448278
+  },
+  {
+   "road_id": "an-phu-dong",
+   "road_name": "An Phú Đông",
+   "mean_velocity_kmh": 17.636363636363637
+  },
+  {
+   "road_id": "an-phu-dong-10",
+   "road_name": "An Phú Đông 10",
+   "mean_velocity_kmh": 24.5
+  },
+  {
+   "road_id": "an-phu-dong-3",
+   "road_name": "An Phú Đông 3",
+   "mean_velocity_kmh": 19.0
+  },
+  {
+   "road_id": "ap-bac",
+   "road_name": "Ấp Bắc",
+   "mean_velocity_kmh": 27.5
+  },
+  {
+   "road_id": "au-co",
+   "road_name": "Âu Cơ",
+   "mean_velocity_kmh": 19.166498486377396
+  },
+  {
+   "road_id": "au-duong-lan",
+   "road_name": "Âu Dương Lân",
+   "mean_velocity_kmh": 19.0
+  },
+  {
+   "road_id": "b1",
+   "road_name": "Đường B1",
+   "mean_velocity_kmh": 4.933665008291874
+  },
+  {
+   "road_id": "ba-hom",
+   "road_name": "Bà Hom",
+   "mean_velocity_kmh": 13.285714285714286
+  },
+  {
+   "road_id": "ba-huyen-thanh-quan",
+   "road_name": "Bà Huyện Thanh Quan",
+   "mean_velocity_kmh": 21.823529411764707
+  },
+  {
+   "road_id": "bac-hai",
+   "road_name": "Bắc Hải",
+   "mean_velocity_kmh": 21.889046941678522
+  },
+  {
+   "road_id": "bach-dang-1",
+   "road_name": "Bạch Đằng",
+   "mean_velocity_kmh": 38.315352697095435
+  },
+  {
+   "road_id": "bach-dang-2",
+   "road_name": "Bạch Đằng",
+   "mean_velocity_kmh": 17.92391304347826
+  },
+  {
+   "road_id": "banh-van-tran",
+   "road_name": "Bành Văn Trân",
+   "mean_velocity_kmh": 47.698113207547166
+  },
+  {
+   "road_id": "bau-cat",
+   "road_name": "Bàu Cát",
+   "mean_velocity_kmh": 10.571428571428571
+  },
+  {
+   "road_id": "bay-hien",
+   "road_name": "Bảy Hiền",
+   "mean_velocity_kmh": 18.0
+  },
+  {
+   "road_id": "ben-binh-dong",
+   "road_name": "Bến Bình Đông",
+   "mean_velocity_kmh": 18.5
+  },
+  {
+   "road_id": "ben-cat",
+   "road_name": "Bến Cát",
+   "mean_velocity_kmh": 16.5625
+  },
+  {
+   "road_id": "ben-ham-tu-1",
+   "road_name": "Bến Hàm Tử",
+   "mean_velocity_kmh": 22.90909090909091
+  },
+  {
+   "road_id": "ben-van-don",
+   "road_name": "Bến Vân Đồn",
+   "mean_velocity_kmh": 35.0
+  },
+  {
+   "road_id": "binh-loi",
+   "road_name": "Bình Lợi",
+   "mean_velocity_kmh": 9.0
+  },
+  {
+   "road_id": "binh-thoi",
+   "road_name": "Bình Thới",
+   "mean_velocity_kmh": 24.57117903930131
+  },
+  {
+   "road_id": "binh-tri-dong",
+   "road_name": "Bình Trị Đông",
+   "mean_velocity_kmh": 79.0
+  },
+  {
+   "road_id": "bo-bao-tan-thang-1",
+   "road_name": "Bờ Bao Tân Thắng",
+   "mean_velocity_kmh": 3.8
+  },
+  {
+   "road_id": "bo-bao-tan-thang-2",
+   "road_name": "Bờ Bao Tân Thắng",
+   "mean_velocity_kmh": 22.0
+  },
+  {
+   "road_id": "bui-huu-nghia-1",
+   "road_name": "Bùi Hữu Nghĩa",
+   "mean_velocity_kmh": 49.46153846153846
+  },
+  {
+   "road_id": "bui-huu-nghia-2",
+   "road_name": "Bùi Hữu Nghĩa",
+   "mean_velocity_kmh": 18.9
+  },
+  {
+   "road_id": "bui-thi-xuan",
+   "road_name": "Bùi Thị Xuân",
+   "mean_velocity_kmh": 34.0
+  },
+  {
+   "road_id": "bung-ong-thoan-x",
+   "road_name": "Bưng Ông Thòan",
+   "mean_velocity_kmh": 33.0
+  },
+  {
+   "road_id": "cach-mang-thang-tam",
+   "road_name": "Cách Mạng Tháng Tám",
+   "mean_velocity_kmh": 20.6996336996337
+  },
+  {
+   "road_id": "calmette",
+   "road_name": "Calmette",
+   "mean_velocity_kmh": 40.57692307692308
+  },
+  {
+   "road_id": "cao-thang",
+   "road_name": "Cao Thắng",
+   "mean_velocity_kmh": 49.77669902912621
+  },
+  {
+   "road_id": "cao-toc-thanh-pho-ho-chi-minh-long-thanh-dau-giay-2",
+   "road_name": "Đường cao tốc Thành phố Hồ Chí Minh – Long Thành – Dầu Giây",
+   "mean_velocity_kmh": 63.333333333333336
+  },
+  {
+   "road_id": "cao-toc-tp-ho-chi-minh-long-thanh-dau-giay-1",
+   "road_name": "Cao tốc TP. Hồ Chí Minh - Long Thành - Dầu Giây",
+   "mean_velocity_kmh": 70.36585365853658
+  },
+  {
+   "road_id": "cao-toc-tp-ho-chi-minh-long-thanh-dau-giay-1-x",
+   "road_name": "Đường Cao tốc Tp. Hồ Chí Minh-Long Thành-Dầu Giây",
+   "mean_velocity_kmh": 14.89655172413793
+  },
+  {
+   "road_id": "cao-toc-tp-ho-chi-minh-long-thanh-dau-giay-2",
+   "road_name": "Cao tốc TP. Hồ Chí Minh - Long Thành - Dầu Giây",
+   "mean_velocity_kmh": 46.583333333333336
+  },
+  {
+   "road_id": "cao-toc-tp-ho-chi-minh-long-thanh-dau-giay-2-x",
+   "road_name": "Đường Cao tốc Tp. Hồ Chí Minh-Long Thành-Dầu Giây",
+   "mean_velocity_kmh": 43.5
+  },
+  {
+   "road_id": "cao-toc-tp-ho-chi-minh-long-thanh-dau-giay-3",
+   "road_name": "Cao tốc TP. Hồ Chí Minh - Long Thành - Dầu Giây",
+   "mean_velocity_kmh": 58.0
+  },
+  {
+   "road_id": "cao-toc-tp-ho-chi-minh-long-thanh-dau-giay-3-x",
+   "road_name": "Đường Cao tốc Tp. Hồ Chí Minh-Long Thành-Dầu Giây",
+   "mean_velocity_kmh": 48.0
+  },
+  {
+   "road_id": "cao-toc-tp-ho-chi-minh-long-thanh-dau-giay-4",
+   "road_name": "Cao tốc TP. Hồ Chí Minh - Long Thành - Dầu Giây",
+   "mean_velocity_kmh": 61.4
+  },
+  {
+   "road_id": "cao-toc-tp-ho-chi-minh-long-thanh-dau-giay-4-x",
+   "road_name": "Đường Cao tốc Tp. Hồ Chí Minh-Long Thành-Dầu Giây",
+   "mean_velocity_kmh": 74.0
+  },
+  {
+   "road_id": "cao-xuan-duc",
+   "road_name": "Cao Xuân Dục",
+   "mean_velocity_kmh": 27.0
+  },
+  {
+   "road_id": "cau-15b",
+   "road_name": "Cầu 15B",
+   "mean_velocity_kmh": 9.0
+  },
+  {
+   "road_id": "cau-an-lap",
+   "road_name": "Cầu An Lập",
+   "mean_velocity_kmh": 40.0
+  },
+  {
+   "road_id": "cau-bang-ky",
+   "road_name": "Cầu Băng Ky",
+   "mean_velocity_kmh": 39.0
+  },
+  {
+   "road_id": "cau-ben-cat",
+   "road_name": "Cầu Bến Cát",
+   "mean_velocity_kmh": 50.0
+  },
+  {
+   "road_id": "cau-ben-cat-1",
+   "road_name": "Cầu Bến Cát 1",
+   "mean_velocity_kmh": 49.0
+  },
+  {
+   "road_id": "cau-binh-loi-1",
+   "road_name": "Cầu Bình Lợi",
+   "mean_velocity_kmh": 38.48571428571429
+  },
+  {
+   "road_id": "cau-binh-phu",
+   "road_name": "Cầu Bình Phú",
+   "mean_velocity_kmh": 1.3333333333333333
+  },
+  {
+   "road_id": "cau-binh-phuoc-2",
+   "road_name": "Cầu Bình Phước 2",
+   "mean_velocity_kmh": 50.0
+  },
+  {
+   "road_id": "cau-binh-trieu-1",
+   "road_name": "Cầu Bình Triệu 1",
+   "mean_velocity_kmh": 25.25
+  },
+  {
+   "road_id": "cau-binh-trieu-2",
+   "road_name": "Cầu Bình Triệu 2",
+   "mean_velocity_kmh": 40.666666666666664
+  },
+  {
+   "road_id": "cau-bong",
+   "road_name": "Cầu Bông",
+   "mean_velocity_kmh": 14.75
+  },
+  {
+   "road_id": "cau-bui-huu-nghia",
+   "road_name": "Cầu Bùi Hữu Nghĩa",
+   "mean_velocity_kmh": 49.095238095238095
+  },
+  {
+   "road_id": "cau-ca-cam",
+   "road_name": "Cầu Cả Cấm",
+   "mean_velocity_kmh": 12.0
+  },
+  {
+   "road_id": "cau-ca-tre-lon",
+   "road_name": "Cầu Cá Trê Lớn",
+   "mean_velocity_kmh": 83.0
+  },
+  {
+   "road_id": "cau-calmette",
+   "road_name": "Cầu Calmette",
+   "mean_velocity_kmh": 24.2
+  },
+  {
+   "road_id": "cau-cha-va",
+   "road_name": "Cầu Chà Và",
+   "mean_velocity_kmh": 18.908396946564885
+  },
+  {
+   "road_id": "cau-chanh-hung",
+   "road_name": "Cầu Chánh Hưng",
+   "mean_velocity_kmh": 18.6875
+  },
+  {
+   "road_id": "cau-cho-cau-1",
+   "road_name": "Cầu Chợ Cầu 1",
+   "mean_velocity_kmh": 32.916666666666664
+  },
+  {
+   "road_id": "cau-cong-ly",
+   "road_name": "Cầu Công Lý",
+   "mean_velocity_kmh": 49.46666666666667
+  },
+  {
+   "road_id": "cau-den-2",
+   "road_name": "Cầu Đen 2",
+   "mean_velocity_kmh": 10.0
+  },
+  {
+   "road_id": "cau-dien-bien-phu",
+   "road_name": "Cầu Điện Biên Phủ",
+   "mean_velocity_kmh": 39.5
+  },
+  {
+   "road_id": "cau-him-lam",
+   "road_name": "Cầu Him Lam",
+   "mean_velocity_kmh": 13.142857142857142
+  },
+  {
+   "road_id": "cau-hoang-hoa-tham",
+   "road_name": "Cầu Hoàng Hoa Thám",
+   "mean_velocity_kmh": 26.833333333333332
+  },
+  {
+   "road_id": "cau-kenh-2",
+   "road_name": "Cầu Kênh 2",
+   "mean_velocity_kmh": 8.555555555555555
+  },
+  {
+   "road_id": "cau-kenh-b",
+   "road_name": "Cầu Kênh B",
+   "mean_velocity_kmh": 33.0
+  },
+  {
+   "road_id": "cau-kenh-te",
+   "road_name": "Cầu Kênh Tẻ",
+   "mean_velocity_kmh": 32.333333333333336
+  },
+  {
+   "road_id": "cau-kenh-xang",
+   "road_name": "Cầu Kênh Xáng",
+   "mean_velocity_kmh": 33.0
+  },
+  {
+   "road_id": "cau-ky-ha-4",
+   "road_name": "Cầu Kỳ Hà 4",
+   "mean_velocity_kmh": 35.0
+  },
+  {
+   "road_id": "cau-le-van-sy",
+   "road_name": "Cầu Lê Văn Sỹ",
+   "mean_velocity_kmh": 34.0
+  },
+  {
+   "road_id": "cau-nguyen-van-cu",
+   "road_name": "Cầu Nguyễn Văn Cừ",
+   "mean_velocity_kmh": 30.15
+  },
+  {
+   "road_id": "cau-ong-dau",
+   "road_name": "Cầu Ông Dầu",
+   "mean_velocity_kmh": 37.0
+  },
+  {
+   "road_id": "cau-ong-doi",
+   "road_name": "Cầu Ông Đội",
+   "mean_velocity_kmh": 39.0
+  },
+  {
+   "road_id": "cau-phu-an",
+   "road_name": "Cầu Phú An",
+   "mean_velocity_kmh": 27.333333333333332
+  },
+  {
+   "road_id": "cau-phu-my",
+   "road_name": "Cầu Phú Mỹ",
+   "mean_velocity_kmh": 40.75
+  },
+  {
+   "road_id": "cau-phuoc-long",
+   "road_name": "Cầu Phước Long",
+   "mean_velocity_kmh": 39.0
+  },
+  {
+   "road_id": "cau-rach-lang",
+   "road_name": "Cầu Rạch Lăng",
+   "mean_velocity_kmh": 20.5
+  },
+  {
+   "road_id": "cau-rach-ong",
+   "road_name": "cầu Rạch Ông",
+   "mean_velocity_kmh": 29.0
+  },
+  {
+   "road_id": "cau-sai-gon-1",
+   "road_name": "Cầu Sài Gòn 1",
+   "mean_velocity_kmh": 42.05263157894737
+  },
+  {
+   "road_id": "cau-sai-gon-2",
+   "road_name": "Cầu Sài Gòn 2",
+   "mean_velocity_kmh": 45.357142857142854
+  },
+  {
+   "road_id": "cau-so-2",
+   "road_name": "Cầu Số 2",
+   "mean_velocity_kmh": 20.9
+  },
+  {
+   "road_id": "cau-so-7",
+   "road_name": "Cầu Số 7",
+   "mean_velocity_kmh": 12.0
+  },
+  {
+   "road_id": "cau-son",
+   "road_name": "Cầu Sơn",
+   "mean_velocity_kmh": 36.0
+  },
+  {
+   "road_id": "cau-tan-thuan-2",
+   "road_name": "Cầu Tân Thuận 2",
+   "mean_velocity_kmh": 12.11111111111111
+  },
+  {
+   "road_id": "cau-tham-luong",
+   "road_name": "Cầu Tham Lương",
+   "mean_velocity_kmh": 40.08
+  },
+  {
+   "road_id": "cau-thanh-loc",
+   "road_name": "Cầu Thanh Lộc",
+   "mean_velocity_kmh": 44.0
+  },
+  {
+   "road_id": "cau-thay-tieu",
+   "road_name": "Cầu Thầy Tiêu",
+   "mean_velocity_kmh": 44.5
+  },
+  {
+   "road_id": "cau-thi-nghe",
+   "road_name": "Cầu Thị Nghè",
+   "mean_velocity_kmh": 44.25
+  },
+  {
+   "road_id": "cau-thi-nghe-2",
+   "road_name": "Cầu Thị Nghè 2",
+   "mean_velocity_kmh": 33.0
+  },
+  {
+   "road_id": "cau-thu-thiem",
+   "road_name": "Cầu Thủ Thiêm",
+   "mean_velocity_kmh": 43.75
+  },
+  {
+   "road_id": "cau-tran-quang-dieu",
+   "road_name": "Cầu Trần Quang Diệu",
+   "mean_velocity_kmh": 49.6
+  },
+  {
+   "road_id": "cau-truong-dai",
+   "road_name": "Cầu Trường Đai",
+   "mean_velocity_kmh": 10.931034482758621
+  },
+  {
+   "road_id": "cau-tu-dinh",
+   "road_name": "Cầu Tư Dinh",
+   "mean_velocity_kmh": 51.0
+  },
+  {
+   "road_id": "cau-van-thanh",
+   "road_name": "Cầu Văn Thánh",
+   "mean_velocity_kmh": 42.0
+  },
+  {
+   "road_id": "cau-van-thanh-2",
+   "road_name": "Cầu Văn Thánh 2",
+   "mean_velocity_kmh": 32.333333333333336
+  },
+  {
+   "road_id": "cau-vinh-binh",
+   "road_name": "Cầu Vĩnh Bình",
+   "mean_velocity_kmh": 21.5
+  },
+  {
+   "road_id": "cau-vuot",
+   "road_name": "cầu vượt",
+   "mean_velocity_kmh": 33.8
+  },
+  {
+   "road_id": "cau-vuot-an-suong",
+   "road_name": "Cầu vượt An Sương",
+   "mean_velocity_kmh": 39.285714285714285
+  },
+  {
+   "road_id": "cau-vuot-binh-phuoc",
+   "road_name": "Cầu vượt Bình Phước",
+   "mean_velocity_kmh": 49.5
+  },
+  {
+   "road_id": "cau-vuot-cay-go-2",
+   "road_name": "Cầu vượt Cây Gõ",
+   "mean_velocity_kmh": 75.0
+  },
+  {
+   "road_id": "cau-vuot-cong-hoa-hoang-hoa-tham-1",
+   "road_name": "Cầu vượt Cộng Hòa - Hoàng Hoa Thám",
+   "mean_velocity_kmh": 48.170731707317074
+  },
+  {
+   "road_id": "cau-vuot-hang-xanh",
+   "road_name": "Cầu vượt Hàng Xanh",
+   "mean_velocity_kmh": 22.923076923076923
+  },
+  {
+   "road_id": "cau-vuot-linh-xuan",
+   "road_name": "Cầu vượt Linh Xuân",
+   "mean_velocity_kmh": 7.166666666666667
+  },
+  {
+   "road_id": "cau-vuot-nga-sau-go-vap",
+   "road_name": "Cầu vượt Ngã Sáu Gò Vấp",
+   "mean_velocity_kmh": 42.875
+  },
+  {
+   "road_id": "cau-vuot-nga-tu-ga",
+   "road_name": "Cầu vượt Ngã Tư Ga",
+   "mean_velocity_kmh": 28.5
+  },
+  {
+   "road_id": "cau-vuot-nga-tu-go-dua",
+   "road_name": "Cầu vượt Ngã tư Gò Dưa",
+   "mean_velocity_kmh": 18.75
+  },
+  {
+   "road_id": "cau-vuot-nga-tu-go-may",
+   "road_name": "Cầu vượt Ngã tư Gò Mây",
+   "mean_velocity_kmh": 42.0
+  },
+  {
+   "road_id": "cau-vuot-nga-tu-hang-xanh",
+   "road_name": "Cầu vượt Ngã tư Hàng Xanh",
+   "mean_velocity_kmh": 33.44444444444444
+  },
+  {
+   "road_id": "cau-vuot-nga-tu-thu-duc",
+   "road_name": "Cầu vượt Ngã tư Thủ Đức",
+   "mean_velocity_kmh": 17.0
+  },
+  {
+   "road_id": "cau-vuot-nguyen-huu-canh",
+   "road_name": "Cầu vượt Nguyễn Hữu Cảnh",
+   "mean_velocity_kmh": 39.75
+  },
+  {
+   "road_id": "cau-vuot-quang-trung",
+   "road_name": "Cầu vượt Quang Trung",
+   "mean_velocity_kmh": 35.94915254237288
+  },
+  {
+   "road_id": "cau-vuot-song-than-1",
+   "road_name": "Cầu vượt Sóng Thần 1",
+   "mean_velocity_kmh": 50.0
+  },
+  {
+   "road_id": "cau-vuot-tan-thoi-hiep",
+   "road_name": "Cầu vượt Tân Thới Hiệp",
+   "mean_velocity_kmh": 50.0
+  },
+  {
+   "road_id": "cau-vuot-thu-duc",
+   "road_name": "Cầu vượt Thủ Đức",
+   "mean_velocity_kmh": 53.0
+  },
+  {
+   "road_id": "cau-vuot-thu-thiem",
+   "road_name": "Cầu vượt Thủ Thiêm",
+   "mean_velocity_kmh": 37.5
+  },
+  {
+   "road_id": "cau-vuot-tram-2",
+   "road_name": "Cầu vượt Trạm 2",
+   "mean_velocity_kmh": 37.0
+  },
+  {
+   "road_id": "cau-vuot-vao-san-bay",
+   "road_name": "cầu vượt vào sân bay",
+   "mean_velocity_kmh": 28.75
+  },
+  {
+   "road_id": "cay-bang",
+   "road_name": "Cây Bàng",
+   "mean_velocity_kmh": 22.5
+  },
+  {
+   "road_id": "chau-van-liem-1",
+   "road_name": "Châu Văn Liêm",
+   "mean_velocity_kmh": 18.895927601809955
+  },
+  {
+   "road_id": "chu-van-an-1",
+   "road_name": "Chu Văn An",
+   "mean_velocity_kmh": 8.5
+  },
+  {
+   "road_id": "chu-van-an-2",
+   "road_name": "Chu Văn An",
+   "mean_velocity_kmh": 8.0
+  },
+  {
+   "road_id": "cn2",
+   "road_name": "Đường CN2",
+   "mean_velocity_kmh": 23.0
+  },
+  {
+   "road_id": "cong-hoa-1",
+   "road_name": "Cộng Hòa",
+   "mean_velocity_kmh": 29.990683229813666
+  },
+  {
+   "road_id": "cong-hoa-2",
+   "road_name": "Cộng Hòa",
+   "mean_velocity_kmh": 47.15568862275449
+  },
+  {
+   "road_id": "cong-quynh",
+   "road_name": "Cống Quỳnh",
+   "mean_velocity_kmh": 40.75813953488372
+  },
+  {
+   "road_id": "cong-truong-dan-chu",
+   "road_name": "Công Trường Dân Chủ",
+   "mean_velocity_kmh": 45.416666666666664
+  },
+  {
+   "road_id": "cong-truong-me-linh",
+   "road_name": "Công Trường Mê Linh",
+   "mean_velocity_kmh": 18.3
+  },
+  {
+   "road_id": "cong-truong-quach-thi-trang",
+   "road_name": "Công Trường Quách Thị Trang",
+   "mean_velocity_kmh": 54.0
+  },
+  {
+   "road_id": "cong-truong-quoc-te",
+   "road_name": "Công Trường Quốc Tế",
+   "mean_velocity_kmh": 3.289156626506024
+  },
+  {
+   "road_id": "cong-xa-paris",
+   "road_name": "Công Xã Paris",
+   "mean_velocity_kmh": 25.0
+  },
+  {
+   "road_id": "d1-1",
+   "road_name": "Đường D1",
+   "mean_velocity_kmh": 16.866666666666667
+  },
+  {
+   "road_id": "d1-2",
+   "road_name": "Đường D1",
+   "mean_velocity_kmh": 31.0
+  },
+  {
+   "road_id": "d2-2",
+   "road_name": "D2",
+   "mean_velocity_kmh": 14.5
+  },
+  {
+   "road_id": "d4",
+   "road_name": "Đường D4",
+   "mean_velocity_kmh": 6.333333333333333
+  },
+  {
+   "road_id": "da-nam-2",
+   "road_name": "Dạ Nam",
+   "mean_velocity_kmh": 55.5
+  },
+  {
+   "road_id": "dai-lo-binh-duong-1",
+   "road_name": "Đại lộ Bình Dương",
+   "mean_velocity_kmh": 1.0
+  },
+  {
+   "road_id": "dai-lo-binh-duong-3",
+   "road_name": "Đại lộ Bình Dương",
+   "mean_velocity_kmh": 25.0
+  },
+  {
+   "road_id": "dai-lo-dhqg-tphcm",
+   "road_name": "Đại lộ ĐHQG TPHCM",
+   "mean_velocity_kmh": 14.102941176470589
+  },
+  {
+   "road_id": "dai-lo-iii-1",
+   "road_name": "Đại Lộ III",
+   "mean_velocity_kmh": 25.0
+  },
+  {
+   "road_id": "dai-lo-iii-2",
+   "road_name": "Đại Lộ III",
+   "mean_velocity_kmh": 39.333333333333336
+  },
+  {
+   "road_id": "dan-cau-thu-thiem",
+   "road_name": "Đường dẫn Cầu Thủ Thiêm",
+   "mean_velocity_kmh": 22.666666666666668
+  },
+  {
+   "road_id": "dan-ga-quoc-noi",
+   "road_name": "Đường dẫn ga Quốc nội",
+   "mean_velocity_kmh": 18.727272727272727
+  },
+  {
+   "road_id": "dan-ga-quoc-te",
+   "road_name": "Đường dẫn Ga Quốc tế",
+   "mean_velocity_kmh": 29.0
+  },
+  {
+   "road_id": "dan-sanh-den-quoc-te",
+   "road_name": "Đường dẫn Sảnh Đến Quốc tế",
+   "mean_velocity_kmh": 33.0
+  },
+  {
+   "road_id": "dan-sanh-di-quoc-te",
+   "road_name": "Đường dẫn sảnh đi Quốc tế",
+   "mean_velocity_kmh": 14.714285714285714
+  },
+  {
+   "road_id": "dang-nguyen-can",
+   "road_name": "Đặng Nguyên Cẩn",
+   "mean_velocity_kmh": 20.5
+  },
+  {
+   "road_id": "dang-van-bi",
+   "road_name": "Đặng Văn Bi",
+   "mean_velocity_kmh": 6.0
+  },
+  {
+   "road_id": "dang-van-ngu",
+   "road_name": "Đặng Văn Ngữ",
+   "mean_velocity_kmh": 16.703703703703702
+  },
+  {
+   "road_id": "dao-duy-anh",
+   "road_name": "Đào Duy Anh",
+   "mean_velocity_kmh": 23.46153846153846
+  },
+  {
+   "road_id": "dao-trinh-nhat",
+   "road_name": "Đào Trinh Nhất",
+   "mean_velocity_kmh": 21.333333333333332
+  },
+  {
+   "road_id": "dat-1",
+   "road_name": "Đường đất",
+   "mean_velocity_kmh": 3.6666666666666665
+  },
+  {
+   "road_id": "dat-2",
+   "road_name": "Đường đất",
+   "mean_velocity_kmh": 61.0
+  },
+  {
+   "road_id": "dat-thanh",
+   "road_name": "Đất Thánh",
+   "mean_velocity_kmh": 20.49074074074074
+  },
+  {
+   "road_id": "di-ga-quoc-te",
+   "road_name": "Đi ga quốc tế",
+   "mean_velocity_kmh": 6.0
+  },
+  {
+   "road_id": "di-ga-trong-nuoc",
+   "road_name": "Đi ga trong nước",
+   "mean_velocity_kmh": 17.0
+  },
+  {
+   "road_id": "dien-bien-phu-1",
+   "road_name": "Điện Biên Phủ",
+   "mean_velocity_kmh": 23.817777777777778
+  },
+  {
+   "road_id": "dien-bien-phu-2",
+   "road_name": "Điện Biên Phủ",
+   "mean_velocity_kmh": 33.04761904761905
+  },
+  {
+   "road_id": "dinh-bo-linh",
+   "road_name": "Đinh Bộ Lĩnh",
+   "mean_velocity_kmh": 20.333333333333332
+  },
+  {
+   "road_id": "dinh-tien-hoang-1",
+   "road_name": "Đinh Tiên Hoàng",
+   "mean_velocity_kmh": 12.552941176470588
+  },
+  {
+   "road_id": "dinh-tien-hoang-2",
+   "road_name": "Đinh Tiên Hoàng",
+   "mean_velocity_kmh": 25.142857142857142
+  },
+  {
+   "road_id": "do-xuan-hop",
+   "road_name": "Đỗ Xuân Hợp",
+   "mean_velocity_kmh": 33.0
+  },
+  {
+   "road_id": "dong-den",
+   "road_name": "Đồng Đen",
+   "mean_velocity_kmh": 15.75
+  },
+  {
+   "road_id": "dong-ho",
+   "road_name": "Đông Hồ",
+   "mean_velocity_kmh": 18.639455782312925
+  },
+  {
+   "road_id": "dong-tam",
+   "road_name": "Dồng Tâm",
+   "mean_velocity_kmh": 8.5
+  },
+  {
+   "road_id": "duong-an-phu-1",
+   "road_name": "Dường An Phú",
+   "mean_velocity_kmh": 14.378378378378379
+  },
+  {
+   "road_id": "duong-an-phu-2",
+   "road_name": "Dường An Phú",
+   "mean_velocity_kmh": 18.1
+  },
+  {
+   "road_id": "duong-an-phu-3",
+   "road_name": "Dường An Phú",
+   "mean_velocity_kmh": 9.0
+  },
+  {
+   "road_id": "duong-an-phu-4",
+   "road_name": "Dường An Phú",
+   "mean_velocity_kmh": 1.0
+  },
+  {
+   "road_id": "duong-ba-trac",
+   "road_name": "Dương Bá Trạc",
+   "mean_velocity_kmh": 18.70967741935484
+  },
+  {
+   "road_id": "duong-nguyen-huu-canh",
+   "road_name": "Đướng Nguyễn Hữu Cảnh",
+   "mean_velocity_kmh": 28.0
+  },
+  {
+   "road_id": "duong-song-hanh-xa-lo-ha-noi",
+   "road_name": "Đướng Song Hành Xa Lộ Hà Nội",
+   "mean_velocity_kmh": 25.0
+  },
+  {
+   "road_id": "duong-thi-muoi",
+   "road_name": "Dương Thị Mười",
+   "mean_velocity_kmh": 46.666666666666664
+  },
+  {
+   "road_id": "duong-van-cam",
+   "road_name": "Dương Văn Cam",
+   "mean_velocity_kmh": 3.25
+  },
+  {
+   "road_id": "go-dua-1",
+   "road_name": "Gò Dưa",
+   "mean_velocity_kmh": 3.023166023166023
+  },
+  {
+   "road_id": "go-dua-3",
+   "road_name": "Gò Dưa",
+   "mean_velocity_kmh": 49.8
+  },
+  {
+   "road_id": "gs1",
+   "road_name": "Đường GS1",
+   "mean_velocity_kmh": 32.0
+  },
+  {
+   "road_id": "ha-huy-giap",
+   "road_name": "Hà Huy Giáp",
+   "mean_velocity_kmh": 22.013333333333332
+  },
+  {
+   "road_id": "hai-ba-trung-1",
+   "road_name": "Hai Bà Trưng",
+   "mean_velocity_kmh": 32.216161616161614
+  },
+  {
+   "road_id": "hai-ba-trung-2",
+   "road_name": "Hai Bà Trưng",
+   "mean_velocity_kmh": 60.857142857142854
+  },
+  {
+   "road_id": "hai-thuong-lan-ong",
+   "road_name": "Hải Thượng Lãn Ông",
+   "mean_velocity_kmh": 19.318892900120336
+  },
+  {
+   "road_id": "ham-chui-an-suong-n1",
+   "road_name": "Hầm chui An Sương - N1",
+   "mean_velocity_kmh": 48.074074074074076
+  },
+  {
+   "road_id": "ham-chui-my-thuy",
+   "road_name": "Hầm chui Mỹ Thủy",
+   "mean_velocity_kmh": 10.0
+  },
+  {
+   "road_id": "ham-nghi-1",
+   "road_name": "Hàm Nghi",
+   "mean_velocity_kmh": 79.27272727272727
+  },
+  {
+   "road_id": "ham-nghi-2",
+   "road_name": "Hàm Nghi",
+   "mean_velocity_kmh": 20.1
+  },
+  {
+   "road_id": "han-hai-nguyen",
+   "road_name": "Hàn Hải Nguyên",
+   "mean_velocity_kmh": 19.830065359477125
+  },
+  {
+   "road_id": "hau-giang",
+   "road_name": "Hậu Giang",
+   "mean_velocity_kmh": 47.0
+  },
+  {
+   "road_id": "hem-1129-lac-long-quan",
+   "road_name": "Hẻm 1129 Lạc Long Quân",
+   "mean_velocity_kmh": 4.666666666666667
+  },
+  {
+   "road_id": "hem-131-to-hien-thanh",
+   "road_name": "Hẻm 131 Tô Hiến Thành",
+   "mean_velocity_kmh": 20.5
+  },
+  {
+   "road_id": "hem-200c-xom-chieu",
+   "road_name": "Hẻm 200C Xóm Chiếu",
+   "mean_velocity_kmh": 14.0
+  },
+  {
+   "road_id": "hem-246-64-hoa-hung",
+   "road_name": "Hẻm 246/64 Hòa Hưng",
+   "mean_velocity_kmh": 23.181818181818183
+  },
+  {
+   "road_id": "hem-322-hoa-hung",
+   "road_name": "Hẻm 322 Hòa Hưng",
+   "mean_velocity_kmh": 21.8
+  },
+  {
+   "road_id": "hem-341-khuong-viet",
+   "road_name": "Hẻm 341 Khuông Việt",
+   "mean_velocity_kmh": 17.85
+  },
+  {
+   "road_id": "hem-341-lac-long-quan",
+   "road_name": "Hẻm 341 Lạc Long Quân",
+   "mean_velocity_kmh": 22.632
+  },
+  {
+   "road_id": "hem-3m",
+   "road_name": "Hem 3m",
+   "mean_velocity_kmh": 21.0
+  },
+  {
+   "road_id": "hem-504-kinh-duong-vuong",
+   "road_name": "Hẻm 504 Kinh Dương Vương",
+   "mean_velocity_kmh": 4.0
+  },
+  {
+   "road_id": "hem-506-lac-long-quan",
+   "road_name": "Hẻm 506 Lạc Long Quân",
+   "mean_velocity_kmh": 21.85333333333333
+  },
+  {
+   "road_id": "hem-574-kinh-duong-vuong",
+   "road_name": "Hẻm 574 Kinh Dương Vương",
+   "mean_velocity_kmh": 43.5
+  },
+  {
+   "road_id": "hem-602-dien-bien-phu",
+   "road_name": "Hẻm 602 Điện Biên Phủ",
+   "mean_velocity_kmh": 38.333333333333336
+  },
+  {
+   "road_id": "hem-68-tran-quang-khai",
+   "road_name": "Hẻm 68 Trần Quang Khải",
+   "mean_velocity_kmh": 19.428571428571427
+  },
+  {
+   "road_id": "hem-84a-tran-huu-trang",
+   "road_name": "Hẻm 84A Trần Hữu Trang",
+   "mean_velocity_kmh": 48.5
+  },
+  {
+   "road_id": "hem-86-ong-ich-khiem",
+   "road_name": "Hẻm 86 Ông Ích Khiêm",
+   "mean_velocity_kmh": 19.86341463414634
+  },
+  {
+   "road_id": "hem-92-vu-huy-tan",
+   "road_name": "Hẻm 92 Vũ Huy Tấn",
+   "mean_velocity_kmh": 17.55
+  },
+  {
+   "road_id": "hem-995-hong-bang",
+   "road_name": "Hẻm 995 Hồng Bàng",
+   "mean_velocity_kmh": 35.0
+  },
+  {
+   "road_id": "hem-so-354",
+   "road_name": "Hẻm Số 354",
+   "mean_velocity_kmh": 15.15
+  },
+  {
+   "road_id": "hien-vuong",
+   "road_name": "Hiền Vương",
+   "mean_velocity_kmh": 15.5
+  },
+  {
+   "road_id": "hiep-binh-2",
+   "road_name": "Hiệp Bình",
+   "mean_velocity_kmh": 21.2
+  },
+  {
+   "road_id": "hiep-binh-3",
+   "road_name": "Hiệp Bình",
+   "mean_velocity_kmh": 39.5
+  },
+  {
+   "road_id": "ho-chi-minh-trung-luong",
+   "road_name": "Hồ Chí Minh - Trung Lương",
+   "mean_velocity_kmh": 34.0
+  },
+  {
+   "road_id": "ho-hao-hon",
+   "road_name": "Hồ Hảo Hớn",
+   "mean_velocity_kmh": 34.833333333333336
+  },
+  {
+   "road_id": "ho-van-hue",
+   "road_name": "Hồ Văn Huê",
+   "mean_velocity_kmh": 14.318181818181818
+  },
+  {
+   "road_id": "ho-van-long",
+   "road_name": "Hồ Văn Long",
+   "mean_velocity_kmh": 4.5
+  },
+  {
+   "road_id": "ho-xuan-huong",
+   "road_name": "Hồ Xuân Hương",
+   "mean_velocity_kmh": 8.5
+  },
+  {
+   "road_id": "hoa-binh",
+   "road_name": "Hoà Bình",
+   "mean_velocity_kmh": 25.770676691729324
+  },
+  {
+   "road_id": "hoa-binh-1",
+   "road_name": "Hòa Bình",
+   "mean_velocity_kmh": 10.119047619047619
+  },
+  {
+   "road_id": "hoa-binh-2",
+   "road_name": "Hòa Bình",
+   "mean_velocity_kmh": 31.853658536585368
+  },
+  {
+   "road_id": "hoa-hao",
+   "road_name": "Hoà Hảo",
+   "mean_velocity_kmh": 19.057803468208093
+  },
+  {
+   "road_id": "hoa-hao-x",
+   "road_name": "Hòa Hảo",
+   "mean_velocity_kmh": 22.033333333333335
+  },
+  {
+   "road_id": "hoa-hung",
+   "road_name": "Hoà Hưng",
+   "mean_velocity_kmh": 19.60323886639676
+  },
+  {
+   "road_id": "hoang-dieu",
+   "road_name": "Hoàng Diệu",
+   "mean_velocity_kmh": 16.0
+  },
+  {
+   "road_id": "hoang-hoa-tham-1",
+   "road_name": "Hoàng Hoa Thám",
+   "mean_velocity_kmh": 11.941176470588236
+  },
+  {
+   "road_id": "hoang-hoa-tham-2",
+   "road_name": "Hoàng Hoa Thám",
+   "mean_velocity_kmh": 9.5
+  },
+  {
+   "road_id": "hoang-hoa-tham-3",
+   "road_name": "Hoàng Hoa Thám",
+   "mean_velocity_kmh": 25.0
+  },
+  {
+   "road_id": "hoang-minh-giam",
+   "road_name": "Hoàng Minh Giám",
+   "mean_velocity_kmh": 41.25547445255474
+  },
+  {
+   "road_id": "hoang-sa-1",
+   "road_name": "Hoàng Sa",
+   "mean_velocity_kmh": 35.05882352941177
+  },
+  {
+   "road_id": "hoang-sa-2",
+   "road_name": "Hoàng Sa",
+   "mean_velocity_kmh": 21.22222222222222
+  },
+  {
+   "road_id": "hoang-sa-4",
+   "road_name": "Hoàng Sa",
+   "mean_velocity_kmh": 31.0
+  },
+  {
+   "road_id": "hoang-trong-hau",
+   "road_name": "Đường Hoàng Trọng Hậu",
+   "mean_velocity_kmh": 6.3076923076923075
+  },
+  {
+   "road_id": "hoang-van-thu-1",
+   "road_name": "Hoàng Văn Thụ",
+   "mean_velocity_kmh": 7.3101702715140355
+  },
+  {
+   "road_id": "hoc-lac",
+   "road_name": "Học Lạc",
+   "mean_velocity_kmh": 20.48
+  },
+  {
+   "road_id": "hong-bang-1",
+   "road_name": "Hồng Bàng",
+   "mean_velocity_kmh": 19.69284064665127
+  },
+  {
+   "road_id": "hong-ha",
+   "road_name": "Hồng Hà",
+   "mean_velocity_kmh": 31.20754716981132
+  },
+  {
+   "road_id": "hong-lac",
+   "road_name": "Hồng Lạc",
+   "mean_velocity_kmh": 5.830917874396135
+  },
+  {
+   "road_id": "hung-nhon-2",
+   "road_name": "Hưng Nhơn",
+   "mean_velocity_kmh": 27.0
+  },
+  {
+   "road_id": "hung-vuong",
+   "road_name": "Hùng Vương",
+   "mean_velocity_kmh": 19.094771241830067
+  },
+  {
+   "road_id": "huong-lo-10",
+   "road_name": "Hương lộ 10",
+   "mean_velocity_kmh": 47.0
+  },
+  {
+   "road_id": "huong-lo-8",
+   "road_name": "Hương lộ 8",
+   "mean_velocity_kmh": 44.4
+  },
+  {
+   "road_id": "huynh-man-dat-1",
+   "road_name": "Huỳnh Mẫn Đạt",
+   "mean_velocity_kmh": 16.88888888888889
+  },
+  {
+   "road_id": "huynh-man-dat-2",
+   "road_name": "Huỳnh Mẫn Đạt",
+   "mean_velocity_kmh": 21.166666666666668
+  },
+  {
+   "road_id": "huynh-tan-phat-1",
+   "road_name": "Huỳnh Tấn Phát",
+   "mean_velocity_kmh": 6.6
+  },
+  {
+   "road_id": "huynh-tan-phat-3",
+   "road_name": "Huỳnh Tấn Phát",
+   "mean_velocity_kmh": 2.1
+  },
+  {
+   "road_id": "huynh-thien-loc",
+   "road_name": "Huỳnh Thiện Lộc",
+   "mean_velocity_kmh": 19.9
+  },
+  {
+   "road_id": "huynh-van-banh-1",
+   "road_name": "Huỳnh Văn Bánh",
+   "mean_velocity_kmh": 28.6
+  },
+  {
+   "road_id": "huynh-van-banh-2",
+   "road_name": "Huỳnh Văn Bánh",
+   "mean_velocity_kmh": 47.2
+  },
+  {
+   "road_id": "huynh-van-banh-3",
+   "road_name": "Huỳnh Văn Bánh",
+   "mean_velocity_kmh": 10.6
+  },
+  {
+   "road_id": "kenh-10",
+   "road_name": "Kênh 10",
+   "mean_velocity_kmh": 21.6
+  },
+  {
+   "road_id": "kenh-nuoc-den",
+   "road_name": "Kênh Nước Đen",
+   "mean_velocity_kmh": 5.0
+  },
+  {
+   "road_id": "kenh-tan-hoa",
+   "road_name": "Kênh Tân Hoá",
+   "mean_velocity_kmh": 26.75
+  },
+  {
+   "road_id": "kha-van-can-1",
+   "road_name": "Kha Vạn Cân",
+   "mean_velocity_kmh": 31.193181818181817
+  },
+  {
+   "road_id": "kha-van-can-2",
+   "road_name": "Kha Vạn Cân",
+   "mean_velocity_kmh": 42.96296296296296
+  },
+  {
+   "road_id": "khanh-hoi-1",
+   "road_name": "Khánh Hội",
+   "mean_velocity_kmh": 17.333333333333332
+  },
+  {
+   "road_id": "khanh-hoi-2",
+   "road_name": "Khánh Hội",
+   "mean_velocity_kmh": 14.0
+  },
+  {
+   "road_id": "khuong-viet",
+   "road_name": "Khuông Việt",
+   "mean_velocity_kmh": 21.633333333333333
+  },
+  {
+   "road_id": "kinh-duong-vuong-1",
+   "road_name": "Kinh Dương Vương",
+   "mean_velocity_kmh": 35.23076923076923
+  },
+  {
+   "road_id": "kinh-duong-vuong-2",
+   "road_name": "Kinh Dương Vương",
+   "mean_velocity_kmh": 34.875
+  },
+  {
+   "road_id": "kinh-trung-uong",
+   "road_name": "Kinh Trung ương",
+   "mean_velocity_kmh": 11.0
+  },
+  {
+   "road_id": "lac-long-quan",
+   "road_name": "Lạc Long Quân",
+   "mean_velocity_kmh": 26.235921501706486
+  },
+  {
+   "road_id": "lang-cha-ca",
+   "road_name": "Lăng Cha Cả",
+   "mean_velocity_kmh": 16.636363636363637
+  },
+  {
+   "road_id": "lanh-binh-thang",
+   "road_name": "Lãnh Binh Thăng",
+   "mean_velocity_kmh": 19.83187134502924
+  },
+  {
+   "road_id": "le-dai-hanh",
+   "road_name": "Lê Đại Hành",
+   "mean_velocity_kmh": 19.507614213197968
+  },
+  {
+   "road_id": "le-duan-4",
+   "road_name": "Lê Duẩn",
+   "mean_velocity_kmh": 36.0
+  },
+  {
+   "road_id": "le-duc-tho",
+   "road_name": "Lê Đức Thọ",
+   "mean_velocity_kmh": 26.73552425665102
+  },
+  {
+   "road_id": "le-hoang-phai",
+   "road_name": "Lê Hoàng Phái",
+   "mean_velocity_kmh": 22.636363636363637
+  },
+  {
+   "road_id": "le-hong-phong-1",
+   "road_name": "Lê Hồng Phong",
+   "mean_velocity_kmh": 19.71230982019364
+  },
+  {
+   "road_id": "le-hong-phong-2",
+   "road_name": "Lê Hồng Phong",
+   "mean_velocity_kmh": 12.454545454545455
+  },
+  {
+   "road_id": "le-khoi",
+   "road_name": "Lê Khôi",
+   "mean_velocity_kmh": 13.138297872340425
+  },
+  {
+   "road_id": "le-lai-2",
+   "road_name": "Lê Lai",
+   "mean_velocity_kmh": 29.666666666666668
+  },
+  {
+   "road_id": "le-loi-1",
+   "road_name": "Lê Lợi",
+   "mean_velocity_kmh": 57.8
+  },
+  {
+   "road_id": "le-minh-xuan",
+   "road_name": "Lê Minh Xuân",
+   "mean_velocity_kmh": 68.125
+  },
+  {
+   "road_id": "le-quang-dinh-1",
+   "road_name": "Lê Quang Định",
+   "mean_velocity_kmh": 15.140350877192983
+  },
+  {
+   "road_id": "le-quang-dinh-2",
+   "road_name": "Lê Quang Định",
+   "mean_velocity_kmh": 25.75
+  },
+  {
+   "road_id": "le-quang-sung",
+   "road_name": "Lê Quang Sung",
+   "mean_velocity_kmh": 18.135802469135804
+  },
+  {
+   "road_id": "le-quy-don",
+   "road_name": "Lê Qúy Đôn",
+   "mean_velocity_kmh": 42.357142857142854
+  },
+  {
+   "road_id": "le-quy-don-1",
+   "road_name": "Lê Quý Đôn",
+   "mean_velocity_kmh": 34.208333333333336
+  },
+  {
+   "road_id": "le-quy-don-2",
+   "road_name": "Lê Quý Đôn",
+   "mean_velocity_kmh": 36.5
+  },
+  {
+   "road_id": "le-thanh-ton",
+   "road_name": "Lê Thánh Tôn",
+   "mean_velocity_kmh": 44.15384615384615
+  },
+  {
+   "road_id": "le-thi-ha",
+   "road_name": "Lê Thị Hà",
+   "mean_velocity_kmh": 40.72727272727273
+  },
+  {
+   "road_id": "le-trong-tan",
+   "road_name": "Lê Trọng Tấn",
+   "mean_velocity_kmh": 10.863636363636363
+  },
+  {
+   "road_id": "le-tuan-mau",
+   "road_name": "Lê Tuấn Mậu",
+   "mean_velocity_kmh": 43.5
+  },
+  {
+   "road_id": "le-van-chi",
+   "road_name": "Lê Văn Chí",
+   "mean_velocity_kmh": 22.9
+  },
+  {
+   "road_id": "le-van-khuong",
+   "road_name": "Lê Văn Khương",
+   "mean_velocity_kmh": 36.333333333333336
+  },
+  {
+   "road_id": "le-van-luong-1",
+   "road_name": "Lê Văn Lương",
+   "mean_velocity_kmh": 17.26086956521739
+  },
+  {
+   "road_id": "le-van-luong-2",
+   "road_name": "Lê Văn Lương",
+   "mean_velocity_kmh": 29.5
+  },
+  {
+   "road_id": "le-van-ninh",
+   "road_name": "Lê Văn Ninh",
+   "mean_velocity_kmh": 15.2
+  },
+  {
+   "road_id": "le-van-quoi",
+   "road_name": "Lê Văn Quới",
+   "mean_velocity_kmh": 20.07017543859649
+  },
+  {
+   "road_id": "le-van-quoi-x",
+   "road_name": "Lê Văn Qưới",
+   "mean_velocity_kmh": 30.176470588235293
+  },
+  {
+   "road_id": "le-van-sy",
+   "road_name": "Lê Văn Sỹ",
+   "mean_velocity_kmh": 75.0579268292683
+  },
+  {
+   "road_id": "le-van-tach",
+   "road_name": "Lê Văn Tách",
+   "mean_velocity_kmh": 12.5
+  },
+  {
+   "road_id": "le-van-thinh",
+   "road_name": "Lê Văn Thịnh",
+   "mean_velocity_kmh": 21.1
+  },
+  {
+   "road_id": "lien-ap-6-2",
+   "road_name": "Đường Liên Ấp 6-2",
+   "mean_velocity_kmh": 6.2
+  },
+  {
+   "road_id": "lien-xa",
+   "road_name": "Liên Xã",
+   "mean_velocity_kmh": 48.56818181818182
+  },
+  {
+   "road_id": "lu-gia",
+   "road_name": "Lữ Gia",
+   "mean_velocity_kmh": 22.124624624624623
+  },
+  {
+   "road_id": "luong-dinh-cua",
+   "road_name": "Lương Định Của",
+   "mean_velocity_kmh": 19.0
+  },
+  {
+   "road_id": "luu-huu-phuoc",
+   "road_name": "Lưu Hữu Phước",
+   "mean_velocity_kmh": 26.833333333333332
+  },
+  {
+   "road_id": "luy-ban-bich",
+   "road_name": "Lũy Bán Bích",
+   "mean_velocity_kmh": 15.5
+  },
+  {
+   "road_id": "ly-chieu-hoang",
+   "road_name": "Lý Chiêu Hoàng",
+   "mean_velocity_kmh": 43.0
+  },
+  {
+   "road_id": "ly-chinh-thang",
+   "road_name": "Lý Chính Thắng",
+   "mean_velocity_kmh": 20.911392405063292
+  },
+  {
+   "road_id": "ly-thai-to-1",
+   "road_name": "Lý Thái Tổ",
+   "mean_velocity_kmh": 20.78441127694859
+  },
+  {
+   "road_id": "ly-thai-to-2",
+   "road_name": "Lý Thái Tổ",
+   "mean_velocity_kmh": 21.1588785046729
+  },
+  {
+   "road_id": "ly-thai-to-3",
+   "road_name": "Lý Thái Tổ",
+   "mean_velocity_kmh": 41.25
+  },
+  {
+   "road_id": "ly-thai-to-4",
+   "road_name": "Lý Thái Tổ",
+   "mean_velocity_kmh": 10.0
+  },
+  {
+   "road_id": "ly-tu-trong",
+   "road_name": "Lý Tự Trọng",
+   "mean_velocity_kmh": 32.470588235294116
+  },
+  {
+   "road_id": "ma-lo",
+   "road_name": "Mã Lò",
+   "mean_velocity_kmh": 20.5
+  },
+  {
+   "road_id": "mac-cuu",
+   "road_name": "Mạc Cửu",
+   "mean_velocity_kmh": 16.1
+  },
+  {
+   "road_id": "mai-chi-tho-1",
+   "road_name": "Mai Chí Thọ",
+   "mean_velocity_kmh": 31.176470588235293
+  },
+  {
+   "road_id": "mai-chi-tho-2",
+   "road_name": "Mai Chí Thọ",
+   "mean_velocity_kmh": 35.31578947368421
+  },
+  {
+   "road_id": "mai-chi-tho-3",
+   "road_name": "Mai Chí Thọ",
+   "mean_velocity_kmh": 40.5
+  },
+  {
+   "road_id": "mai-chi-tho-7",
+   "road_name": "Mai Chí Thọ",
+   "mean_velocity_kmh": 50.0
+  },
+  {
+   "road_id": "marie-curie",
+   "road_name": "Marie Curie",
+   "mean_velocity_kmh": 40.63636363636363
+  },
+  {
+   "road_id": "minh-phung-1",
+   "road_name": "Minh Phụng",
+   "mean_velocity_kmh": 19.29767441860465
+  },
+  {
+   "road_id": "n",
+   "road_name": "Đường N",
+   "mean_velocity_kmh": 25.3
+  },
+  {
+   "road_id": "n-bac",
+   "road_name": "Đường N - Bắc",
+   "mean_velocity_kmh": 25.5
+  },
+  {
+   "road_id": "nam-hoa",
+   "road_name": "Nam Hoà",
+   "mean_velocity_kmh": 17.625
+  },
+  {
+   "road_id": "nam-ky-khoi-nghia-1",
+   "road_name": "Nam Kỳ Khởi Nghĩa",
+   "mean_velocity_kmh": 20.3953488372093
+  },
+  {
+   "road_id": "nam-ky-khoi-nghia-2",
+   "road_name": "Nam Kỳ Khởi Nghĩa",
+   "mean_velocity_kmh": 57.142857142857146
+  },
+  {
+   "road_id": "nam-ky-khoi-nghia-3",
+   "road_name": "Nam Kỳ Khởi Nghĩa",
+   "mean_velocity_kmh": 25.0
+  },
+  {
+   "road_id": "nga-bay-ly-thai-to",
+   "road_name": "Ngã Bảy Lý Thái Tổ",
+   "mean_velocity_kmh": 17.921810699588477
+  },
+  {
+   "road_id": "nga-sau-cong-hoa",
+   "road_name": "Ngã sáu Cộng Hòa",
+   "mean_velocity_kmh": 20.692307692307693
+  },
+  {
+   "road_id": "nga-sau-nguyen-tri-phuong",
+   "road_name": "Ngã Sáu Nguyễn Tri Phương",
+   "mean_velocity_kmh": 19.8015873015873
+  },
+  {
+   "road_id": "nga-tu-hang-xanh",
+   "road_name": "Ngã tư Hàng Xanh",
+   "mean_velocity_kmh": 9.0
+  },
+  {
+   "road_id": "nghia-phat",
+   "road_name": "Nghĩa Phát",
+   "mean_velocity_kmh": 19.805084745762713
+  },
+  {
+   "road_id": "ngo-chi-quoc",
+   "road_name": "Ngô Chí Quốc",
+   "mean_velocity_kmh": 3.8
+  },
+  {
+   "road_id": "ngo-gia-tu",
+   "road_name": "Ngô Gia Tự",
+   "mean_velocity_kmh": 18.7496251874063
+  },
+  {
+   "road_id": "ngo-nhan-tinh",
+   "road_name": "Ngô Nhân Tịnh",
+   "mean_velocity_kmh": 18.7
+  },
+  {
+   "road_id": "ngo-quyen",
+   "road_name": "Ngô Quyền",
+   "mean_velocity_kmh": 19.113960113960115
+  },
+  {
+   "road_id": "ngo-tat-to",
+   "road_name": "Ngô Tất Tố",
+   "mean_velocity_kmh": 32.0
+  },
+  {
+   "road_id": "nguyen-anh-thu",
+   "road_name": "Nguyễn Ảnh Thủ",
+   "mean_velocity_kmh": 49.0
+  },
+  {
+   "road_id": "nguyen-bieu-1",
+   "road_name": "Nguyễn Biểu",
+   "mean_velocity_kmh": 10.666666666666666
+  },
+  {
+   "road_id": "nguyen-binh",
+   "road_name": "Nguyễn Bình",
+   "mean_velocity_kmh": 16.708333333333332
+  },
+  {
+   "road_id": "nguyen-binh-khiem",
+   "road_name": "Nguyễn Bỉnh Khiêm",
+   "mean_velocity_kmh": 8.450354609929079
+  },
+  {
+   "road_id": "nguyen-cao",
+   "road_name": "Nguyễn Cao",
+   "mean_velocity_kmh": 8.0
+  },
+  {
+   "road_id": "nguyen-cao-bac",
+   "road_name": "Nguyễn Cao Bắc",
+   "mean_velocity_kmh": 20.75
+  },
+  {
+   "road_id": "nguyen-chi-thanh",
+   "road_name": "Nguyễn Chí Thanh",
+   "mean_velocity_kmh": 20.472822040208488
+  },
+  {
+   "road_id": "nguyen-co-thach-2",
+   "road_name": "Nguyễn Cơ Thạch",
+   "mean_velocity_kmh": 16.0
+  },
+  {
+   "road_id": "nguyen-cu-trinh",
+   "road_name": "Nguyễn Cư Trinh",
+   "mean_velocity_kmh": 21.75
+  },
+  {
+   "road_id": "nguyen-cuu-van",
+   "road_name": "Nguyễn Cửu Vân",
+   "mean_velocity_kmh": 1.0
+  },
+  {
+   "road_id": "nguyen-dinh-chinh",
+   "road_name": "Nguyễn Đình Chính",
+   "mean_velocity_kmh": 36.0
+  },
+  {
+   "road_id": "nguyen-du-1",
+   "road_name": "Nguyễn Du",
+   "mean_velocity_kmh": 46.07142857142857
+  },
+  {
+   "road_id": "nguyen-du-2",
+   "road_name": "Nguyễn Du",
+   "mean_velocity_kmh": 39.875
+  },
+  {
+   "road_id": "nguyen-duc-canh",
+   "road_name": "Nguyễn Đức Cảnh",
+   "mean_velocity_kmh": 4.0
+  },
+  {
+   "road_id": "nguyen-hau",
+   "road_name": "Nguyễn Hậu",
+   "mean_velocity_kmh": 45.5
+  },
+  {
+   "road_id": "nguyen-hoang",
+   "road_name": "Nguyễn Hoàng",
+   "mean_velocity_kmh": 36.0
+  },
+  {
+   "road_id": "nguyen-hong-dao",
+   "road_name": "Nguyễn Hồng Đào",
+   "mean_velocity_kmh": 40.0
+  },
+  {
+   "road_id": "nguyen-hue",
+   "road_name": "Nguyễn Huệ",
+   "mean_velocity_kmh": 27.0
+  },
+  {
+   "road_id": "nguyen-huu-canh",
+   "road_name": "Nguyễn Hữu Cảnh",
+   "mean_velocity_kmh": 32.23728813559322
+  },
+  {
+   "road_id": "nguyen-huu-cau",
+   "road_name": "Nguyễn Hữu Cầu",
+   "mean_velocity_kmh": 20.6
+  },
+  {
+   "road_id": "nguyen-huu-tho-1",
+   "road_name": "Nguyễn Hữu Thọ",
+   "mean_velocity_kmh": 22.333333333333332
+  },
+  {
+   "road_id": "nguyen-huu-tho-2",
+   "road_name": "Nguyễn Hữu Thọ",
+   "mean_velocity_kmh": 1.0
+  },
+  {
+   "road_id": "nguyen-huu-tri",
+   "road_name": "Nguyễn Hữu Trí",
+   "mean_velocity_kmh": 43.48571428571429
+  },
+  {
+   "road_id": "nguyen-huu-tu",
+   "road_name": "Nguyễn Hữu Tự",
+   "mean_velocity_kmh": 38.666666666666664
+  },
+  {
+   "road_id": "nguyen-khoai",
+   "road_name": "Nguyễn Khoái",
+   "mean_velocity_kmh": 43.333333333333336
+  },
+  {
+   "road_id": "nguyen-kim",
+   "road_name": "Nguyễn Kim",
+   "mean_velocity_kmh": 19.394827586206898
+  },
+  {
+   "road_id": "nguyen-luong-bang",
+   "road_name": "Nguyễn Lương Bằng",
+   "mean_velocity_kmh": 24.72972972972973
+  },
+  {
+   "road_id": "nguyen-luong-bang-noi-dai",
+   "road_name": "Nguyễn Lương Bằng nối dài",
+   "mean_velocity_kmh": 32.083333333333336
+  },
+  {
+   "road_id": "nguyen-nhuoc-thi",
+   "road_name": "Nguyễn Nhược Thị",
+   "mean_velocity_kmh": 20.2
+  },
+  {
+   "road_id": "nguyen-oanh-1",
+   "road_name": "Nguyễn Oanh",
+   "mean_velocity_kmh": 26.137931034482758
+  },
+  {
+   "road_id": "nguyen-oanh-2",
+   "road_name": "Nguyễn Oanh",
+   "mean_velocity_kmh": 24.285714285714285
+  },
+  {
+   "road_id": "nguyen-oanh-3",
+   "road_name": "Nguyễn Oanh",
+   "mean_velocity_kmh": 24.0
+  },
+  {
+   "road_id": "nguyen-phuc-nguyen",
+   "road_name": "Nguyễn Phúc Nguyên",
+   "mean_velocity_kmh": 23.0
+  },
+  {
+   "road_id": "nguyen-son",
+   "road_name": "Đường Nguyễn Sơn",
+   "mean_velocity_kmh": 18.65979381443299
+  },
+  {
+   "road_id": "nguyen-tat-thanh-1",
+   "road_name": "Nguyễn Tất Thành",
+   "mean_velocity_kmh": 23.5
+  },
+  {
+   "road_id": "nguyen-tat-thanh-2",
+   "road_name": "Nguyễn Tất Thành",
+   "mean_velocity_kmh": 29.571428571428573
+  },
+  {
+   "road_id": "nguyen-thai-binh",
+   "road_name": "Nguyễn Thái Bình",
+   "mean_velocity_kmh": 33.02564102564103
+  },
+  {
+   "road_id": "nguyen-thai-hoc-1",
+   "road_name": "Nguyễn Thái Học",
+   "mean_velocity_kmh": 21.333333333333332
+  },
+  {
+   "road_id": "nguyen-thai-hoc-2",
+   "road_name": "Nguyễn Thái Học",
+   "mean_velocity_kmh": 75.0
+  },
+  {
+   "road_id": "nguyen-thai-hoc-3",
+   "road_name": "Nguyễn Thái Học",
+   "mean_velocity_kmh": 26.0
+  },
+  {
+   "road_id": "nguyen-thai-son",
+   "road_name": "Nguyễn Thái Sơn",
+   "mean_velocity_kmh": 12.069426751592356
+  },
+  {
+   "road_id": "nguyen-thi",
+   "road_name": "Nguyễn Thi",
+   "mean_velocity_kmh": 20.9
+  },
+  {
+   "road_id": "nguyen-thi-dang",
+   "road_name": "Nguyễn Thị Đặng",
+   "mean_velocity_kmh": 49.285714285714285
+  },
+  {
+   "road_id": "nguyen-thi-dinh-1",
+   "road_name": "Nguyễn Thị Định",
+   "mean_velocity_kmh": 13.805555555555555
+  },
+  {
+   "road_id": "nguyen-thi-nghia-1",
+   "road_name": "Nguyễn Thị Nghĩa",
+   "mean_velocity_kmh": 23.727272727272727
+  },
+  {
+   "road_id": "nguyen-thi-nho-1",
+   "road_name": "Nguyễn Thị Nhỏ",
+   "mean_velocity_kmh": 19.955813953488374
+  },
+  {
+   "road_id": "nguyen-thi-nho-2",
+   "road_name": "Nguyễn Thị Nhỏ",
+   "mean_velocity_kmh": 20.852941176470587
+  },
+  {
+   "road_id": "nguyen-thi-nhung",
+   "road_name": "Nguyễn Thị Nhung",
+   "mean_velocity_kmh": 1.0
+  },
+  {
+   "road_id": "nguyen-thi-thap",
+   "road_name": "Nguyễn Thị Thập",
+   "mean_velocity_kmh": 12.516666666666667
+  },
+  {
+   "road_id": "nguyen-thien-thuat",
+   "road_name": "Nguyễn Thiện Thuật",
+   "mean_velocity_kmh": 16.41176470588235
+  },
+  {
+   "road_id": "nguyen-thong",
+   "road_name": "Nguyễn Thông",
+   "mean_velocity_kmh": 36.56989247311828
+  },
+  {
+   "road_id": "nguyen-trai-1",
+   "road_name": "Nguyễn Trãi",
+   "mean_velocity_kmh": 19.42556917688266
+  },
+  {
+   "road_id": "nguyen-trai-2",
+   "road_name": "Nguyễn Trãi",
+   "mean_velocity_kmh": 18.5
+  },
+  {
+   "road_id": "nguyen-tri-phuong-1",
+   "road_name": "Nguyễn Tri Phương",
+   "mean_velocity_kmh": 20.513548387096773
+  },
+  {
+   "road_id": "nguyen-trong-tuyen",
+   "road_name": "Nguyễn Trọng Tuyển",
+   "mean_velocity_kmh": 35.88484848484848
+  },
+  {
+   "road_id": "nguyen-tuyen",
+   "road_name": "Nguyễn Tuyển",
+   "mean_velocity_kmh": 19.4
+  },
+  {
+   "road_id": "nguyen-van-ba-1",
+   "road_name": "Nguyễn Văn Bá",
+   "mean_velocity_kmh": 51.55555555555556
+  },
+  {
+   "road_id": "nguyen-van-ba-2",
+   "road_name": "Nguyễn Văn Bá",
+   "mean_velocity_kmh": 106.0
+  },
+  {
+   "road_id": "nguyen-van-ba-4",
+   "road_name": "Nguyễn Văn Bá",
+   "mean_velocity_kmh": 117.0
+  },
+  {
+   "road_id": "nguyen-van-ba-5",
+   "road_name": "Nguyễn Văn Bá",
+   "mean_velocity_kmh": 36.0
+  },
+  {
+   "road_id": "nguyen-van-ba-noi-dai-1",
+   "road_name": "Nguyễn Văn Bá (nối dài)",
+   "mean_velocity_kmh": 39.17142857142857
+  },
+  {
+   "road_id": "nguyen-van-ba-noi-dai-2",
+   "road_name": "Nguyễn Văn Bá (nối dài)",
+   "mean_velocity_kmh": 34.0
+  },
+  {
+   "road_id": "nguyen-van-cu-1",
+   "road_name": "Nguyễn Văn Cừ",
+   "mean_velocity_kmh": 21.175257731958762
+  },
+  {
+   "road_id": "nguyen-van-dau-1",
+   "road_name": "Nguyễn Văn Đậu",
+   "mean_velocity_kmh": 20.035714285714285
+  },
+  {
+   "road_id": "nguyen-van-dau-2",
+   "road_name": "Nguyễn Văn Đậu",
+   "mean_velocity_kmh": 23.4
+  },
+  {
+   "road_id": "nguyen-van-giai",
+   "road_name": "Nguyễn Văn Giai",
+   "mean_velocity_kmh": 39.4
+  },
+  {
+   "road_id": "nguyen-van-khoi",
+   "road_name": "Nguyễn Văn Khối",
+   "mean_velocity_kmh": 16.894736842105264
+  },
+  {
+   "road_id": "nguyen-van-lac",
+   "road_name": "Nguyễn Văn Lạc",
+   "mean_velocity_kmh": 13.7
+  },
+  {
+   "road_id": "nguyen-van-linh-1",
+   "road_name": "Nguyễn Văn Linh",
+   "mean_velocity_kmh": 25.743589743589745
+  },
+  {
+   "road_id": "nguyen-van-linh-2",
+   "road_name": "Nguyễn Văn Linh",
+   "mean_velocity_kmh": 47.0
+  },
+  {
+   "road_id": "nguyen-van-linh-3",
+   "road_name": "Nguyễn Văn Linh",
+   "mean_velocity_kmh": 34.0
+  },
+  {
+   "road_id": "nguyen-van-linh-6",
+   "road_name": "Nguyễn Văn Linh",
+   "mean_velocity_kmh": 49.5
+  },
+  {
+   "road_id": "nguyen-van-linh-7",
+   "road_name": "Nguyễn Văn Linh",
+   "mean_velocity_kmh": 19.5
+  },
+  {
+   "road_id": "nguyen-van-linh-8",
+   "road_name": "Nguyễn Văn Linh",
+   "mean_velocity_kmh": 34.0
+  },
+  {
+   "road_id": "nguyen-van-luong",
+   "road_name": "Nguyễn Văn Lượng",
+   "mean_velocity_kmh": 20.1869918699187
+  },
+  {
+   "road_id": "nguyen-van-luong-1",
+   "road_name": "Nguyễn Văn Luông",
+   "mean_velocity_kmh": 27.25
+  },
+  {
+   "road_id": "nguyen-van-nghi",
+   "road_name": "Nguyễn Văn Nghi",
+   "mean_velocity_kmh": 23.233333333333334
+  },
+  {
+   "road_id": "nguyen-van-qua",
+   "road_name": "Nguyễn Văn Quá",
+   "mean_velocity_kmh": 31.0
+  },
+  {
+   "road_id": "nguyen-van-quy",
+   "road_name": "Nguyễn Văn Quỳ",
+   "mean_velocity_kmh": 45.5
+  },
+  {
+   "road_id": "nguyen-van-quy-x",
+   "road_name": "Nguyễn Văn Quý",
+   "mean_velocity_kmh": 51.0
+  },
+  {
+   "road_id": "nguyen-van-tang",
+   "road_name": "Nguyễn Văn Tăng",
+   "mean_velocity_kmh": 21.333333333333332
+  },
+  {
+   "road_id": "nguyen-van-troi-1",
+   "road_name": "Nguyễn Văn Trỗi",
+   "mean_velocity_kmh": 20.056818181818183
+  },
+  {
+   "road_id": "nguyen-xi",
+   "road_name": "Nguyễn Xí",
+   "mean_velocity_kmh": 22.22222222222222
+  },
+  {
+   "road_id": "nguyen-xien-1",
+   "road_name": "Nguyễn Xiển",
+   "mean_velocity_kmh": 5.5
+  },
+  {
+   "road_id": "nguyen-xien-2",
+   "road_name": "Nguyễn Xiển",
+   "mean_velocity_kmh": 5.0
+  },
+  {
+   "road_id": "nguyen-xuan-khoat",
+   "road_name": "Nguyễn Xuân Khoát",
+   "mean_velocity_kmh": 22.7
+  },
+  {
+   "road_id": "nhanh-a1",
+   "road_name": "Nhánh A1",
+   "mean_velocity_kmh": 19.0
+  },
+  {
+   "road_id": "nhanh-a2",
+   "road_name": "Nhánh A2",
+   "mean_velocity_kmh": 27.333333333333332
+  },
+  {
+   "road_id": "nhanh-b1",
+   "road_name": "Nhánh B1",
+   "mean_velocity_kmh": 8.9
+  },
+  {
+   "road_id": "ni-su-huynh-lien",
+   "road_name": "Ni Sư Huỳnh Liên",
+   "mean_velocity_kmh": 22.666666666666668
+  },
+  {
+   "road_id": "no-trang-long-1",
+   "road_name": "Nơ Trang Long",
+   "mean_velocity_kmh": 45.333333333333336
+  },
+  {
+   "road_id": "no-trang-long-2",
+   "road_name": "Nơ Trang Long",
+   "mean_velocity_kmh": 38.5
+  },
+  {
+   "road_id": "no-trang-long-3",
+   "road_name": "Nơ Trang Long",
+   "mean_velocity_kmh": 39.666666666666664
+  },
+  {
+   "road_id": "nui-thanh",
+   "road_name": "Núi Thành",
+   "mean_velocity_kmh": 1.0
+  },
+  {
+   "road_id": "ong-ich-khiem",
+   "road_name": "Ông Ích Khiêm",
+   "mean_velocity_kmh": 26.033644859813084
+  },
+  {
+   "road_id": "pasteur",
+   "road_name": "Pasteur",
+   "mean_velocity_kmh": 53.5609756097561
+  },
+  {
+   "road_id": "pham-dang-giang",
+   "road_name": "Phạm Đăng Giảng",
+   "mean_velocity_kmh": 11.357142857142858
+  },
+  {
+   "road_id": "pham-dinh-ho",
+   "road_name": "Phạm Đình Hổ",
+   "mean_velocity_kmh": 20.4
+  },
+  {
+   "road_id": "pham-hong-thai",
+   "road_name": "Phạm Hồng Thái",
+   "mean_velocity_kmh": 18.666666666666668
+  },
+  {
+   "road_id": "pham-hung-1",
+   "road_name": "Phạm Hùng",
+   "mean_velocity_kmh": 27.470588235294116
+  },
+  {
+   "road_id": "pham-hung-2",
+   "road_name": "Phạm Hùng",
+   "mean_velocity_kmh": 17.0
+  },
+  {
+   "road_id": "pham-huu-lau",
+   "road_name": "Phạm Hữu Lầu",
+   "mean_velocity_kmh": 36.2
+  },
+  {
+   "road_id": "pham-ngoc-thach",
+   "road_name": "Phạm Ngọc Thạch",
+   "mean_velocity_kmh": 13.666666666666666
+  },
+  {
+   "road_id": "pham-ngu-lao",
+   "road_name": "Phạm Ngũ Lão",
+   "mean_velocity_kmh": 21.88235294117647
+  },
+  {
+   "road_id": "pham-ngu-lao-x",
+   "road_name": "Pham Ngũ Lão",
+   "mean_velocity_kmh": 30.71808510638298
+  },
+  {
+   "road_id": "pham-phu-thu-1",
+   "road_name": "Phạm Phú Thứ",
+   "mean_velocity_kmh": 1.3055555555555556
+  },
+  {
+   "road_id": "pham-phu-thu-2",
+   "road_name": "Phạm Phú Thứ",
+   "mean_velocity_kmh": 23.0
+  },
+  {
+   "road_id": "pham-thai-buong",
+   "road_name": "Phạm Thái Bường",
+   "mean_velocity_kmh": 50.0
+  },
+  {
+   "road_id": "pham-the-hien-1",
+   "road_name": "Phạm Thế Hiển",
+   "mean_velocity_kmh": 12.333333333333334
+  },
+  {
+   "road_id": "pham-the-hien-2",
+   "road_name": "Phạm Thế Hiển",
+   "mean_velocity_kmh": 14.4
+  },
+  {
+   "road_id": "pham-the-hien-3",
+   "road_name": "Phạm Thế Hiển",
+   "mean_velocity_kmh": 32.666666666666664
+  },
+  {
+   "road_id": "pham-thieu",
+   "road_name": "Phạm Thiều",
+   "mean_velocity_kmh": 30.0
+  },
+  {
+   "road_id": "pham-van-bach-1",
+   "road_name": "Phạm Văn Bạch",
+   "mean_velocity_kmh": 36.851851851851855
+  },
+  {
+   "road_id": "pham-van-bach-2",
+   "road_name": "Phạm Văn Bạch",
+   "mean_velocity_kmh": 30.0
+  },
+  {
+   "road_id": "pham-van-chieu",
+   "road_name": "Phạm Văn Chiêu",
+   "mean_velocity_kmh": 49.1
+  },
+  {
+   "road_id": "pham-van-dong-1",
+   "road_name": "Phạm Văn Đồng",
+   "mean_velocity_kmh": 34.47626459143969
+  },
+  {
+   "road_id": "pham-van-dong-1-x",
+   "road_name": "Đường Phạm Văn Đổng",
+   "mean_velocity_kmh": 9.875
+  },
+  {
+   "road_id": "pham-van-dong-2",
+   "road_name": "Phạm Văn Đồng",
+   "mean_velocity_kmh": 15.11631537861046
+  },
+  {
+   "road_id": "pham-van-hai-1",
+   "road_name": "Phạm Văn Hai",
+   "mean_velocity_kmh": 65.14285714285714
+  },
+  {
+   "road_id": "pham-van-hai-3",
+   "road_name": "Phạm Văn Hai",
+   "mean_velocity_kmh": 32.0
+  },
+  {
+   "road_id": "phan-dang-luu",
+   "road_name": "Phan Đăng Lưu",
+   "mean_velocity_kmh": 37.325581395348834
+  },
+  {
+   "road_id": "phan-dinh-giot",
+   "road_name": "Phan Đình Giót",
+   "mean_velocity_kmh": 28.566265060240966
+  },
+  {
+   "road_id": "phan-dinh-phung",
+   "road_name": "Phan Đình Phùng",
+   "mean_velocity_kmh": 25.48605577689243
+  },
+  {
+   "road_id": "phan-huy-ich-1",
+   "road_name": "Phan Huy ích",
+   "mean_velocity_kmh": 23.571428571428573
+  },
+  {
+   "road_id": "phan-huy-ich-2",
+   "road_name": "Phan Huy ích",
+   "mean_velocity_kmh": 34.0
+  },
+  {
+   "road_id": "phan-thuc-duyen-1",
+   "road_name": "Phan Thúc Duyện",
+   "mean_velocity_kmh": 29.0
+  },
+  {
+   "road_id": "phan-thuc-duyen-2",
+   "road_name": "Phan Thúc Duyện",
+   "mean_velocity_kmh": 10.5
+  },
+  {
+   "road_id": "phan-van-dang",
+   "road_name": "Phan Văn Đáng",
+   "mean_velocity_kmh": 13.0
+  },
+  {
+   "road_id": "phan-van-doi",
+   "road_name": "Phan Văn Đối",
+   "mean_velocity_kmh": 36.0
+  },
+  {
+   "road_id": "phan-van-hon-2",
+   "road_name": "Phan Văn Hớn",
+   "mean_velocity_kmh": 2.0
+  },
+  {
+   "road_id": "phan-van-tri-1",
+   "road_name": "Phan Văn Trị",
+   "mean_velocity_kmh": 18.849056603773583
+  },
+  {
+   "road_id": "phan-van-tri-2",
+   "road_name": "Phan Văn Trị",
+   "mean_velocity_kmh": 4.25
+  },
+  {
+   "road_id": "phan-xich-long",
+   "road_name": "Phan Xích Long",
+   "mean_velocity_kmh": 19.833333333333332
+  },
+  {
+   "road_id": "pho-co-dieu",
+   "road_name": "Phó Cơ Điều",
+   "mean_velocity_kmh": 20.003703703703703
+  },
+  {
+   "road_id": "pho-duc-chinh-3",
+   "road_name": "Phó Đức Chính",
+   "mean_velocity_kmh": 44.5
+  },
+  {
+   "road_id": "pho-quang",
+   "road_name": "Phổ Quang",
+   "mean_velocity_kmh": 42.31042654028436
+  },
+  {
+   "road_id": "phu-chau",
+   "road_name": "Phú Châu",
+   "mean_velocity_kmh": 45.0
+  },
+  {
+   "road_id": "phu-hoa",
+   "road_name": "Đường Phú Hòa",
+   "mean_velocity_kmh": 21.370967741935484
+  },
+  {
+   "road_id": "phu-huu",
+   "road_name": "Phú Hữu",
+   "mean_velocity_kmh": 19.0
+  },
+  {
+   "road_id": "phu-tho",
+   "road_name": "Phú Thọ",
+   "mean_velocity_kmh": 23.2
+  },
+  {
+   "road_id": "phu-thuan",
+   "road_name": "Phú Thuận",
+   "mean_velocity_kmh": 29.0
+  },
+  {
+   "road_id": "phuong-13-1",
+   "road_name": "Phường 13",
+   "mean_velocity_kmh": 51.42857142857143
+  },
+  {
+   "road_id": "phuong-13-2",
+   "road_name": "Phường 13",
+   "mean_velocity_kmh": 52.5
+  },
+  {
+   "road_id": "phuong-13-3",
+   "road_name": "Phường 13",
+   "mean_velocity_kmh": 49.5
+  },
+  {
+   "road_id": "phuong-14-1",
+   "road_name": "Phường 14",
+   "mean_velocity_kmh": 19.7
+  },
+  {
+   "road_id": "phuong-14-2",
+   "road_name": "Phường 14",
+   "mean_velocity_kmh": 21.785714285714285
+  },
+  {
+   "road_id": "phuong-14-3",
+   "road_name": "Phường 14",
+   "mean_velocity_kmh": 49.857142857142854
+  },
+  {
+   "road_id": "phuong-3-1",
+   "road_name": "Phường 3",
+   "mean_velocity_kmh": 33.375
+  },
+  {
+   "road_id": "phuong-3-2",
+   "road_name": "Phường 3",
+   "mean_velocity_kmh": 46.5
+  },
+  {
+   "road_id": "phuong-8",
+   "road_name": "Phường 8",
+   "mean_velocity_kmh": 19.990909090909092
+  },
+  {
+   "road_id": "phuong-an-binh-1",
+   "road_name": "Phường An Bình",
+   "mean_velocity_kmh": 28.0
+  },
+  {
+   "road_id": "phuong-an-binh-2",
+   "road_name": "Phường An Bình",
+   "mean_velocity_kmh": 50.0
+  },
+  {
+   "road_id": "phuong-an-phu-2",
+   "road_name": "Phường An Phú",
+   "mean_velocity_kmh": 24.0
+  },
+  {
+   "road_id": "phuong-an-phu-dong-1",
+   "road_name": "Phường An Phú Đông",
+   "mean_velocity_kmh": 17.75
+  },
+  {
+   "road_id": "phuong-an-phu-dong-2",
+   "road_name": "Phường An Phú Đông",
+   "mean_velocity_kmh": 28.05263157894737
+  },
+  {
+   "road_id": "phuong-an-phu-dong-3",
+   "road_name": "Phường An Phú Đông",
+   "mean_velocity_kmh": 14.818181818181818
+  },
+  {
+   "road_id": "phuong-an-phu-dong-4",
+   "road_name": "Phường An Phú Đông",
+   "mean_velocity_kmh": 1.0
+  },
+  {
+   "road_id": "phuong-ben-thanh",
+   "road_name": "Phường Bến Thành",
+   "mean_velocity_kmh": 17.4
+  },
+  {
+   "road_id": "phuong-binh-chieu",
+   "road_name": "Phường Bình Chiểu",
+   "mean_velocity_kmh": 48.57142857142857
+  },
+  {
+   "road_id": "phuong-binh-hung-hoa-b-1",
+   "road_name": "Phường Bình Hưng Hòa B",
+   "mean_velocity_kmh": 12.7
+  },
+  {
+   "road_id": "phuong-binh-hung-hoa-b-2",
+   "road_name": "Phường Bình Hưng Hòa B",
+   "mean_velocity_kmh": 32.333333333333336
+  },
+  {
+   "road_id": "phuong-binh-thang",
+   "road_name": "Phường Bình Thắng",
+   "mean_velocity_kmh": 20.0
+  },
+  {
+   "road_id": "phuong-cat-lai",
+   "road_name": "Phường Cát Lái",
+   "mean_velocity_kmh": 47.0
+  },
+  {
+   "road_id": "phuong-dong-hoa-1",
+   "road_name": "Phường Đông Hòa",
+   "mean_velocity_kmh": 31.0
+  },
+  {
+   "road_id": "phuong-dong-hoa-3",
+   "road_name": "Phường Đông Hòa",
+   "mean_velocity_kmh": 23.294117647058822
+  },
+  {
+   "road_id": "phuong-dong-hoa-5",
+   "road_name": "Phường Đông Hòa",
+   "mean_velocity_kmh": 38.0
+  },
+  {
+   "road_id": "phuong-dong-hoa-7",
+   "road_name": "Phường Đông Hòa",
+   "mean_velocity_kmh": 41.0
+  },
+  {
+   "road_id": "phuong-dong-hoa-8",
+   "road_name": "Phường Đông Hòa",
+   "mean_velocity_kmh": 40.0
+  },
+  {
+   "road_id": "phuong-dong-hung-thuan",
+   "road_name": "Phường Đông Hưng Thuận",
+   "mean_velocity_kmh": 34.0
+  },
+  {
+   "road_id": "phuong-hiep-binh-chanh-1",
+   "road_name": "Phường Hiệp Bình Chánh",
+   "mean_velocity_kmh": 25.666666666666668
+  },
+  {
+   "road_id": "phuong-hiep-binh-chanh-2",
+   "road_name": "Phường Hiệp Bình Chánh",
+   "mean_velocity_kmh": 36.25
+  },
+  {
+   "road_id": "phuong-hiep-binh-chanh-3",
+   "road_name": "Phường Hiệp Bình Chánh",
+   "mean_velocity_kmh": 38.75
+  },
+  {
+   "road_id": "phuong-hiep-binh-phuoc",
+   "road_name": "Phường Hiệp Bình Phước",
+   "mean_velocity_kmh": 46.5
+  },
+  {
+   "road_id": "phuong-linh-dong-1",
+   "road_name": "Phường Linh Đông",
+   "mean_velocity_kmh": 39.45945945945946
+  },
+  {
+   "road_id": "phuong-linh-trung-1",
+   "road_name": "Phường Linh Trung",
+   "mean_velocity_kmh": 25.96875
+  },
+  {
+   "road_id": "phuong-linh-xuan-1",
+   "road_name": "Phường Linh Xuân",
+   "mean_velocity_kmh": 22.228571428571428
+  },
+  {
+   "road_id": "phuong-linh-xuan-3",
+   "road_name": "Phường Linh Xuân",
+   "mean_velocity_kmh": 27.0
+  },
+  {
+   "road_id": "phuong-nguyen-cu-trinh",
+   "road_name": "Phường Nguyễn Cư Trinh",
+   "mean_velocity_kmh": 41.0
+  },
+  {
+   "road_id": "phuong-phu-thuan",
+   "road_name": "Phường Phú Thuận",
+   "mean_velocity_kmh": 25.7
+  },
+  {
+   "road_id": "phuong-son-ky",
+   "road_name": "Phường Sơn Kỳ",
+   "mean_velocity_kmh": 9.0
+  },
+  {
+   "road_id": "phuong-tam-binh",
+   "road_name": "Phường Tam Bình",
+   "mean_velocity_kmh": 6.2727272727272725
+  },
+  {
+   "road_id": "phuong-tam-phu",
+   "road_name": "Phường Tam Phú",
+   "mean_velocity_kmh": 49.0
+  },
+  {
+   "road_id": "phuong-tan-phu-2",
+   "road_name": "Phường Tân Phú",
+   "mean_velocity_kmh": 18.5
+  },
+  {
+   "road_id": "phuong-thanh-loc",
+   "road_name": "Phường Thạnh Lộc",
+   "mean_velocity_kmh": 37.0
+  },
+  {
+   "road_id": "phuong-thao-dien-1",
+   "road_name": "Phường Thảo Điền",
+   "mean_velocity_kmh": 13.833333333333334
+  },
+  {
+   "road_id": "phuong-thao-dien-2",
+   "road_name": "Phường Thảo Điền",
+   "mean_velocity_kmh": 15.0
+  },
+  {
+   "road_id": "phuong-thao-dien-3",
+   "road_name": "Phường Thảo Điền",
+   "mean_velocity_kmh": 14.0
+  },
+  {
+   "road_id": "phuong-trung-my-tay",
+   "road_name": "Phường Trung Mỹ Tây",
+   "mean_velocity_kmh": 34.0
+  },
+  {
+   "road_id": "quach-thi-trang",
+   "road_name": "Quách Thị Trang",
+   "mean_velocity_kmh": 35.4
+  },
+  {
+   "road_id": "quan-11-1",
+   "road_name": "Quận 11",
+   "mean_velocity_kmh": 18.0
+  },
+  {
+   "road_id": "quan-11-2",
+   "road_name": "Quận 11",
+   "mean_velocity_kmh": 20.1
+  },
+  {
+   "road_id": "quan-8",
+   "road_name": "Quận 8",
+   "mean_velocity_kmh": 31.0
+  },
+  {
+   "road_id": "quan-go-vap",
+   "road_name": "Quận Gò Vấp",
+   "mean_velocity_kmh": 22.1
+  },
+  {
+   "road_id": "quan-tan-binh-1",
+   "road_name": "Quận Tân Bình",
+   "mean_velocity_kmh": 21.727272727272727
+  },
+  {
+   "road_id": "quan-tan-binh-2",
+   "road_name": "Quận Tân Bình",
+   "mean_velocity_kmh": 51.0
+  },
+  {
+   "road_id": "quan-tan-binh-3",
+   "road_name": "Quận Tân Bình",
+   "mean_velocity_kmh": 27.0
+  },
+  {
+   "road_id": "quan-tan-binh-4",
+   "road_name": "Quận Tân Bình",
+   "mean_velocity_kmh": 1.0
+  },
+  {
+   "road_id": "quang-trung-1",
+   "road_name": "Quang Trung",
+   "mean_velocity_kmh": 28.600454890068235
+  },
+  {
+   "road_id": "quang-trung-2",
+   "road_name": "Quang Trung",
+   "mean_velocity_kmh": 43.907407407407405
+  },
+  {
+   "road_id": "quang-truong-sang-tao-2",
+   "road_name": "Quảng trường sáng tạo",
+   "mean_velocity_kmh": 18.223880597014926
+  },
+  {
+   "road_id": "quoc-lo-13-1",
+   "road_name": "Quốc lộ 13",
+   "mean_velocity_kmh": 19.76923076923077
+  },
+  {
+   "road_id": "quoc-lo-13-2",
+   "road_name": "Quốc lộ 13",
+   "mean_velocity_kmh": 30.77777777777778
+  },
+  {
+   "road_id": "quoc-lo-13-3",
+   "road_name": "Quốc lộ 13",
+   "mean_velocity_kmh": 1.0
+  },
+  {
+   "road_id": "quoc-lo-13-4",
+   "road_name": "Quốc lộ 13",
+   "mean_velocity_kmh": 15.0
+  },
+  {
+   "road_id": "quoc-lo-13-5",
+   "road_name": "Quốc lộ 13",
+   "mean_velocity_kmh": 26.0
+  },
+  {
+   "road_id": "quoc-lo-1a-10",
+   "road_name": "Quốc lộ 1A",
+   "mean_velocity_kmh": 18.5
+  },
+  {
+   "road_id": "quoc-lo-1a-11",
+   "road_name": "Quốc lộ 1A",
+   "mean_velocity_kmh": 9.0
+  },
+  {
+   "road_id": "quoc-lo-1a-12",
+   "road_name": "Quốc lộ 1A",
+   "mean_velocity_kmh": 50.0
+  },
+  {
+   "road_id": "quoc-lo-1a-14",
+   "road_name": "Quốc lộ 1A",
+   "mean_velocity_kmh": 44.0
+  },
+  {
+   "road_id": "quoc-lo-1a-2",
+   "road_name": "Quốc lộ 1A",
+   "mean_velocity_kmh": 48.25925925925926
+  },
+  {
+   "road_id": "quoc-lo-1a-3",
+   "road_name": "Quốc lộ 1A",
+   "mean_velocity_kmh": 34.0
+  },
+  {
+   "road_id": "quoc-lo-1a-4",
+   "road_name": "Quốc lộ 1A",
+   "mean_velocity_kmh": 7.090909090909091
+  },
+  {
+   "road_id": "quoc-lo-1a-5",
+   "road_name": "Quốc lộ 1A",
+   "mean_velocity_kmh": 48.22222222222222
+  },
+  {
+   "road_id": "quoc-lo-1a-6",
+   "road_name": "Quốc lộ 1A",
+   "mean_velocity_kmh": 50.0
+  },
+  {
+   "road_id": "quoc-lo-1a-7",
+   "road_name": "Quốc lộ 1A",
+   "mean_velocity_kmh": 49.111111111111114
+  },
+  {
+   "road_id": "quoc-lo-1a-8",
+   "road_name": "Quốc lộ 1A",
+   "mean_velocity_kmh": 26.5
+  },
+  {
+   "road_id": "quoc-lo-1a-9",
+   "road_name": "Quốc lộ 1A",
+   "mean_velocity_kmh": 21.5
+  },
+  {
+   "road_id": "quoc-lo-1k",
+   "road_name": "Quốc lộ 1K",
+   "mean_velocity_kmh": 35.01030927835052
+  },
+  {
+   "road_id": "quoc-lo-22",
+   "road_name": "Quớc Lộ 22",
+   "mean_velocity_kmh": 48.710144927536234
+  },
+  {
+   "road_id": "quoc-lo-22-1",
+   "road_name": "Quốc lộ 22",
+   "mean_velocity_kmh": 48.490718321226794
+  },
+  {
+   "road_id": "rach-bung-binh",
+   "road_name": "Rạch Bùng Binh",
+   "mean_velocity_kmh": 21.892857142857142
+  },
+  {
+   "road_id": "raymondienne",
+   "road_name": "Raymondienne",
+   "mean_velocity_kmh": 19.0
+  },
+  {
+   "road_id": "so-1-1",
+   "road_name": "Đường số 1",
+   "mean_velocity_kmh": 20.076923076923077
+  },
+  {
+   "road_id": "so-1-2",
+   "road_name": "Đường số 1",
+   "mean_velocity_kmh": 15.2
+  },
+  {
+   "road_id": "so-1-3",
+   "road_name": "Đường số 1",
+   "mean_velocity_kmh": 13.75
+  },
+  {
+   "road_id": "so-10-1",
+   "road_name": "Đường số 10",
+   "mean_velocity_kmh": 15.8
+  },
+  {
+   "road_id": "so-10-2",
+   "road_name": "Đường số 10",
+   "mean_velocity_kmh": 11.5
+  },
+  {
+   "road_id": "so-10-4",
+   "road_name": "Đường số 10",
+   "mean_velocity_kmh": 5.0
+  },
+  {
+   "road_id": "so-12-2",
+   "road_name": "Đường số 12",
+   "mean_velocity_kmh": 43.0
+  },
+  {
+   "road_id": "so-13",
+   "road_name": "Đường số 13",
+   "mean_velocity_kmh": 29.708333333333332
+  },
+  {
+   "road_id": "so-14",
+   "road_name": "Đường số 14",
+   "mean_velocity_kmh": 22.884615384615383
+  },
+  {
+   "road_id": "so-15-2",
+   "road_name": "Đường số 15",
+   "mean_velocity_kmh": 26.25
+  },
+  {
+   "road_id": "so-17-2",
+   "road_name": "Đường số 17",
+   "mean_velocity_kmh": 33.0
+  },
+  {
+   "road_id": "so-18-1",
+   "road_name": "Số 18",
+   "mean_velocity_kmh": 12.352941176470589
+  },
+  {
+   "road_id": "so-18b",
+   "road_name": "Đường số 18B",
+   "mean_velocity_kmh": 20.666666666666668
+  },
+  {
+   "road_id": "so-1a",
+   "road_name": "Đường số 1A",
+   "mean_velocity_kmh": 35.0
+  },
+  {
+   "road_id": "so-354-15-duong-ly-thuong-kiet",
+   "road_name": "Đường Số 354/15 Đướng Lý Thường Kiêt",
+   "mean_velocity_kmh": 27.476190476190474
+  },
+  {
+   "road_id": "so-4",
+   "road_name": "Đường số 4",
+   "mean_velocity_kmh": 22.0
+  },
+  {
+   "road_id": "so-41",
+   "road_name": "Đường số 41",
+   "mean_velocity_kmh": 17.75
+  },
+  {
+   "road_id": "so-48",
+   "road_name": "Đường số 48",
+   "mean_velocity_kmh": 23.428571428571427
+  },
+  {
+   "road_id": "so-5-1",
+   "road_name": "Đường số 5",
+   "mean_velocity_kmh": 23.75
+  },
+  {
+   "road_id": "so-5-2",
+   "road_name": "Đường số 5",
+   "mean_velocity_kmh": 6.666666666666667
+  },
+  {
+   "road_id": "so-6-1",
+   "road_name": "Đường số 6",
+   "mean_velocity_kmh": 44.666666666666664
+  },
+  {
+   "road_id": "so-6-2",
+   "road_name": "Đường số 6",
+   "mean_velocity_kmh": 1.0
+  },
+  {
+   "road_id": "so-7-1",
+   "road_name": "Đường số 7",
+   "mean_velocity_kmh": 20.615384615384617
+  },
+  {
+   "road_id": "so-7-2",
+   "road_name": "Đường số 7",
+   "mean_velocity_kmh": 21.0
+  },
+  {
+   "road_id": "so-7-3",
+   "road_name": "Đường số 7",
+   "mean_velocity_kmh": 21.0
+  },
+  {
+   "road_id": "so-8-1",
+   "road_name": "Đường số 8",
+   "mean_velocity_kmh": 19.333333333333332
+  },
+  {
+   "road_id": "so-8-2",
+   "road_name": "Đường số 8",
+   "mean_velocity_kmh": 27.4
+  },
+  {
+   "road_id": "so-8-3",
+   "road_name": "Đường số 8",
+   "mean_velocity_kmh": 25.0
+  },
+  {
+   "road_id": "so-9",
+   "road_name": "Đường số 9",
+   "mean_velocity_kmh": 19.88888888888889
+  },
+  {
+   "road_id": "so-9a",
+   "road_name": "Đường số 9A",
+   "mean_velocity_kmh": 80.0
+  },
+  {
+   "road_id": "song-hanh-1",
+   "road_name": "Song Hành",
+   "mean_velocity_kmh": 25.5
+  },
+  {
+   "road_id": "song-hanh-3",
+   "road_name": "Song Hành",
+   "mean_velocity_kmh": 1.0
+  },
+  {
+   "road_id": "song-hanh-xa-lo-ha-noi-1",
+   "road_name": "Đường Song Hành Xa lộ Hà Nội",
+   "mean_velocity_kmh": 28.704225352112676
+  },
+  {
+   "road_id": "su-van-hanh",
+   "road_name": "Sư Vạn Hạnh",
+   "mean_velocity_kmh": 17.686788154897496
+  },
+  {
+   "road_id": "su-van-hanh-x",
+   "road_name": "Sư Van Hạnh",
+   "mean_velocity_kmh": 19.88617886178862
+  },
+  {
+   "road_id": "t1-loop",
+   "road_name": "T1 Loop",
+   "mean_velocity_kmh": 19.2
+  },
+  {
+   "road_id": "ta-uyen",
+   "road_name": "Tạ Uyên",
+   "mean_velocity_kmh": 19.935294117647057
+  },
+  {
+   "road_id": "tam-binh",
+   "road_name": "Tam Bình",
+   "mean_velocity_kmh": 49.26086956521739
+  },
+  {
+   "road_id": "tam-dao-noi-dai",
+   "road_name": "Tam Đảo nối dài",
+   "mean_velocity_kmh": 18.25
+  },
+  {
+   "road_id": "tan-chanh-hiep-2",
+   "road_name": "Tân Chánh Hiệp 2",
+   "mean_velocity_kmh": 50.009861932938854
+  },
+  {
+   "road_id": "tan-chanh-hiep-39",
+   "road_name": "Tân Chánh Hiệp 39",
+   "mean_velocity_kmh": 49.58510638297872
+  },
+  {
+   "road_id": "tan-da",
+   "road_name": "Tản Đà",
+   "mean_velocity_kmh": 21.0
+  },
+  {
+   "road_id": "tan-hoa-dong",
+   "road_name": "Tân Hoà Đông",
+   "mean_velocity_kmh": 29.333333333333332
+  },
+  {
+   "road_id": "tan-ky-tan-quy-1",
+   "road_name": "Tân Kỳ Tân Quý",
+   "mean_velocity_kmh": 12.0
+  },
+  {
+   "road_id": "tan-ky-tan-quy-2",
+   "road_name": "Tân Kỳ Tân Quý",
+   "mean_velocity_kmh": 25.0
+  },
+  {
+   "road_id": "tan-ky-tan-quy-3",
+   "road_name": "Tân Kỳ Tân Quý",
+   "mean_velocity_kmh": 25.0
+  },
+  {
+   "road_id": "tan-lieu",
+   "road_name": "Tân Liễu",
+   "mean_velocity_kmh": 24.875
+  },
+  {
+   "road_id": "tan-phu",
+   "road_name": "Tân Phú",
+   "mean_velocity_kmh": 37.0
+  },
+  {
+   "road_id": "tan-quy-1",
+   "road_name": "Tân Quý",
+   "mean_velocity_kmh": 2.7491525423728813
+  },
+  {
+   "road_id": "tan-quy-2",
+   "road_name": "Tân Quý",
+   "mean_velocity_kmh": 54.0
+  },
+  {
+   "road_id": "tan-son",
+   "road_name": "Tân Sơn",
+   "mean_velocity_kmh": 32.925925925925924
+  },
+  {
+   "road_id": "tan-son-nhi",
+   "road_name": "Tân Sơn Nhì",
+   "mean_velocity_kmh": 25.0
+  },
+  {
+   "road_id": "tan-thuan",
+   "road_name": "Tân Thuận",
+   "mean_velocity_kmh": 24.25
+  },
+  {
+   "road_id": "tan-vinh",
+   "road_name": "Tân Vĩnh",
+   "mean_velocity_kmh": 30.5
+  },
+  {
+   "road_id": "tan-xuan-1",
+   "road_name": "Tân Xuân 1",
+   "mean_velocity_kmh": 31.5
+  },
+  {
+   "road_id": "tan-xuan-2",
+   "road_name": "Tân Xuân 2",
+   "mean_velocity_kmh": 34.0
+  },
+  {
+   "road_id": "tang-nhon-phu",
+   "road_name": "Tăng Nhơn Phú",
+   "mean_velocity_kmh": 13.666666666666666
+  },
+  {
+   "road_id": "tay-hoa-1",
+   "road_name": "Tây Hòa",
+   "mean_velocity_kmh": 25.3
+  },
+  {
+   "road_id": "tay-hoa-2",
+   "road_name": "Tây Hòa",
+   "mean_velocity_kmh": 36.25
+  },
+  {
+   "road_id": "tay-thanh",
+   "road_name": "Tây Thạnh",
+   "mean_velocity_kmh": 33.795918367346935
+  },
+  {
+   "road_id": "ten-lua",
+   "road_name": "Tên Lửa",
+   "mean_velocity_kmh": 16.541666666666668
+  },
+  {
+   "road_id": "than-nhan-trung",
+   "road_name": "Thân Nhân Trung",
+   "mean_velocity_kmh": 48.0
+  },
+  {
+   "road_id": "thang-long",
+   "road_name": "Thăng Long",
+   "mean_velocity_kmh": 27.57894736842105
+  },
+  {
+   "road_id": "thanh-giong",
+   "road_name": "Thánh Gióng",
+   "mean_velocity_kmh": 32.4
+  },
+  {
+   "road_id": "thanh-loc-29",
+   "road_name": "Thạnh Lộc 29",
+   "mean_velocity_kmh": 17.4
+  },
+  {
+   "road_id": "thanh-pho-thuan-an",
+   "road_name": "Thành phố Thuận An",
+   "mean_velocity_kmh": 22.714285714285715
+  },
+  {
+   "road_id": "thanh-thai",
+   "road_name": "Thành Thái",
+   "mean_velocity_kmh": 20.42355175688509
+  },
+  {
+   "road_id": "thap-muoi",
+   "road_name": "Tháp Mười",
+   "mean_velocity_kmh": 22.6
+  },
+  {
+   "road_id": "the-lu",
+   "road_name": "Thế Lữ",
+   "mean_velocity_kmh": 33.78048780487805
+  },
+  {
+   "road_id": "thi-tran-tan-tuc",
+   "road_name": "Thị trấn Tân Túc",
+   "mean_velocity_kmh": 34.0
+  },
+  {
+   "road_id": "thich-quang-duc",
+   "road_name": "Thích Quảng Đức",
+   "mean_velocity_kmh": 38.725
+  },
+  {
+   "road_id": "thien-phuoc",
+   "road_name": "Thiên Phước",
+   "mean_velocity_kmh": 19.703296703296704
+  },
+  {
+   "road_id": "thoai-ngoc-hau",
+   "road_name": "Thoại Ngọc Hầu",
+   "mean_velocity_kmh": 13.632352941176471
+  },
+  {
+   "road_id": "thoi-tam-thon-5",
+   "road_name": "THOI TAM THÔN 5",
+   "mean_velocity_kmh": 49.611916264090176
+  },
+  {
+   "road_id": "thong-nhat-1",
+   "road_name": "Thống Nhất",
+   "mean_velocity_kmh": 18.0625
+  },
+  {
+   "road_id": "thong-nhat-2",
+   "road_name": "Thống Nhất",
+   "mean_velocity_kmh": 21.636363636363637
+  },
+  {
+   "road_id": "thong-nhat-3",
+   "road_name": "Thống Nhất",
+   "mean_velocity_kmh": 49.0
+  },
+  {
+   "road_id": "thuan-kieu",
+   "road_name": "Thuận Kiều",
+   "mean_velocity_kmh": 21.047826086956523
+  },
+  {
+   "road_id": "tinh-743",
+   "road_name": "Đường tỉnh 743",
+   "mean_velocity_kmh": 36.5
+  },
+  {
+   "road_id": "tinh-lo-43",
+   "road_name": "Tỉnh lộ 43",
+   "mean_velocity_kmh": 21.6
+  },
+  {
+   "road_id": "to-hieu-1",
+   "road_name": "Tô Hiệu",
+   "mean_velocity_kmh": 2.2
+  },
+  {
+   "road_id": "to-ky-1",
+   "road_name": "Tô Ký",
+   "mean_velocity_kmh": 36.676
+  },
+  {
+   "road_id": "to-ky-2",
+   "road_name": "Tô Ký",
+   "mean_velocity_kmh": 19.1
+  },
+  {
+   "road_id": "to-ngoc-van-1",
+   "road_name": "Tô Ngọc Vân",
+   "mean_velocity_kmh": 23.2
+  },
+  {
+   "road_id": "to-ngoc-van-2",
+   "road_name": "Tô Ngọc Vân",
+   "mean_velocity_kmh": 50.0
+  },
+  {
+   "road_id": "ton-duc-thang-1",
+   "road_name": "Tôn Đức Thắng",
+   "mean_velocity_kmh": 45.34782608695652
+  },
+  {
+   "road_id": "ton-duc-thang-3",
+   "road_name": "Tôn Đức Thắng",
+   "mean_velocity_kmh": 21.333333333333332
+  },
+  {
+   "road_id": "ton-that-hiep",
+   "road_name": "Tôn Thất Hiệp",
+   "mean_velocity_kmh": 19.863636363636363
+  },
+  {
+   "road_id": "ton-that-thuyet-1",
+   "road_name": "Tôn Thất Thuyết",
+   "mean_velocity_kmh": 49.5
+  },
+  {
+   "road_id": "ton-that-thuyet-2",
+   "road_name": "Tôn Thất Thuyết",
+   "mean_velocity_kmh": 28.0
+  },
+  {
+   "road_id": "tong-van-tran",
+   "road_name": "Tống Văn Trân",
+   "mean_velocity_kmh": 23.536312849162012
+  },
+  {
+   "road_id": "tran-binh-trong-1",
+   "road_name": "Trần Bình Trọng",
+   "mean_velocity_kmh": 22.5
+  },
+  {
+   "road_id": "tran-dai-nghia-1",
+   "road_name": "Trần Đại Nghĩa",
+   "mean_velocity_kmh": 39.142857142857146
+  },
+  {
+   "road_id": "tran-dai-nghia-2",
+   "road_name": "Trần Đại Nghĩa",
+   "mean_velocity_kmh": 19.9
+  },
+  {
+   "road_id": "tran-dai-nghia-3",
+   "road_name": "Trần Đại Nghĩa",
+   "mean_velocity_kmh": 34.0
+  },
+  {
+   "road_id": "tran-dinh-xu",
+   "road_name": "Trần Đình Xu",
+   "mean_velocity_kmh": 15.5
+  },
+  {
+   "road_id": "tran-hung-dao-1",
+   "road_name": "Trần Hưng Đạo",
+   "mean_velocity_kmh": 19.38064516129032
+  },
+  {
+   "road_id": "tran-hung-dao-2",
+   "road_name": "Trần Hưng Đạo",
+   "mean_velocity_kmh": 19.40650406504065
+  },
+  {
+   "road_id": "tran-huu-trang",
+   "road_name": "Trần Hữu Trang",
+   "mean_velocity_kmh": 44.3921568627451
+  },
+  {
+   "road_id": "tran-huy-lieu",
+   "road_name": "Trần Huy Liệu",
+   "mean_velocity_kmh": 48.7
+  },
+  {
+   "road_id": "tran-khac-chan",
+   "road_name": "Trần Khắc Chân",
+   "mean_velocity_kmh": 37.333333333333336
+  },
+  {
+   "road_id": "tran-minh-quyen",
+   "road_name": "Trần Minh Quyền",
+   "mean_velocity_kmh": 20.792079207920793
+  },
+  {
+   "road_id": "tran-nam-trung",
+   "road_name": "Trần Nam Trung",
+   "mean_velocity_kmh": 38.0
+  },
+  {
+   "road_id": "tran-nao",
+   "road_name": "Trần Não",
+   "mean_velocity_kmh": 30.282442748091604
+  },
+  {
+   "road_id": "tran-nhan-ton",
+   "road_name": "Trần Nhân Tôn",
+   "mean_velocity_kmh": 20.924214417744917
+  },
+  {
+   "road_id": "tran-phu-1",
+   "road_name": "Trần Phú",
+   "mean_velocity_kmh": 20.159574468085108
+  },
+  {
+   "road_id": "tran-phu-3",
+   "road_name": "Trần Phú",
+   "mean_velocity_kmh": 27.6
+  },
+  {
+   "road_id": "tran-quang-dieu",
+   "road_name": "Trần Quang Diệu",
+   "mean_velocity_kmh": 50.857142857142854
+  },
+  {
+   "road_id": "tran-quang-khai-1",
+   "road_name": "Trần Quang Khải",
+   "mean_velocity_kmh": 16.875
+  },
+  {
+   "road_id": "tran-quoc-hoan",
+   "road_name": "Trần Quốc Hoàn",
+   "mean_velocity_kmh": 36.65467625899281
+  },
+  {
+   "road_id": "tran-quoc-thao",
+   "road_name": "Trần Quốc Thảo",
+   "mean_velocity_kmh": 46.29281767955801
+  },
+  {
+   "road_id": "tran-quoc-toan",
+   "road_name": "Trần Quốc Toản",
+   "mean_velocity_kmh": 23.680851063829788
+  },
+  {
+   "road_id": "tran-quy",
+   "road_name": "Trần Quý",
+   "mean_velocity_kmh": 19.648979591836735
+  },
+  {
+   "road_id": "tran-van-dang",
+   "road_name": "Trần Văn Đang",
+   "mean_velocity_kmh": 44.25
+  },
+  {
+   "road_id": "tran-van-giau-1",
+   "road_name": "Trần Văn Giàu",
+   "mean_velocity_kmh": 20.727272727272727
+  },
+  {
+   "road_id": "tran-van-giau-2",
+   "road_name": "Trần Văn Giàu",
+   "mean_velocity_kmh": 24.7
+  },
+  {
+   "road_id": "tran-van-giau-3",
+   "road_name": "Trần Văn Giàu",
+   "mean_velocity_kmh": 22.9
+  },
+  {
+   "road_id": "tran-van-giau-4",
+   "road_name": "Trần Văn Giàu",
+   "mean_velocity_kmh": 20.0
+  },
+  {
+   "road_id": "tran-van-giau-5",
+   "road_name": "Trần Văn Giàu",
+   "mean_velocity_kmh": 19.0
+  },
+  {
+   "road_id": "tran-van-muoi",
+   "road_name": "Trần Văn Mười",
+   "mean_velocity_kmh": 23.833333333333332
+  },
+  {
+   "road_id": "tran-van-quang",
+   "road_name": "Trần Văn Quang",
+   "mean_velocity_kmh": 19.98840579710145
+  },
+  {
+   "road_id": "tran-van-tra-1",
+   "road_name": "Trần Văn Trà",
+   "mean_velocity_kmh": 49.92
+  },
+  {
+   "road_id": "tran-van-tra-2",
+   "road_name": "Trần Văn Trà",
+   "mean_velocity_kmh": 34.5
+  },
+  {
+   "road_id": "tran-van-tra-3",
+   "road_name": "Trần Văn Trà",
+   "mean_velocity_kmh": 37.0
+  },
+  {
+   "road_id": "tran-xuan-soan-1",
+   "road_name": "Trần Xuân Soạn",
+   "mean_velocity_kmh": 27.0
+  },
+  {
+   "road_id": "tran-xuan-soan-2",
+   "road_name": "Trần Xuân Soạn",
+   "mean_velocity_kmh": 42.0
+  },
+  {
+   "road_id": "trang-tu",
+   "road_name": "Trang Tử",
+   "mean_velocity_kmh": 22.366666666666667
+  },
+  {
+   "road_id": "transfer-between-the-metro-and-the-hsr",
+   "road_name": "Transfer between the Metro and the HSR",
+   "mean_velocity_kmh": 53.0
+  },
+  {
+   "road_id": "trinh-dinh-trong",
+   "road_name": "Trịnh Đình Trọng",
+   "mean_velocity_kmh": 20.744801512287335
+  },
+  {
+   "road_id": "trinh-phong-dang",
+   "road_name": "Trịnh Phong Đáng",
+   "mean_velocity_kmh": 37.0
+  },
+  {
+   "road_id": "trung-my-tay-2a",
+   "road_name": "Trung Mỹ Tây 2A",
+   "mean_velocity_kmh": 18.5
+  },
+  {
+   "road_id": "truong-chinh",
+   "road_name": "Trường Chinh",
+   "mean_velocity_kmh": 43.055395683453234
+  },
+  {
+   "road_id": "truong-cong-dinh",
+   "road_name": "Trương Công Định",
+   "mean_velocity_kmh": 17.636363636363637
+  },
+  {
+   "road_id": "truong-quoc-dung",
+   "road_name": "Trương Quốc Dung",
+   "mean_velocity_kmh": 38.390243902439025
+  },
+  {
+   "road_id": "truong-sa-1",
+   "road_name": "Trường Sa",
+   "mean_velocity_kmh": 22.305555555555557
+  },
+  {
+   "road_id": "truong-sa-2",
+   "road_name": "Trường Sa",
+   "mean_velocity_kmh": 31.384615384615383
+  },
+  {
+   "road_id": "truong-sa-3",
+   "road_name": "Trường Sa",
+   "mean_velocity_kmh": 34.0
+  },
+  {
+   "road_id": "truong-sa-5",
+   "road_name": "Trường Sa",
+   "mean_velocity_kmh": 33.333333333333336
+  },
+  {
+   "road_id": "truong-son",
+   "road_name": "Trường Sơn",
+   "mean_velocity_kmh": 34.74698795180723
+  },
+  {
+   "road_id": "tu-xuong",
+   "road_name": "Tú Xương",
+   "mean_velocity_kmh": 29.319148936170212
+  },
+  {
+   "road_id": "tung-thien-vuong-2",
+   "road_name": "Đường Tùng Thiện Vương",
+   "mean_velocity_kmh": 30.0
+  },
+  {
+   "road_id": "ung-van-khiem",
+   "road_name": "Ung Văn Khiêm",
+   "mean_velocity_kmh": 5.0
+  },
+  {
+   "road_id": "ut-tich",
+   "road_name": "Út Tịch",
+   "mean_velocity_kmh": 62.63157894736842
+  },
+  {
+   "road_id": "van-coi",
+   "road_name": "Vân Côi",
+   "mean_velocity_kmh": 6.857142857142857
+  },
+  {
+   "road_id": "van-kiep",
+   "road_name": "Vạn Kiếp",
+   "mean_velocity_kmh": 18.9
+  },
+  {
+   "road_id": "vanh-dai-dhqg",
+   "road_name": "Đường Vành đai ĐHQG",
+   "mean_velocity_kmh": 38.8
+  },
+  {
+   "road_id": "vinh-hoi",
+   "road_name": "Vĩnh Hội",
+   "mean_velocity_kmh": 6.0
+  },
+  {
+   "road_id": "vinh-phu-1",
+   "road_name": "Vĩnh Phú",
+   "mean_velocity_kmh": 22.1
+  },
+  {
+   "road_id": "vinh-phu-14",
+   "road_name": "Vĩnh Phú 14",
+   "mean_velocity_kmh": 31.0
+  },
+  {
+   "road_id": "vinh-phu-2",
+   "road_name": "Vĩnh Phú",
+   "mean_velocity_kmh": 27.5
+  },
+  {
+   "road_id": "vinh-phu-3",
+   "road_name": "Vĩnh Phú",
+   "mean_velocity_kmh": 5.0
+  },
+  {
+   "road_id": "vo-chi-cong-1",
+   "road_name": "Võ Chí Công",
+   "mean_velocity_kmh": 36.142857142857146
+  },
+  {
+   "road_id": "vo-chi-cong-2",
+   "road_name": "Võ Chí Công",
+   "mean_velocity_kmh": 39.0
+  },
+  {
+   "road_id": "vo-chi-cong-3",
+   "road_name": "Võ Chí Công",
+   "mean_velocity_kmh": 16.166666666666668
+  },
+  {
+   "road_id": "vo-chi-cong-5",
+   "road_name": "Võ Chí Công",
+   "mean_velocity_kmh": 45.0
+  },
+  {
+   "road_id": "vo-chi-cong-6",
+   "road_name": "Võ Chí Công",
+   "mean_velocity_kmh": 66.0
+  },
+  {
+   "road_id": "vo-huu-loi",
+   "road_name": "Võ Hữu Lợi",
+   "mean_velocity_kmh": 18.7
+  },
+  {
+   "road_id": "vo-thi-sau-1",
+   "road_name": "Võ Thị Sáu",
+   "mean_velocity_kmh": 49.08974358974359
+  },
+  {
+   "road_id": "vo-thi-sau-2",
+   "road_name": "Võ Thị Sáu",
+   "mean_velocity_kmh": 11.5
+  },
+  {
+   "road_id": "vo-van-ngan-1",
+   "road_name": "Võ Văn Ngân",
+   "mean_velocity_kmh": 21.5
+  },
+  {
+   "road_id": "vo-van-tan-1",
+   "road_name": "Võ Văn Tần",
+   "mean_velocity_kmh": 16.03448275862069
+  },
+  {
+   "road_id": "vo-van-tan-2",
+   "road_name": "Võ Văn Tần",
+   "mean_velocity_kmh": 73.57142857142857
+  },
+  {
+   "road_id": "vo-van-van",
+   "road_name": "Võ Văn Vân",
+   "mean_velocity_kmh": 31.0
+  },
+  {
+   "road_id": "vong-xoay-an-lac",
+   "road_name": "Vòng xoay An Lạc",
+   "mean_velocity_kmh": 22.0
+  },
+  {
+   "road_id": "vong-xoay-dien-bien-phu",
+   "road_name": "Vòng xoay Điện Biên Phủ",
+   "mean_velocity_kmh": 11.823529411764707
+  },
+  {
+   "road_id": "vong-xoay-duong-ba-trac",
+   "road_name": "Vòng xoay Dương Bá Trạc",
+   "mean_velocity_kmh": 10.5
+  },
+  {
+   "road_id": "vong-xoay-lac-long-quan",
+   "road_name": "Vòng xoay Lạc Long Quân",
+   "mean_velocity_kmh": 21.016597510373444
+  },
+  {
+   "road_id": "vong-xoay-le-dai-hanh",
+   "road_name": "Vòng xoay Lê Đại Hành",
+   "mean_velocity_kmh": 20.922118380062305
+  },
+  {
+   "road_id": "vong-xoay-my-thuy",
+   "road_name": "Vòng xoay Mỹ Thủy",
+   "mean_velocity_kmh": 13.0
+  },
+  {
+   "road_id": "vong-xoay-nga-sau-go-vap",
+   "road_name": "Vòng xoay Ngã Sáu Gò Vấp",
+   "mean_velocity_kmh": 12.5
+  },
+  {
+   "road_id": "vong-xoay-nga-sau-nguye-thai-son-1",
+   "road_name": "Vòng xoay Ngã Sáu Nguyễ Thái Sơn",
+   "mean_velocity_kmh": 25.62
+  },
+  {
+   "road_id": "vong-xoay-thai-binh",
+   "road_name": "vòng xoay Thái Bình",
+   "mean_velocity_kmh": 39.95238095238095
+  },
+  {
+   "road_id": "vu-huy-tan-1",
+   "road_name": "Vũ Huy Tấn",
+   "mean_velocity_kmh": 19.5
+  },
+  {
+   "road_id": "vuon-lai-1",
+   "road_name": "Vườn Lài",
+   "mean_velocity_kmh": 28.675675675675677
+  },
+  {
+   "road_id": "vuon-lai-2",
+   "road_name": "Vườn Lài",
+   "mean_velocity_kmh": 27.714285714285715
+  },
+  {
+   "road_id": "xa-ba-diem",
+   "road_name": "Xã Bà Điểm",
+   "mean_velocity_kmh": 13.0
+  },
+  {
+   "road_id": "xa-dong-thanh",
+   "road_name": "Xã Đông Thạnh",
+   "mean_velocity_kmh": 49.45454545454545
+  },
+  {
+   "road_id": "xa-hung-long",
+   "road_name": "Xã Hưng Long",
+   "mean_velocity_kmh": 19.0
+  },
+  {
+   "road_id": "xa-lo-ha-noi-1",
+   "road_name": "Xa Lộ Hà Nội",
+   "mean_velocity_kmh": 32.418326693227094
+  },
+  {
+   "road_id": "xa-lo-ha-noi-2",
+   "road_name": "Xa Lộ Hà Nội",
+   "mean_velocity_kmh": 33.485915492957744
+  },
+  {
+   "road_id": "xa-lo-ha-noi-29",
+   "road_name": "Xa Lộ Hà Nội",
+   "mean_velocity_kmh": 20.0
+  },
+  {
+   "road_id": "xa-lo-ha-noi-3",
+   "road_name": "Xa Lộ Hà Nội",
+   "mean_velocity_kmh": 34.15217391304348
+  },
+  {
+   "road_id": "xa-lo-ha-noi-4",
+   "road_name": "Xa Lộ Hà Nội",
+   "mean_velocity_kmh": 11.241379310344827
+  },
+  {
+   "road_id": "xa-lo-ha-noi-5",
+   "road_name": "Xa Lộ Hà Nội",
+   "mean_velocity_kmh": 30.75
+  },
+  {
+   "road_id": "xa-lo-ha-noi-6",
+   "road_name": "Xa Lộ Hà Nội",
+   "mean_velocity_kmh": 44.857142857142854
+  },
+  {
+   "road_id": "xa-tan-thoi-nhi",
+   "road_name": "Xã Tân Thới Nhì",
+   "mean_velocity_kmh": 48.0
+  },
+  {
+   "road_id": "xa-tan-xuan",
+   "road_name": "Xã Tân Xuân",
+   "mean_velocity_kmh": 8.0
+  },
+  {
+   "road_id": "xa-vinh-loc-b-1",
+   "road_name": "Xã Vĩnh Lộc B",
+   "mean_velocity_kmh": 10.166666666666666
+  },
+  {
+   "road_id": "xa-vinh-loc-b-2",
+   "road_name": "Xã Vĩnh Lộc B",
+   "mean_velocity_kmh": 21.25
+  },
+  {
+   "road_id": "xo-viet-nghe-tinh-1",
+   "road_name": "Xô Viết Nghệ Tĩnh",
+   "mean_velocity_kmh": 21.4
+  },
+  {
+   "road_id": "xo-viet-nghe-tinh-2",
+   "road_name": "Xô Viết Nghệ Tĩnh",
+   "mean_velocity_kmh": 21.5
+  },
+  {
+   "road_id": "xuan-dieu-1",
+   "road_name": "Xuân Diệu",
+   "mean_velocity_kmh": 15.319148936170214
+  },
+  {
+   "road_id": "xuan-hong",
+   "road_name": "Xuân Hồng",
+   "mean_velocity_kmh": 30.45098039215686
+  },
+  {
+   "road_id": "xuan-thoi-15",
+   "road_name": "Xuân Thới 15",
+   "mean_velocity_kmh": 42.0
+  },
+  {
+   "road_id": "xuan-thoi-son-21",
+   "road_name": "Xuân Thới Sơn 21",
+   "mean_velocity_kmh": 25.4
+  }
+ ]
+}

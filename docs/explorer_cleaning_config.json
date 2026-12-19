@@ -1,0 +1,33 @@
+{
+  "velocity_unit": "km/h (giả định của nguồn: cùng đơn vị với ngưỡng ùn tắc < 5 km/h của đồ án; cột max_velocity của segments có giá trị 20–80 phù hợp km/h). Không quy đổi.",
+  "drop_non_finite_or_unparseable": true,
+  "drop_negative": true,
+  "drop_orphan_segment_id": true,
+  "duplicate_definition": "Trùng hoàn toàn khoá (segment_id, updated_at) — cùng đoạn, cùng thời điểm. Giữ bản đầu.",
+  "upper_domain_kmh": 120,
+  "upper_domain_reason": "Loại v > 120 km/h: vượt tốc độ tối đa hợp pháp cao nhất tại Việt Nam (120 km/h, chỉ trên cao tốc); trong dữ liệu các giá trị này nằm chủ yếu trên đường tertiary/primary đô thị → coi là vi phạm miền giá trị (lỗi đo/ghi). Không dùng max_velocity để loại.",
+  "keep_zero_and_one": "Giữ v = 0 và v = 1 km/h (có thể là ùn tắc thật; không có quy tắc chính thức của nhóm xác nhận là lỗi). Chỉ gắn cờ và phân tích độ nhạy.",
+  "outlier_flag": "Cờ nghi vấn (KHÔNG loại): theo từng tuyến có ≥ 20 quan sát, |0.6745·(v − median)/MAD| > 3.5; nếu MAD = 0 dùng ngoài [Q1 − 3·IQR, Q3 + 3·IQR]; nếu IQR cũng = 0 thì không gắn cờ.",
+  "outlier_min_n": 20,
+  "mad_z": 3.5,
+  "iqr_k": 3.0,
+  "name_normalisation": "NFC; thay 'Ð/ð' (U+00D0/U+00F0, chữ Eth) bằng 'Đ/đ' (U+0110/U+0111) — nguồn có tên 'Nguyễn Ðình Chiểu'; gộp khoảng trắng; không phân biệt hoa/thường; bỏ tiền tố 'Đường ' khi so khớp. Không gộp hẻm với đường chính; không gộp 'Quốc lộ 1A' với 'Quốc lộ 1'.",
+  "same_name_split": "Các đoạn cùng tên được nối theo node chung (s_node_id/e_node_id) và street_id; các cụm cách nhau > 300 m được tách thành tuyến riêng (đường trùng tên ở khu khác).",
+  "cluster_merge_m": 300,
+  "mean_definition": "mean_velocity = Σ v_i / n_valid trên mọi bản ghi hợp lệ của các đoạn thuộc tuyến (trọng số bằng nhau theo bản ghi; không lấy trung bình các mean của đoạn).",
+  "osm_attic_date": "2020-10-18T13:30:00Z",
+  "geometry_length_tolerance": "chấp nhận nếu |L_hình_học − length| ≤ max(5 m, 20% length)",
+  "simplify_tolerance_m": 1.0,
+  "top10_excluded_names": [
+    "Trương Định",
+    "Nguyễn Thị Minh Khai",
+    "Lý Thường Kiệt",
+    "Nguyễn Đình Chiểu",
+    "Hẻm 373 Lý Thường Kiệt",
+    "Nguyễn Kiệm",
+    "Võ Văn Kiệt",
+    "3 Tháng 2",
+    "Quốc Lộ 1",
+    "Tô Hiến Thành"
+  ]
+}

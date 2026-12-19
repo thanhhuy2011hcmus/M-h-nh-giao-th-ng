@@ -5,8 +5,8 @@
   "roads_with_geometry": 10,
   "status_summary": {
     "verified_reference": 9,
-    "ambiguous_reference": 1,
-    "unavailable": 0
+    "unavailable": 0,
+    "ambiguous_reference": 1
   },
   "rate_check": [
     {
