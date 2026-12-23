@@ -14,7 +14,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "e2e": "node tests/e2e/run-e2e.mjs",
-    "validate:data": "python scripts/validate_data.py"
+    "validate:data": "python scripts/validate_data.py",
+    "e2e:hotspots": "node tests/e2e/hotspots.mjs",
+    "data:hotspots": "python scripts/build_hotspots.py"
   },
   "dependencies": {
     "maplibre-gl": "5.24.2",

@@ -20,6 +20,8 @@ import { loadExplorer, type ExplorerData } from './explorer/explorerData';
 import { addExplorerLayers, EXPLORER_GREEN, isCoverageVisible, setCoverageVisible, setExplorerState, XL } from './explorer/explorerLayer';
 import { RoadSearch } from './ui/roadSearch';
 import type { SearchEntry } from './ui/searchIndex';
+import { loadHotspots, mutedColor, type HotspotData } from './hotspots/hotspotData';
+import { addHotspotGround, HotspotLabels, hotspotLegendHtml, HotspotPanel, removeHotspotGround } from './hotspots/hotspotView';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -119,6 +121,7 @@ function start(data: AtlasData): void {
   };
   /** Chỉ gọi khi hiệu ứng nâng đã ổn định (onDone của tween nâng). */
   const startRider = (gid: string) => {
+    if (hotMode) return;
     const p = pathFor(gid);
     if (p) rider.start(gid, p);
   };
@@ -168,6 +171,13 @@ function start(data: AtlasData): void {
       else anim.to(`explode:${id}`, on ? 1 : 0, { duration: 700, onUpdate: (v) => layer3d.setExplode(id, v) });
     },
   });
+  // ---------------------------------------------------------------- điểm nghẽn thường xuyên (tính năng thêm, tuỳ chọn)
+  let hotspots: HotspotData | null = null;
+  let hotMode: string | null = null; // road_id đang ở chế độ điểm nghẽn
+  const hotHidden = new Map<string, string>(); // layer id → visibility trước khi ẩn
+  const hgid = (id: string) => `hot:${id}`;
+  const hotPanel = new HotspotPanel(detailEl, () => hotspots?.minDays ?? 3, (on) => (on ? enterHotspots() : exitHotspots(true)));
+  const hotLabels = new HotspotLabels(map);
   const presentation = new PresentationMode(app, $<HTMLButtonElement>('btn-present'), () => {
     window.setTimeout(() => map.resize(), 60);
   });
@@ -224,6 +234,7 @@ function start(data: AtlasData): void {
     const rec = data.byId.get(id);
     if (!rec) return;
     rider.stop();
+    exitHotspots(false);
     clearExplorerSelection();
     const prev = selected;
     selected = id;
@@ -231,6 +242,7 @@ function start(data: AtlasData): void {
     ranking.setSelected(id);
     ranking.scrollTo(id);
     detail.show(rec);
+    hotPanel.render(hotspots?.byId.get(id) ?? null);
     app.classList.add('has-selection');
     scopeNote.hidden = true;
     if (hovered) setState(hovered, { hover: 0 });
@@ -285,6 +297,7 @@ function start(data: AtlasData): void {
     const road = explorer?.byId.get(rid);
     if (!road) return;
     rider.stop();
+    exitHotspots(false);
     if (selected) {
       const prev = selected;
       selected = null;
@@ -326,6 +339,7 @@ function start(data: AtlasData): void {
 
   function deselect(): void {
     rider.stop();
+    exitHotspots(false);
     if (!selected && !selectedX) {
       camera.overview(overviewBounds, reduced());
       return;
@@ -343,6 +357,83 @@ function start(data: AtlasData): void {
     else anim.to('dim', 0, { duration: T.dim, onUpdate: applyDim });
     camera.overview(overviewBounds, reduced());
     scopeNote.hidden = !overviewNote;
+  }
+
+  // ---------------------------------------------------------------- chế độ điểm nghẽn
+  /** Hạ tuyến đang chọn, ẩn mọi tuyến, nâng các đoạn điểm nghẽn bằng chính lớp 3D của tuyến. */
+  function enterHotspots(): void {
+    const id = selected;
+    const rec = id ? data.byId.get(id) : undefined;
+    const hr = id ? hotspots?.byId.get(id) : undefined;
+    if (!id || !rec || !hr || !hr.hotspots.length || hotMode) return;
+    hotMode = id;
+    rider.stop();
+    // Ẩn các lớp tuyến (top 10 + explorer), nhớ trạng thái để khôi phục đúng.
+    for (const l of map.getStyle().layers ?? []) {
+      if (!l.id.startsWith('atlas-')) continue;
+      hotHidden.set(l.id, (map.getLayoutProperty(l.id, 'visibility') as string | undefined) ?? 'visible');
+      map.setLayoutProperty(l.id, 'visibility', 'none');
+    }
+    if (reduced()) anim.set(`lift:${id}`, 0, (v) => applyLift(id, v));
+    else anim.to(`lift:${id}`, 0, { duration: T.lower, easing: easeInOutCubic, onUpdate: (v) => applyLift(id, v) });
+    const gid = hgid(id);
+    const single = hr.mode === 'single_event';
+    const info = layer3d.ensureDynamicGroup(gid, hr.hotspots.flatMap((h) => h.lines), single ? mutedColor(rec.color) : rec.color);
+    layer3d.setGlow(gid, single ? 0.35 : 1);
+    addHotspotGround(map, hr, layer3d.id);
+    const pad = getPadding();
+    // Chừa thêm chỗ cho nhãn tên điểm nghẽn (planCamera chỉ dùng padding để chọn zoom; tâm do CameraController dời theo panel).
+    const plan = planCamera(
+      { shape: info.shape, liftHeight: info.liftHeight, localLines: info.localLines, toLngLat: layer3d.localToLngLat },
+      { width: $('stage').clientWidth, height: $('stage').clientHeight, padding: { ...pad, top: (pad.top ?? 0) + 60, right: (pad.right ?? 0) + 120, left: (pad.left ?? 0) + 60 } },
+    );
+    camera.focus(plan, reduced());
+    if (reduced()) anim.set(`lift:${gid}`, 1, (v) => layer3d.setLift(gid, v));
+    else anim.to(`lift:${gid}`, 1, { duration: T.lift, delay: T.liftDelay, easing: easeOutCubic, onUpdate: (v) => layer3d.setLift(gid, v) });
+    // Nhãn: điểm giữa đoạn dài nhất của từng điểm nghẽn (thứ tự lines trong nhóm = thứ tự hotspots).
+    let k = 0;
+    const anchors = hr.hotspots.map((h) => {
+      const own = info.localLines.slice(k, k + h.lines.length);
+      k += h.lines.length;
+      const l = own.reduce((a, b) => (b.length > a.length ? b : a), own[0]);
+      return l[Math.floor(l.length / 2)] as [number, number];
+    });
+    hotLabels.show(hr, { anchors, liftHeight: info.liftHeight, matrix: layer3d.lastMatrix, lift: () => anim.get(`lift:${gid}`),
+      rightLimit: () => (detailEl.hidden || detailEl.classList.contains('is-collapsed') ? Infinity : detailEl.getBoundingClientRect().left - map.getContainer().getBoundingClientRect().left) }, single ? mutedColor(rec.color) : rec.color);
+    $('legend').innerHTML = hotspotLegendHtml(hr, hotspots?.minDays ?? 3);
+    hotPanel.setOn(true);
+  }
+
+  /** Tắt chế độ điểm nghẽn. restore = true: nâng lại tuyến + camera + xe như khi vừa chọn (người dùng tự tắt). */
+  function exitHotspots(restore: boolean): void {
+    const id = hotMode;
+    if (!id) return;
+    hotMode = null;
+    const gid = hgid(id);
+    if (reduced() || !restore) anim.set(`lift:${gid}`, 0, (v) => layer3d.setLift(gid, v));
+    else anim.to(`lift:${gid}`, 0, { duration: T.lower, easing: easeInOutCubic, onUpdate: (v) => layer3d.setLift(gid, v) });
+    hotLabels.hide();
+    removeHotspotGround(map);
+    for (const [lid, vis] of hotHidden) if (map.getLayer(lid)) map.setLayoutProperty(lid, 'visibility', vis);
+    hotHidden.clear();
+    renderLegend($('legend'));
+    hotPanel.setOn(false);
+    if (!restore || selected !== id) return;
+    const info = layer3d.info.get(id);
+    if (!info) return;
+    camera.focus(planCamera(
+      { shape: info.shape, liftHeight: info.liftHeight, localLines: info.localLines, toLngLat: layer3d.localToLngLat },
+      { width: $('stage').clientWidth, height: $('stage').clientHeight, padding: getPadding() },
+    ), reduced());
+    if (reduced()) {
+      anim.set(`lift:${id}`, 1, (v) => applyLift(id, v));
+      startRider(id);
+    } else {
+      anim.to(`lift:${id}`, 1, {
+        duration: T.lift, delay: T.liftDelay, easing: easeOutCubic, onUpdate: (v) => applyLift(id, v),
+        onDone: () => { if (selected === id && !hotMode) startRider(id); },
+      });
+    }
   }
 
   function toggleSelect(id: string): void {
@@ -413,6 +504,12 @@ function start(data: AtlasData): void {
       addExplorerLayers(map, explorer, L.shadow);
       if (selectedX) setX(selectedX, { selected: 1, lift: anim.get(`lift:${xgid(selectedX)}`) });
     }
+    if (hotMode) {
+      // Style nạp lại khi đang xem điểm nghẽn: dựng lại đường mặt đất và ẩn lại các lớp tuyến.
+      const hr = hotspots?.byId.get(hotMode);
+      if (hr) addHotspotGround(map, hr, layer3d.id);
+      for (const l of map.getStyle().layers ?? []) if (l.id.startsWith('atlas-')) map.setLayoutProperty(l.id, 'visibility', 'none');
+    }
   };
   map.on('style.load', onStyleLoad);
   map.once('load', () => {
@@ -458,6 +555,12 @@ function start(data: AtlasData): void {
       search.setEntries([...top10Entries, ...xEntries]);
       coverageBtn.disabled = false;
     }
+  });
+
+  // Dữ liệu điểm nghẽn tải độc lập: thiếu file → nút không xuất hiện, phần còn lại không đổi.
+  void loadHotspots(data.roads.map((r) => r.stat.id)).then((d) => {
+    hotspots = d;
+    if (d && selected && !detailEl.hidden) hotPanel.render(d.byId.get(selected) ?? null);
   });
 
   $('btn-overview').addEventListener('click', () => deselect());
@@ -537,6 +640,10 @@ function start(data: AtlasData): void {
     },
     debugHideRider: (on: boolean) => { layer3d.debugHideRider = on; map.triggerRepaint(); },
     coverageVisible: () => isCoverageVisible() && map.getLayoutProperty(XL.coverage, 'visibility') === 'visible',
+    // --- điểm nghẽn thường xuyên
+    hotspotsLoaded: () => hotspots !== null,
+    hotspotMode: () => hotMode,
+    setHotspots: (on: boolean) => (on ? enterHotspots() : exitHotspots(true)),
   };
 }
 
